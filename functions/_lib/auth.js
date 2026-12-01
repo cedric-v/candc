@@ -23,18 +23,11 @@ export async function hasValidInternalToken(request, env) {
   const bearerToken = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   const headerToken = request.headers.get("x-internal-sync-token");
 
-  let urlToken = null;
-  try {
-    const url = new URL(request.url);
-    urlToken = url.searchParams.get("token") || url.searchParams.get("sync_token");
-  } catch {
-    // ignore
-  }
-
+  // Header only: a token in the query string (?token=) ends up in access
+  // logs, browser history and Referer headers.
   return (
     (await tokensMatch(bearerToken, config.internalSyncToken)) ||
-    (await tokensMatch(headerToken, config.internalSyncToken)) ||
-    (await tokensMatch(urlToken, config.internalSyncToken))
+    (await tokensMatch(headerToken, config.internalSyncToken))
   );
 }
 
