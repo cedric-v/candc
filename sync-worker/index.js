@@ -1,3 +1,22 @@
+async function sha256(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return new Uint8Array(digest);
+}
+
+async function tokensMatch(provided, expected) {
+  if (!provided || !expected) {
+    return false;
+  }
+  // Hash both sides so the comparison length does not depend on the input,
+  // then compare every byte.
+  const [a, b] = await Promise.all([sha256(provided), sha256(expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    diff |= a[i] ^ b[i];
+  }
+  return diff === 0;
+}
+
 function getAuthHeaders(env) {
   const token = env.INTERNAL_SYNC_TOKEN;
 
@@ -137,9 +156,11 @@ export default {
 
   async fetch(request, env, ctx) {
     const urlObj = new URL(request.url);
-    const triggerToken = urlObj.searchParams.get("token") || request.headers.get("Authorization")?.replace("Bearer ", "");
+    // Header only (a ?token= query string leaks into logs), compared in
+    // constant time.
+    const triggerToken = request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "") || "";
 
-    if (!triggerToken || triggerToken !== env.INTERNAL_SYNC_TOKEN) {
+    if (!(await tokensMatch(triggerToken, env.INTERNAL_SYNC_TOKEN))) {
       return new Response("Unauthorized", { status: 401 });
     }
 
