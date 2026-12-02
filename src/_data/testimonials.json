@@ -182,6 +182,13 @@
         "author": "Florence",
         "rating": 5,
         "caption": "Très bien, pour la deuxième fois…"
+      },
+      {
+        "image": "assets/img/testimonials/avis-studio-elodie.jpg",
+        "alt": "Très bon séjour dans votre logement qui est très agréable. Emplacement très calme. Je recommande à 100%",
+        "author": "Elodie",
+        "rating": 5,
+        "caption": "Très bon séjour, emplacement très calme"
       }
     ],
     "en": [
@@ -366,6 +373,13 @@
         "author": "Florence",
         "rating": 5,
         "caption": "Very good, for the second time…"
+      },
+      {
+        "image": "assets/img/testimonials/avis-studio-elodie.jpg",
+        "alt": "Very good stay in your accommodation, which is very pleasant. Very quiet location. I recommend 100%",
+        "author": "Elodie",
+        "rating": 5,
+        "caption": "Very good stay, very quiet location"
       }
     ],
     "de": [
@@ -550,6 +564,13 @@
         "author": "Florence",
         "rating": 5,
         "caption": "Sehr gut, zum zweiten Mal…"
+      },
+      {
+        "image": "assets/img/testimonials/avis-studio-elodie.jpg",
+        "alt": "Sehr guter Aufenthalt in Ihrer Unterkunft, die sehr angenehm ist. Sehr ruhige Lage. Ich empfehle zu 100 %",
+        "author": "Elodie",
+        "rating": 5,
+        "caption": "Sehr guter Aufenthalt, sehr ruhige Lage"
       }
     ],
     "es": [
@@ -734,6 +755,13 @@
         "author": "Florence",
         "rating": 5,
         "caption": "Muy bien, por segunda vez…"
+      },
+      {
+        "image": "assets/img/testimonials/avis-studio-elodie.jpg",
+        "alt": "Muy buena estancia en su alojamiento, que es muy agradable. Ubicación muy tranquila. Lo recomiendo al 100%",
+        "author": "Elodie",
+        "rating": 5,
+        "caption": "Muy buena estancia, ubicación muy tranquila"
       }
     ],
     "pt": [
@@ -918,6 +946,13 @@
         "author": "Florence",
         "rating": 5,
         "caption": "Muito bom, pela segunda vez…"
+      },
+      {
+        "image": "assets/img/testimonials/avis-studio-elodie.jpg",
+        "alt": "Excelente estadia no seu alojamento, que é muito agradável. Localização muito tranquila. Recomendo a 100%",
+        "author": "Elodie",
+        "rating": 5,
+        "caption": "Excelente estadia, localização muito tranquila"
       }
     ],
     "it": [
@@ -1102,6 +1137,13 @@
         "author": "Florence",
         "rating": 5,
         "caption": "Molto bene, per la seconda volta…"
+      },
+      {
+        "image": "assets/img/testimonials/avis-studio-elodie.jpg",
+        "alt": "Soggiorno molto bello nel vostro alloggio, che è molto piacevole. Posizione molto tranquilla. Consiglio al 100%",
+        "author": "Elodie",
+        "rating": 5,
+        "caption": "Soggiorno molto bello, posizione molto tranquilla"
       }
     ],
     "nl": [
@@ -1286,6 +1328,13 @@
         "author": "Florence",
         "rating": 5,
         "caption": "Heel goed, voor de tweede keer…"
+      },
+      {
+        "image": "assets/img/testimonials/avis-studio-elodie.jpg",
+        "alt": "Zeer goed verblijf in jullie accommodatie, die erg aangenaam is. Zeer rustige ligging. Ik raad het 100% aan",
+        "author": "Elodie",
+        "rating": 5,
+        "caption": "Zeer goed verblijf, zeer rustige ligging"
       }
     ]
   },
