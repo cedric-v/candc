@@ -434,7 +434,7 @@ ogImage: assets/img/logo-cc.jpg
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.8",
-    "reviewCount": "25"
+    "reviewCount": "{{ (testimonials.studio[locale] or testimonials.studio['fr']).length }}"
   },
   "sameAs": [
     "https://www.booking.com/hotel/ch/cedric-studio.fr.html",

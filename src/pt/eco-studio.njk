@@ -434,7 +434,7 @@ ogImage: assets/img/logo-cc.jpg
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.8",
-    "reviewCount": "25"
+    "reviewCount": "{{ (testimonials.studio[locale] or testimonials.studio['fr']).length }}"
   },
   "review": [
     {% for testimonial in testimonials.studio[locale] or testimonials.studio['pt'] %}
