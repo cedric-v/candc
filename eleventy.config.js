@@ -138,6 +138,20 @@ module.exports = function (eleventyConfig) {
       console.error('Error loading translations:', e);
     }
 
+    // Nombre d'avis studio réellement affichés (src/_data/testimonials.json),
+    // pour que `aggregateRating.reviewCount` ne dérive jamais du contenu.
+    let studioReviewCount = 0;
+    try {
+      const testimonialsPath = path.join(__dirname, 'src', '_data', 'testimonials.json');
+      if (fs.existsSync(testimonialsPath)) {
+        const testimonialsData = JSON.parse(fs.readFileSync(testimonialsPath, 'utf8'));
+        const studioTestimonials = testimonialsData.studio || {};
+        studioReviewCount = (studioTestimonials[locale] || studioTestimonials.fr || []).length;
+      }
+    } catch (e) {
+      console.error('Error loading testimonials:', e);
+    }
+
     const t = translations[locale] || translations['fr'] || {};
 
     // Déterminer le type de page basé sur l'URL
@@ -259,8 +273,8 @@ module.exports = function (eleventyConfig) {
         ],
         "aggregateRating": {
           "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "reviewCount": "25"
+          "ratingValue": "4.91",
+          "reviewCount": String(studioReviewCount || 0)
         }
       };
       if (isBookingPage) {
