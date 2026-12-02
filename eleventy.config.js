@@ -273,7 +273,7 @@ module.exports = function (eleventyConfig) {
         ],
         "aggregateRating": {
           "@type": "AggregateRating",
-          "ratingValue": "4.8",
+          "ratingValue": "4.91",
           "reviewCount": String(studioReviewCount || 0)
         }
       };
