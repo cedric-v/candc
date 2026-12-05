@@ -16,7 +16,13 @@
     <title>{{ t.home }} | {{ t.siteName }}</title>
     {% endif %}
     <meta name="description" content="{{ description or t.siteDescription }}">
-    <meta name="robots" content="{{ (robots ~ ', max-image-preview:large') if robots else 'index, follow, max-image-preview:large' }}">
+    {#- Balise meta robots : gabarit imposé (Architecture SEO des sites web §7bis).
+        `-1` = aucune limite ; un max-snippet chiffré écarte aussi le site des
+        Aperçus IA et du Mode IA de Google. -#}
+    {% set robotsDefault = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' %}
+    {% set robotsIsNoindex = robots and ('noindex' in robots or 'none' in robots) %}
+    {% set robotsContent = robots if robotsIsNoindex else robotsDefault %}
+    <meta name="robots" content="{{ robotsContent }}">
     <link rel="alternate" href="https://candc.ch/llms.txt" type="text/plain" title="LLMs.txt">
     <link rel="describedby" href="https://candc.ch/.well-known/site-context.json" type="application/json">
     
