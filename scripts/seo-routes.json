@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "site": "https://candc.ch",
+  "routes": [
+    {
+      "path": "/de/",
+      "canonical": "https://candc.ch/de/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/de/about/",
+      "canonical": "https://candc.ch/de/about/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/de/contact/",
+      "canonical": "https://candc.ch/de/contact/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/de/eco-studio/",
+      "canonical": "https://candc.ch/de/eco-studio/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/de/eco-studio/booking/",
+      "canonical": "https://candc.ch/de/eco-studio/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/de/location/",
+      "canonical": "https://candc.ch/de/location/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/de/parking/",
+      "canonical": "https://candc.ch/de/parking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/de/parking/booking/",
+      "canonical": "https://candc.ch/de/parking/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/en/",
+      "canonical": "https://candc.ch/en/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/en/about/",
+      "canonical": "https://candc.ch/en/about/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/en/contact/",
+      "canonical": "https://candc.ch/en/contact/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/en/eco-studio/",
+      "canonical": "https://candc.ch/en/eco-studio/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/en/eco-studio/booking/",
+      "canonical": "https://candc.ch/en/eco-studio/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/en/location/",
+      "canonical": "https://candc.ch/en/location/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/en/parking/",
+      "canonical": "https://candc.ch/en/parking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/en/parking/booking/",
+      "canonical": "https://candc.ch/en/parking/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/es/",
+      "canonical": "https://candc.ch/es/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/es/about/",
+      "canonical": "https://candc.ch/es/about/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/es/contact/",
+      "canonical": "https://candc.ch/es/contact/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/es/eco-studio/",
+      "canonical": "https://candc.ch/es/eco-studio/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/es/eco-studio/booking/",
+      "canonical": "https://candc.ch/es/eco-studio/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/es/location/",
+      "canonical": "https://candc.ch/es/location/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/es/parking/",
+      "canonical": "https://candc.ch/es/parking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/es/parking/booking/",
+      "canonical": "https://candc.ch/es/parking/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/fr/",
+      "canonical": "https://candc.ch/fr/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/fr/about/",
+      "canonical": "https://candc.ch/fr/about/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/fr/contact/",
+      "canonical": "https://candc.ch/fr/contact/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/fr/eco-studio/",
+      "canonical": "https://candc.ch/fr/eco-studio/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/fr/eco-studio/booking/",
+      "canonical": "https://candc.ch/fr/eco-studio/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/fr/legal/",
+      "canonical": "https://candc.ch/fr/legal/",
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "path": "/fr/location/",
+      "canonical": "https://candc.ch/fr/location/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/fr/parking/",
+      "canonical": "https://candc.ch/fr/parking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/fr/parking/booking/",
+      "canonical": "https://candc.ch/fr/parking/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/it/",
+      "canonical": "https://candc.ch/it/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/it/about/",
+      "canonical": "https://candc.ch/it/about/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/it/contact/",
+      "canonical": "https://candc.ch/it/contact/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/it/eco-studio/",
+      "canonical": "https://candc.ch/it/eco-studio/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/it/eco-studio/booking/",
+      "canonical": "https://candc.ch/it/eco-studio/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/it/location/",
+      "canonical": "https://candc.ch/it/location/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/it/parking/",
+      "canonical": "https://candc.ch/it/parking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/it/parking/booking/",
+      "canonical": "https://candc.ch/it/parking/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/nl/",
+      "canonical": "https://candc.ch/nl/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/nl/about/",
+      "canonical": "https://candc.ch/nl/about/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/nl/contact/",
+      "canonical": "https://candc.ch/nl/contact/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/nl/eco-studio/",
+      "canonical": "https://candc.ch/nl/eco-studio/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/nl/eco-studio/booking/",
+      "canonical": "https://candc.ch/nl/eco-studio/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/nl/location/",
+      "canonical": "https://candc.ch/nl/location/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/nl/parking/",
+      "canonical": "https://candc.ch/nl/parking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/nl/parking/booking/",
+      "canonical": "https://candc.ch/nl/parking/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/pt/",
+      "canonical": "https://candc.ch/pt/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/pt/about/",
+      "canonical": "https://candc.ch/pt/about/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/pt/contact/",
+      "canonical": "https://candc.ch/pt/contact/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/pt/eco-studio/",
+      "canonical": "https://candc.ch/pt/eco-studio/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/pt/eco-studio/booking/",
+      "canonical": "https://candc.ch/pt/eco-studio/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/pt/location/",
+      "canonical": "https://candc.ch/pt/location/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/pt/parking/",
+      "canonical": "https://candc.ch/pt/parking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    },
+    {
+      "path": "/pt/parking/booking/",
+      "canonical": "https://candc.ch/pt/parking/booking/",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "nl",
+        "pt"
+      ]
+    }
+  ]
+}
