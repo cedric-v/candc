@@ -4,8 +4,8 @@ Backlog non bloquant. Les garde-fous SEO déjà en place sont décrits dans `REA
 
 ## SEO — meta robots et Aperçus IA (2026-12-05)
 
-- [ ] **Vendorer `seo-guard` dans ce dépôt** : la copie autonome de `tools/seo-guard` n'existe pas ici (`scripts/seo-audit.mjs` absent), donc la balise meta robots n'est contrôlée par rien — elle est corrigée à la main et peut régresser silencieusement.
-  - ajouter le dépôt à `tools/seo-guard/targets.json`, puis `cd tools/seo-guard && node sync.mjs --only candc` (copie versionnée + empreinte vérifiée à chaque exécution) ;
-  - créer `scripts/seo-audit.config.mjs` : `dist` (adapter : racine, `_site` ou `public` ; exclure les dossiers d'assets), `site`, `sitemaps`, `robots`, `routeBaseline`, `report` ;
-  - générer le manifeste de routes (`npm run seo:manifest`) et brancher `seo:audit` dans le build et la CI.
-  - Doctrine : `cedric-foundation/3 CAPITALISATION-CONNAISSANCES/Architecture SEO des sites web.md` §7bis.
+- [x] **Balise meta robots** alignée sur `index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1` (`src/_includes/base.njk`), variantes `noindex` conservées.
+- [x] **`seo-guard` vendé dans `scripts/`** (v1.1.1) et branché sur le build : `npm run build` = build Eleventy + audit bloquant (`seo:audit`, `seo:manifest`, `seo:smoke`).
+  - config : `scripts/seo-audit.config.mjs` — site multi-langues, `requireXDefault: true`, `excludePrefixes: ['/.well-known/']` (fichiers d'agent, pas des pages HTML indexables).
+  - la page racine `/` (bascule client vers `/fr/`) est passée en `noindex, follow` et les fichiers `.well-known/` sont exclus du sitemap : ils y figuraient alors qu'ils ne sont ni canoniques ni balisés.
+- [ ] **12 avertissements d'audit à traiter** (non bloquants) : liens internes vers `/xx/legal/` qui répond en redirection (`linkToRedirect`) et routes masquées par les règles génériques `_redirects` (`redirectShadowsPage`).
