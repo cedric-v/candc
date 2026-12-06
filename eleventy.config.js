@@ -114,7 +114,7 @@ module.exports = function (eleventyConfig) {
 
   // 7. Filtre pour construire l'URL complète de l'image OG
   eleventyConfig.addFilter("buildOgImageUrl", function (imagePath) {
-    if (!imagePath) imagePath = 'assets/img/logo-cc.jpg';
+    if (!imagePath) imagePath = 'assets/img/og-studio.jpg';
     if (imagePath.startsWith('http')) return imagePath;
     if (imagePath.startsWith('/')) return 'https://candc.ch' + imagePath;
     return 'https://candc.ch/' + imagePath;
@@ -198,13 +198,14 @@ module.exports = function (eleventyConfig) {
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "Customer Service",
-        "availableLanguage": ["French", "English", "German", "Spanish", "Portuguese"]
+        "telephone": "+41766738311",
+        "availableLanguage": ["French", "English", "German", "Spanish", "Portuguese", "Italian", "Dutch"]
       },
       "areaServed": {
         "@type": "City",
         "name": "Fribourg"
       },
-      "priceRange": "$$",
+      "priceRange": "CHF 22-160",
       "sameAs": [
         "https://www.booking.com/hotel/ch/cedric-studio.fr.html",
         "https://fr.airbnb.ch/rooms/4116019"
@@ -237,8 +238,8 @@ module.exports = function (eleventyConfig) {
           "latitude": "46.8250",
           "longitude": "7.1030"
         },
-        "telephone": "+41 XX XXX XX XX",
-        "priceRange": "$$",
+        "telephone": "+41766738311",
+        "priceRange": "CHF 120-160",
         "amenityFeature": [
           {
             "@type": "LocationFeatureSpecification",
@@ -284,7 +285,9 @@ module.exports = function (eleventyConfig) {
           "name": pageTitle || "Book the eco studio directly"
         };
       }
-      schemas.push(lodgingBusiness);
+      // Hors reservation, la page eco-studio porte deja son propre JSON-LD
+      // (avis, tarifs, telephone) : ne pas dupliquer l'entite.
+      if (isBookingPage) schemas.push(lodgingBusiness);
 
     } else if (pageType === 'AutomotiveBusiness') {
       // Page Parking
@@ -350,7 +353,7 @@ module.exports = function (eleventyConfig) {
           "name": pageTitle || "Book the parking space directly"
         };
       }
-      schemas.push(automotiveBusiness);
+      if (isBookingPage) schemas.push(automotiveBusiness);
 
     } else if (pageType === 'Place') {
       // Page Location
@@ -427,8 +430,8 @@ module.exports = function (eleventyConfig) {
       schemas.push(webPage);
     }
 
-    // BreadcrumbList pour toutes les pages sauf l'accueil
-    if (url !== '/' && !url.includes('/index')) {
+    // BreadcrumbList pour toutes les pages sauf l'accueil (racine et accueil localisé)
+    if (url !== '/' && url !== `/${locale}/` && !url.includes('/index')) {
       const breadcrumbList = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -437,7 +440,7 @@ module.exports = function (eleventyConfig) {
             "@type": "ListItem",
             "position": 1,
             "name": t.home || "Accueil",
-            "item": baseUrl + (locale === 'fr' ? '/' : '/' + locale + '/')
+            "item": baseUrl + '/' + locale + '/'
           }
         ]
       };

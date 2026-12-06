@@ -226,6 +226,14 @@ a:hover {
   color: var(--primary-color);
 }
 
+.hero-title-sub {
+  display: block;
+  margin-top: var(--spacing-sm);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
 .section-title {
   font-size: clamp(1.875rem, 5vw, 2.5rem);
   font-weight: 700;
