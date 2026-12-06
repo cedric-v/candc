@@ -228,7 +228,7 @@ module.exports = function (eleventyConfig) {
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "CH",
-          "addressLocality": "Formangueires",
+          "addressLocality": "La Sonnaz",
           "addressRegion": "Fribourg",
           "postalCode": "1782",
           "streetAddress": "Impasse de la Pommeraie 5"
@@ -303,7 +303,7 @@ module.exports = function (eleventyConfig) {
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "CH",
-          "addressLocality": "Formangueires",
+          "addressLocality": "La Sonnaz",
           "addressRegion": "Fribourg",
           "postalCode": "1782",
           "streetAddress": "Impasse de la Pommeraie 5"
@@ -365,7 +365,7 @@ module.exports = function (eleventyConfig) {
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "CH",
-          "addressLocality": "Formangueires",
+          "addressLocality": "La Sonnaz",
           "addressRegion": "Fribourg",
           "postalCode": "1782",
           "streetAddress": "Impasse de la Pommeraie 5"
