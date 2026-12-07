@@ -34,7 +34,7 @@ jobs:
       # vérifier, quand le build du commit a été « skipped » (supplanté par un
       # push plus récent), que le deployment canonique contient bien ce commit
       # (`git merge-base --is-ancestor`).
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
