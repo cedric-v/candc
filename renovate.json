@@ -29,6 +29,11 @@
   },
   "packageRules": [
     {
+      "description": "cross-spawn 8 removes its default export and breaks npm-run-all2 (run-s/npm-run-all fail with 'does not provide an export named default'): stay on 7 until npm-run-all2 supports 8",
+      "matchPackageNames": ["cross-spawn"],
+      "allowedVersions": "<8"
+    },
+    {
       "description": "devDependencies et build : minor + patch en auto-merge (CI bloque si regression)",
       "matchDepTypes": [
         "devDependencies"
