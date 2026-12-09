@@ -1686,6 +1686,7 @@ input.form-input[type="date"] {
   min-width: 56px;
   /* Avoid layout shift */
   object-fit: contain;
+  border-radius: var(--border-radius-md);
   transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
