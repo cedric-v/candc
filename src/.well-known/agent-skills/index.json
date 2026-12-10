@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Help a traveller choose between the C&C parking space and the eco studio near Fribourg, and point to the right booking page.",
       "url": "/.well-known/agent-skills/find-candc-stay/SKILL.md",
-      "digest": "sha256:b87a82c6ceaa61667eb04f8c44ec719e31de029628b3bad77517f7597cc16db8"
+      "digest": "sha256:76059da130a4a004be3710864826d73e54ce3424632ab59bda718913ff1868b7"
     },
     {
       "name": "check-availability",
@@ -20,7 +20,7 @@
       "type": "skill-md",
       "description": "Calculate a direct-booking quote for a C&C stay, including city tax and long-stay discounts.",
       "url": "/.well-known/agent-skills/quote-stay/SKILL.md",
-      "digest": "sha256:1aea35a4d917f9e1b8f5bd4dd703d7129793f10b915c7bb1d1a4b02229f9b5dc"
+      "digest": "sha256:8fbd4a53623c12d6c6a422e4ff4fda7310c97f81aef3aee0b76d2f04bfe4e231"
     },
     {
       "name": "start-booking",
