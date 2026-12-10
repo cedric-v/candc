@@ -1,8 +1,13 @@
+{# Capture du profil Airbnb : versions localisées, une seule image pour toutes
+   les autres langues. Pour ajouter une langue, déposer
+   assets/img/cedric-superhote-airbnb-<locale>.jpg et l'ajouter à la table. #}
+{% set superhostImages = { "fr": "assets/img/cedric-superhote-airbnb-fr.jpg" } %}
+{% set superhostImage = superhostImages[locale] or "assets/img/cedric-superhote-airbnb.jpg" %}
 {% if not hideSuperhostLink %}
 <a href="https://www.airbnb.ch/rooms/4116019" target="_blank" rel="noopener noreferrer" class="superhost-link no-underline hover:opacity-90 transition-opacity">
 {% endif %}
   <div class="superhost-badge mt-12 mb-12 flex items-center justify-center gap-md">
-    {% image "assets/img/cedric-superhote-airbnb.jpg", "Superhost Airbnb", "superhost-image rounded-lg shadow-sm", "lazy", "(max-width: 768px) 100vw, 480px" %}
+    {% image superhostImage, "Superhost Airbnb", "superhost-image rounded-lg shadow-sm", "lazy", "(max-width: 768px) 100vw, 480px" %}
     <div class="text-left">
       <p class="font-bold text-lg text-primary">{{ t.superhost.text }}</p>
       <p class="text-muted">{{ t.superhost.subtext }}</p>
