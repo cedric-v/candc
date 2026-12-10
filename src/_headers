@@ -16,3 +16,24 @@
 
 /sitemap.xml
   Content-Type: application/xml; charset=UTF-8
+
+# --- Découverte agents (RFC 8288 / RFC 9727) ---------------
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog"
+  Link: </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
+
+/fr/
+  Link: </.well-known/api-catalog>; rel="api-catalog"
+  Link: </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; charset=utf-8
+
+/.well-known/*.json
+  Content-Type: application/json; charset=utf-8
+
