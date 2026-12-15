@@ -20,6 +20,8 @@ const TURNSTILE_SITE_KEY = process.env.TURNSTILE_SITE_KEY || "";
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/llms.txt": "llms.txt" });
+  // Clé IndexNow (scripts/indexnow.mjs) : publique, servie à la racine.
+  eleventyConfig.addPassthroughCopy({ "src/cf4675b822800028340dc6796016acb4.txt": "cf4675b822800028340dc6796016acb4.txt" });
   eleventyConfig.addPassthroughCopy({ "src/.well-known": ".well-known" });
 
   // 0. Variables de build exposées aux templates (voir .env.example)

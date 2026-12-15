@@ -32,3 +32,14 @@ description = "Export Google Sites historique contenant une clé à révoquer"
 paths = [
   '''google_sites_dump\.html''',
 ]
+
+# Clé IndexNow (scripts/indexnow.mjs) : publique PAR CONCEPTION. Elle est servie
+# à la racine du site (`/<clé>.txt`) pour prouver la propriété auprès de Bing, et
+# n'ouvre aucun accès. La règle `generic-api-key` la prend pour un secret à cause
+# du mot `key`. On filtre la ligne de configuration, et rien d'autre.
+[[allowlists]]
+description = "Clé IndexNow publique (scripts/seo-audit.config.mjs)"
+regexTarget = "line"
+regexes = [
+  '''^\s*indexnow:\s*\{\s*key:\s*['"][0-9a-f]{32}['"]\s*\},?\s*$''',
+]
