@@ -43,6 +43,11 @@ jobs:
           node-version: '26'
           cache: npm
 
+      # IndexNow : instantané du sitemap en ligne AVANT que le build Cloudflare
+      # Pages de ce commit soit publié (voir scripts/indexnow.mjs).
+      - name: IndexNow — instantané du sitemap en ligne
+        run: node scripts/indexnow.mjs snapshot
+
       - name: Wait for Pages deployment (API token)
         if: env.CF_API_TOKEN != ''
         run: node scripts/wait-for-pages-deploy.mjs
@@ -64,6 +69,12 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      # Attend que la production serve ce build, puis signale à Bing les seules
+      # URL modifiées ; n'échoue jamais le workflow.
+      - name: IndexNow — signaler les URL modifiées
+        continue-on-error: true
+        run: node scripts/indexnow.mjs submit
 
       - name: Run local tests
         run: npm test

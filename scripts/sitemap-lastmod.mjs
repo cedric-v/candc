@@ -1,4 +1,4 @@
-// >>> seo-guard:vendor v1.1.1 sha256:14f990eac9ea
+// >>> seo-guard:vendor v1.2.0 sha256:14f990eac9ea
 // Source de vérité : tools/seo-guard/sitemap-lastmod.mjs — cette copie est générée.
 // Ne pas éditer ici : corriger l'amont puis resynchroniser (`npm run sync`).
 // <<< seo-guard:vendor

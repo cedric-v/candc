@@ -1,4 +1,4 @@
-// >>> seo-guard:vendor v1.1.1 sha256:0edf11e20b4e
+// >>> seo-guard:vendor v1.2.0 sha256:0edf11e20b4e
 // Source de vérité : tools/seo-guard/description.cjs — cette copie est générée.
 // Ne pas éditer ici : corriger l'amont puis resynchroniser (`npm run sync`).
 // <<< seo-guard:vendor
