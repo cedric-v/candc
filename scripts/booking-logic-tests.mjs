@@ -1,5 +1,6 @@
 import { DEFAULT_UNITS } from "../functions/_lib/catalog.js";
 import { calculateQuoteFromResolvedUnit } from "../functions/_lib/pricing.js";
+import { addDays, getCurrentIsoDateInZone } from "../functions/_lib/date.js";
 import { buildAutomaticRefundPlan } from "../functions/_lib/refunds.js";
 import { buildReservationFeed } from "../functions/_lib/ics.js";
 import { isIcsCalendarDocument, parseIcsEvents } from "../functions/_lib/ics-import.js";
@@ -171,6 +172,32 @@ function runPricingTests() {
   assertEqual(parkingQuote.optionsAmount, 10, "Parking WC-shower should cost CHF 10 for a 2-night stay (first 7 nights)");
   assertEqual(parkingQuote.totalAmount, 63.55, "Parking total should include 2.5% payment fee");
 
+  const parkingFixedFeeQuote = calculateQuoteFromResolvedUnit(
+    {
+      ...parking,
+      unitType: parking.unitType,
+      displayName: parking.displayName,
+      checkInStartTime: parking.checkInStartTime,
+      currency: parking.currency,
+    },
+    createNightlyRates("2027-06-01", 2, 20),
+    {
+      unitCode: "parking-space",
+      checkInDate: "2027-06-01",
+      checkOutDate: "2027-06-03",
+      adults: 2,
+      children: 1,
+      infants: 0,
+      wcShowerRequested: true,
+      nonRefundableSelected: false,
+    },
+    { ...config, paymentFeeFixedChf: 0.3 },
+  );
+
+  // 62 × 2.5 % + 0.30 = 1.85 : the fixed part is ADDED to the percentage.
+  assertEqual(parkingFixedFeeQuote.paymentFeeAmount, 1.85, "Payment fee should add the fixed CHF part to the percentage");
+  assertEqual(parkingFixedFeeQuote.totalAmount, 63.85, "Parking total should include the fixed payment fee");
+
   const parkingWc8NightQuote = calculateQuoteFromResolvedUnit(
     {
       ...parking,
@@ -242,6 +269,11 @@ function runPricingTests() {
   );
 
   assertEqual(parkingLongStayQuote.appliedLongStayDiscountRate, 0.1, "Parking should apply 10% long-stay discount from 7 nights");
+  // 7 × 20 = 140, −10 % = −14, tourist tax 7 × 3 = 21 → subtotal 147.
+  assertEqual(parkingLongStayQuote.longStayDiscountAmount, 14, "Parking long-stay discount should be 10% of accommodation");
+  assertEqual(Math.round(parkingLongStayQuote.subtotalBeforeFees * 100), 14700, "Parking long-stay discount should be SUBTRACTED from the subtotal");
+  assertEqual(parkingLongStayQuote.paymentFeeAmount, 3.68, "Parking payment fee should be computed on the discounted subtotal");
+  assertEqual(parkingLongStayQuote.totalAmount, 150.68, "Parking long-stay total should reflect the discount");
 
   const parking16NightQuote = calculateQuoteFromResolvedUnit(
     {
@@ -343,6 +375,12 @@ function runPricingTests() {
   assertEqual(studioQuote.longStayDiscountAmount, 77.7, "Studio 7+ night discount should now be folded into the long-stay discount");
   assertEqual(studioQuote.weeklyStayDiscountAmount, 0, "Legacy weekly discount should no longer be applied separately");
   assertEqual(studioQuote.nonRefundableDiscountAmount, 69.93, "Studio non-refundable discount should apply after the merged long-stay discount");
+  // 693 + 84 + 42 − 77.70 − 69.93 = 671.37 ; fee 2.5 % = 16.78 → 688.15.
+  // subtotalBeforeFees is not rounded by pricing.js (671.3699999999999): compare in cents.
+  assertEqual(Math.round(studioQuote.subtotalBeforeFees * 100), 67137, "Studio subtotal should SUBTRACT both the long-stay and the non-refundable discounts");
+  assertEqual(studioQuote.paymentFeeAmount, 16.78, "Studio payment fee should be computed on the discounted subtotal");
+  assertEqual(studioQuote.totalAmount, 688.15, "Studio total should reflect both discounts");
+  assertEqual(studioQuote.refundablePolicyType, "non_refundable", "Choosing the discount should make the stay non-refundable");
 
   const studioLongStayQuote = calculateQuoteFromResolvedUnit(
     {
@@ -415,6 +453,91 @@ function runPricingTests() {
   );
 
   assertEqual(studioSixtyNightQuote.appliedLongStayDiscountRate, 0.3, "Studio should apply 30% long-stay discount from 60 nights");
+
+  // Tiers as an admin might type them: unsorted, duplicated, strings, invalid rows.
+  const messyTiersUnit = {
+    ...parking,
+    settings: {
+      ...parking.settings,
+      longStayDiscountTiers: [
+        { minNights: 7, rate: 0.05 },
+        { minNights: 0, rate: 0.5 },
+        { minNights: 14, rate: 0 },
+        { minNights: 7, rate: 0.1 },
+        { minNights: "3", rate: "0.02" },
+        null,
+      ],
+    },
+  };
+  const tierRateFor = (nights) =>
+    calculateQuoteFromResolvedUnit(
+      messyTiersUnit,
+      createNightlyRates("2027-06-01", nights, 20),
+      {
+        unitCode: "parking-space",
+        checkInDate: "2027-06-01",
+        checkOutDate: addDays("2027-06-01", nights),
+        adults: 1,
+        children: 0,
+        infants: 0,
+        wcShowerRequested: false,
+        nonRefundableSelected: false,
+      },
+      config,
+    ).appliedLongStayDiscountRate;
+
+  assertEqual(tierRateFor(2), 0, "No tier should apply below the smallest valid threshold (0-night and 0-rate rows are ignored)");
+  assertEqual(tierRateFor(3), 0.02, "A tier typed as strings should still apply from its threshold");
+  assertEqual(tierRateFor(7), 0.1, "Duplicate thresholds should keep the highest rate");
+  assertEqual(tierRateFor(20), 0.1, "A 0% tier should not override a lower valid tier");
+
+  // Arrival within 24 h: the stay is forced non-refundable WITHOUT the discount.
+  const today = getCurrentIsoDateInZone(config.timeZone);
+  const lastMinuteQuote = calculateQuoteFromResolvedUnit(
+    { ...studio, checkInStartTime: "23:59:00" },
+    createNightlyRates(today, 2, 99),
+    {
+      unitCode: "eco-studio",
+      checkInDate: today,
+      checkOutDate: addDays(today, 2),
+      adults: 1,
+      children: 0,
+      infants: 0,
+      wcShowerRequested: false,
+      nonRefundableSelected: true,
+    },
+    config,
+  );
+
+  assert(lastMinuteQuote.arrivalLessThan24h, "Same-day arrival should be detected as less than 24 h away");
+  assertEqual(lastMinuteQuote.canSelectNonRefundableDiscount, false, "Last-minute stays should not offer the non-refundable discount");
+  assertEqual(lastMinuteQuote.nonRefundableDiscountAmount, 0, "Last-minute stays should not get the non-refundable discount");
+  assertEqual(lastMinuteQuote.refundablePolicyType, "non_refundable", "Last-minute stays should be non-refundable");
+
+  // Cleaning fee: charged only on short stays, below the configured threshold.
+  const cleaningUnit = {
+    ...parking,
+    settings: { ...parking.settings, cleaningFeeChf: 30, cleaningFeeThresholdNights: 3 },
+  };
+  const cleaningOptionsFor = (nights) =>
+    calculateQuoteFromResolvedUnit(
+      cleaningUnit,
+      createNightlyRates("2027-06-01", nights, 20),
+      {
+        unitCode: "parking-space",
+        checkInDate: "2027-06-01",
+        checkOutDate: addDays("2027-06-01", nights),
+        adults: 1,
+        children: 0,
+        infants: 0,
+        wcShowerRequested: false,
+        nonRefundableSelected: false,
+      },
+      config,
+    ).optionsAmount;
+
+  assertEqual(cleaningOptionsFor(2), 30, "A stay below the threshold should pay the cleaning fee");
+  assertEqual(cleaningOptionsFor(3), 0, "A stay at the threshold should not pay the cleaning fee");
 }
 
 function runRefundPlanTests() {
