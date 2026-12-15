@@ -21,3 +21,7 @@ config.gsc.json
 .dev.vars.*
 !.dev.vars.example
 *.pem
+
+# Métriques locales (crapper, c8)
+.metrics/
+coverage/
