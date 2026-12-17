@@ -19,11 +19,6 @@ layout: null
           {%- set cleanUrl = page.url -%}
           {%- if cleanUrl != "/" -%}
           {%- set fullUrl = "https://candc.ch" + cleanUrl -%}
-          {%- if page.date -%}
-            {%- set lastmod = page.date | date("YYYY-MM-DD") -%}
-          {%- else -%}
-            {%- set lastmod = "now" | date("YYYY-MM-DD") -%}
-          {%- endif -%}
           {%- set changefreq = "monthly" -%}
           {%- if cleanUrl == "/fr/" or cleanUrl == "/en/" or cleanUrl == "/de/" or cleanUrl == "/es/" or cleanUrl == "/pt/" or cleanUrl == "/it/" or cleanUrl == "/nl/" -%}
             {%- set changefreq = "weekly" -%}
@@ -34,7 +29,7 @@ layout: null
           {%- endif -%}
   <url>
     <loc>{{ fullUrl }}</loc>
-    <lastmod>{{ lastmod }}</lastmod>
+    {% set modified = page.inputPath | gitLastmod %}{% if modified %}<lastmod>{{ modified }}</lastmod>{% endif %}
     <changefreq>{{ changefreq }}</changefreq>
     <priority>{{ priority }}</priority>
     {%- set languages = ['fr', 'en', 'de', 'es', 'pt', 'it', 'nl'] -%}

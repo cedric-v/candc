@@ -43,11 +43,6 @@ jobs:
           node-version: '26'
           cache: npm
 
-      # IndexNow : instantané du sitemap en ligne AVANT que le build Cloudflare
-      # Pages de ce commit soit publié (voir scripts/indexnow.mjs).
-      - name: IndexNow — instantané du sitemap en ligne
-        run: node scripts/indexnow.mjs snapshot
-
       - name: Wait for Pages deployment (API token)
         if: env.CF_API_TOKEN != ''
         run: node scripts/wait-for-pages-deploy.mjs
@@ -70,11 +65,24 @@ jobs:
       - name: Build site
         run: npm run build
 
-      # Attend que la production serve ce build, puis signale à Bing les seules
-      # URL modifiées ; n'échoue jamais le workflow.
-      - name: IndexNow — signaler les URL modifiées
+      - name: IndexNow — restaurer le dernier lot accepté
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .indexnow-accepted.json
+          key: indexnow-content-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-content-v1-
+
+      - name: IndexNow — vérifier la production et signaler les changements
+        id: indexnow
         continue-on-error: true
-        run: node scripts/indexnow.mjs submit
+        run: node scripts/indexnow.mjs publish
+
+      - name: IndexNow — mémoriser les empreintes après acceptation
+        if: steps.indexnow.outcome == 'success'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .indexnow-accepted.json
+          key: indexnow-content-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Run local tests
         run: npm test
