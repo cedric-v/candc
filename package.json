@@ -44,6 +44,7 @@
     "html-minifier-next": "^9.1.1"
   },
   "overrides": {
-    "cross-spawn": "^7.1.2"
+    "cross-spawn": "^7.1.2",
+    "css-what": "^8.1.0"
   }
 }
