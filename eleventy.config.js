@@ -1,3 +1,4 @@
+const { gitLastmod } = require('./scripts/sitemap-lastmod.mjs');
 // eleventy.config.js
 const i18n = require("eleventy-plugin-i18n");
 const Image = require("@11ty/eleventy-img").default;
@@ -19,6 +20,7 @@ const GA_MEASUREMENT_ID = process.env.GA_MEASUREMENT_ID || "G-XXXXXXXXXX";
 const TURNSTILE_SITE_KEY = process.env.TURNSTILE_SITE_KEY || "";
 
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addFilter("gitLastmod", gitLastmod);
   eleventyConfig.addPassthroughCopy({ "src/llms.txt": "llms.txt" });
   // Clé IndexNow (scripts/indexnow.mjs) : publique, servie à la racine.
   eleventyConfig.addPassthroughCopy({ "src/cf4675b822800028340dc6796016acb4.txt": "cf4675b822800028340dc6796016acb4.txt" });

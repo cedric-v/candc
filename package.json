@@ -4,7 +4,7 @@
   "main": "index.js",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "npm run build:unverified && npm run seo:audit",
+    "build": "npm run build:unverified && npm run seo:audit && node scripts/indexnow.mjs manifest",
     "optimize:images": "node scripts/optimize-images.js",
     "test:smoke": "node scripts/smoke-tests.js",
     "test:logic": "node scripts/booking-logic-tests.mjs",
