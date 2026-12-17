@@ -1,4 +1,4 @@
-// >>> seo-guard:vendor v1.2.0 sha256:c51048b7e986
+// >>> seo-guard:vendor v1.2.0 sha256:6cb6ffc65fc7
 // Source de vérité : tools/seo-guard/sitemap-lastmod.mjs — cette copie est générée.
 // Ne pas éditer ici : corriger l'amont puis resynchroniser (`npm run sync`).
 // <<< seo-guard:vendor
@@ -34,7 +34,14 @@
  * plutôt que de mentir.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 
 /** Extensions de page possibles dans le dossier de pages. */
@@ -214,9 +221,49 @@ export function createLastmodResolver(root = process.cwd(), options = {}) {
 
 // Filtre Eleventy : conserver l'heure et ne jamais dater une page avec le mtime du checkout.
 let gitFiles;
+const snapshotPath = "scripts/sitemap-inputs.json";
+const inputs = new Map();
+
+function sourceId(file) {
+  return createHash("sha256")
+    .update(file)
+    .update("\0")
+    .update(readFileSync(file))
+    .digest("hex");
+}
+
+// Les builds Pages autonomes peuvent ne disposer que du dernier commit.
+// Conserver uniquement une date vérifiée pour le même fichier au contenu identique.
 export function gitLastmod(inputPath) {
   if (!inputPath) return "";
-  const root = process.cwd();
-  gitFiles ??= isShallowRepo(root) ? new Map() : readGitDates(root);
-  return gitFiles.get(inputPath.replace(/^\.\//, "")) ?? "";
+  const file = inputPath.replace(/^\.\//, "");
+  if (!gitFiles) {
+    gitFiles = isShallowRepo(process.cwd())
+      ? new Map()
+      : readGitDates(process.cwd());
+    if (!gitFiles.size && existsSync(snapshotPath)) {
+      for (const [id, date] of Object.entries(
+        JSON.parse(readFileSync(snapshotPath, "utf8")),
+      ))
+        inputs.set(id, date);
+    }
+    if (gitFiles.size && process.env.SEO_RECORD_DATES === "1") {
+      process.once("beforeExit", (code) => {
+        if (!code && inputs.size)
+          writeFileSync(
+            snapshotPath,
+            JSON.stringify(Object.fromEntries([...inputs].sort()), null, 2) +
+              "\n",
+          );
+      });
+    }
+  }
+  if (!gitFiles.size)
+    return inputs.size && existsSync(file)
+      ? (inputs.get(sourceId(file)) ?? "")
+      : "";
+  const date = gitFiles.get(file);
+  if (date && process.env.SEO_RECORD_DATES === "1")
+    inputs.set(sourceId(file), date);
+  return date ?? "";
 }
