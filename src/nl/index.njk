@@ -1,7 +1,7 @@
 ---
 layout: base.njk
-title: Eco Studio and van/camper parking in La Sonnaz, Fribourg, Switzerland
-description: Eco Studio and van/camper parking in La Sonnaz, Fribourg, Switzerland. Ideal central base to visit all of Switzerland.
+title: "Eco Studio en camperplaats in La Sonnaz, Fribourg"
+description: "Eco Studio en parkeerplaats voor camper of busje in La Sonnaz bij Fribourg, Zwitserland. Ideale centrale uitvalsbasis om heel Zwitserland te bezoeken."
 locale: nl
 permalink: /nl/
 ogImage: assets/img/og-studio.jpg
@@ -17,26 +17,26 @@ ogImage: assets/img/og-studio.jpg
 
   <div class="main-grid">
     <div class="card studio-gradient text-white">
-      <a href="{{ '/en/eco-studio/' | relativeUrl }}" class="card-link-wrapper">
+      <a href="{{ '/nl/eco-studio/' | relativeUrl }}" class="card-link-wrapper">
         {% image "assets/img/fond-hero-studio.jpg", "Eco Studio La Sonnaz", "card-hero-image", "lazy", "(max-width: 768px) 100vw, 550px" %}
         <h2 class="section-title text-white mb-4">{{ t.studio.title }}</h2>
       </a>
       <p class="mb-4 text-white/90">{{ t.studio.subtitle }}</p>
       <p class="mb-2 text-white/80 text-sm">{{ t.studio.size }} • {{ t.studio.minStay }}</p>
       <p class="mb-6 text-white/90">{{ t.studio.description }}</p>
-      <a href="{{ '/en/eco-studio/' | relativeUrl }}" class="btn btn-white">
+      <a href="{{ '/nl/eco-studio/' | relativeUrl }}" class="btn btn-white">
         {{ t.homeEcoStudioBtn }}
       </a>
     </div>
 
     <div class="card parking-gradient text-white">
-      <a href="{{ '/en/parking/' | relativeUrl }}" class="card-link-wrapper">
+      <a href="{{ '/nl/parking/' | relativeUrl }}" class="card-link-wrapper">
         {% image "assets/img/fond-hero-parking.jpg", "Parking La Sonnaz", "card-hero-image", "lazy", "(max-width: 768px) 100vw, 550px" %}
         <h2 class="section-title text-white mb-4">{{ t.parking.title }}</h2>
       </a>
       <p class="mb-4 text-white/90">{{ t.parking.subtitle }}</p>
       <p class="mb-6 text-white/90">{{ t.parking.description }}</p>
-      <a href="{{ '/en/parking/' | relativeUrl }}" class="btn btn-white">
+      <a href="{{ '/nl/parking/' | relativeUrl }}" class="btn btn-white">
         {{ t.homeParkingBtn }}
       </a>
     </div>
@@ -45,7 +45,7 @@ ogImage: assets/img/og-studio.jpg
   {% include "superhost.njk" %}
 
   <div class="card mt-12">
-    <h2 class="section-title mb-6">Why La Sonnaz on the outskirts of Fribourg?</h2>
+    <h2 class="section-title mb-6">Waarom La Sonnaz, aan de rand van Fribourg?</h2>
     <ul class="space-y-md">
       <li><span class="text-xl">📍</span><span>{{ t.seo.baseCentral }}</span></li>
       <li><span class="text-xl">🛣️</span><span>{{ t.seo.highway }}</span></li>
@@ -60,8 +60,8 @@ ogImage: assets/img/og-studio.jpg
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "C & C Eco Studio",
-  "description": "Eco Studio and van/camper parking in La Sonnaz, Fribourg, Switzerland",
-  "url": "https://candc.ch/en/",
+  "description": "Eco Studio en parkeerplaats voor camper of busje in La Sonnaz, Fribourg, Zwitserland",
+  "url": "https://candc.ch/nl/",
   "logo": "https://candc.ch/assets/img/logo-cc.jpg",
   "address": {
     "@type": "PostalAddress",
@@ -82,22 +82,22 @@ ogImage: assets/img/og-studio.jpg
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Rental services",
+    "name": "Verhuurdiensten",
     "itemListElement": [
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "LodgingBusiness",
           "name": "Eco Studio La Sonnaz",
-          "description": "34m² furnished studio with countryside view"
+          "description": "Gemeubileerde studio van 34 m² met uitzicht op het platteland"
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "ParkingFacility",
-          "name": "Parking La Sonnaz",
-          "description": "RV parking space near Fribourg"
+          "name": "Parkeerplaats La Sonnaz",
+          "description": "Camperplaats bij Fribourg"
         }
       }
     ]

@@ -96,7 +96,10 @@
       "note": "Note : les réservations effectuées via des offres spéciales \"Non-Remboursables\" ne bénéficient pas de cette flexibilité."
     },
     "footer": {
-      "legal": "Mentions Légales & CGV"
+      "legal": "Mentions Légales & CGV",
+      "manageCookies": "Gérer mes cookies",
+      "credit": "Site conçu par Cédric V. · un site clair, qui reste à vous",
+      "rights": "Tous droits réservés."
     },
     "cookies": {
       "title": "Respect de votre vie privée",
@@ -281,7 +284,10 @@
       "note": "Note: reservations made via \"Non-Refundable\" special offers do not benefit from this flexibility."
     },
     "footer": {
-      "legal": "Legal Notice & T&C"
+      "legal": "Legal Notice & T&C",
+      "manageCookies": "Manage my cookies",
+      "credit": "Website by Cédric V. · a clear site that stays yours",
+      "rights": "All rights reserved."
     },
     "cookies": {
       "title": "We respect your privacy",
@@ -466,7 +472,10 @@
       "note": "Hinweis: Buchungen über spezielle \"nicht erstattungsfähige\" Angebote profitieren nicht von dieser Flexibilität."
     },
     "footer": {
-      "legal": "Impressum & AGB"
+      "legal": "Impressum & AGB",
+      "manageCookies": "Meine Cookies verwalten",
+      "credit": "Website von Cédric V. · eine klare Website, die Ihnen gehört",
+      "rights": "Alle Rechte vorbehalten."
     },
     "cookies": {
       "title": "Wir respektieren Ihre Privatsphäre",
@@ -651,7 +660,10 @@
       "note": "Nota: las reservas realizadas a través de ofertas especiales \"No reembolsables\" no se benefician de esta flexibilidad."
     },
     "footer": {
-      "legal": "Aviso Legal y TyC"
+      "legal": "Aviso Legal y TyC",
+      "manageCookies": "Gestionar mis cookies",
+      "credit": "Sitio creado por Cédric V. · un sitio claro que sigue siendo suyo",
+      "rights": "Todos los derechos reservados."
     },
     "cookies": {
       "title": "Respetamos su privacidad",
@@ -836,7 +848,10 @@
       "note": "Nota: as reservas efectuadas através de ofertas especiais \"Não Reembolsáveis\" não beneficiam desta flexibilidade."
     },
     "footer": {
-      "legal": "Avisos Legais e Termos"
+      "legal": "Avisos Legais e Termos",
+      "manageCookies": "Gerir os meus cookies",
+      "credit": "Site criado por Cédric V. · um site claro, que continua a ser seu",
+      "rights": "Todos os direitos reservados."
     },
     "cookies": {
       "title": "Respeitamos a sua privacidade",
@@ -1021,7 +1036,10 @@
       "note": "Nota: le prenotazioni effettuate tramite offerte speciali \"Non rimborsabili\" non beneficiano di questa flessibilità."
     },
     "footer": {
-      "legal": "Note Legali e CGV"
+      "legal": "Note Legali e CGV",
+      "manageCookies": "Gestisci i miei cookie",
+      "credit": "Sito creato da Cédric V. · un sito chiaro, che resta vostro",
+      "rights": "Tutti i diritti riservati."
     },
     "cookies": {
       "title": "Rispettiamo la tua privacy",
@@ -1206,7 +1224,10 @@
       "note": "Let op: boekingen die via \"Niet-terugbetaalbare\" speciale aanbiedingen zijn gemaakt, profiteren niet van deze flexibiliteit."
     },
     "footer": {
-      "legal": "Juridische kennisgeving & Algemene voorwaarden"
+      "legal": "Juridische kennisgeving & Algemene voorwaarden",
+      "manageCookies": "Mijn cookies beheren",
+      "credit": "Website door Cédric V. · een duidelijke site die van u blijft",
+      "rights": "Alle rechten voorbehouden."
     },
     "cookies": {
       "title": "Wij respecteren uw privacy",
