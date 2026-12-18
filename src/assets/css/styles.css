@@ -187,7 +187,10 @@ a {
   transition: color var(--transition-fast);
 }
 
-a:hover {
+/* Spécificité nulle : un lien stylé par une classe (bouton, pastille…)
+   garde sa propre couleur au survol, sinon le texte terre cuite se
+   retrouve sur un fond terre cuite. */
+:where(a:hover) {
   color: var(--secondary-color);
 }
 
