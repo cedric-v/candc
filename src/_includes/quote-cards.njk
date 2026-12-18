@@ -1,0 +1,32 @@
+{#- Avis choisis, retranscrits en texte (testimonials.json, "featured": true).
+    Paramètres : quoteUnit = "studio" | "parking" | "all" ;
+    quotePerUnit (optionnel) = { studio: n, parking: n } pour limiter. -#}
+{% set hb = t.hostsBand %}
+{% set quotes = [] %}
+{% for unit in ["studio", "parking"] %}
+  {% if quoteUnit == "all" or quoteUnit == unit %}
+    {% set taken = 0 %}
+    {% for q in (testimonials[unit][locale] or testimonials[unit]['fr']) %}
+      {% if q.featured and (not quotePerUnit or taken < quotePerUnit[unit]) %}
+        {% set quotes = (quotes.push(q), quotes) %}{% set taken = taken + 1 %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+<div class="quote-section">
+  {% if not quoteNoHeading %}
+  <p class="eyebrow">{{ hb.reviewsKicker }}</p>
+  <h2 class="section-title">{{ hb.reviewsTitle }}</h2>
+  {% endif %}
+  <div class="quote-grid">
+    {% for q in quotes %}
+    <figure class="quote-card">
+      <blockquote>{{ q.alt }}</blockquote>
+      <figcaption>
+        <span class="quote-stars" aria-label="{{ q.rating }} / 5">★★★★★</span>
+        <span class="quote-author">{{ q.author.split(' ')[0] | capitalize }}</span>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</div>

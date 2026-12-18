@@ -1,0 +1,16 @@
+{#- Bande « vos hôtes » : photo ronde, trois phrases, signature.
+    Photo : assets/img/celine-cedric.jpg (carré, à remplacer par une photo
+    sans lunettes de soleil quand vous en avez une). -#}
+{% set hb = t.hostsBand %}
+<section class="hosts-band band-full band-sand">
+  <div class="hosts-band-inner">
+    {% image "assets/img/celine-cedric.jpg", hb.photoAlt, "hosts-photo", "lazy", "176px" %}
+    <div class="hosts-text">
+      <p class="eyebrow">{{ hb.kicker }}</p>
+      <h2 class="hosts-title">{{ hb.title }}</h2>
+      <p>{{ hb.text }}</p>
+      <p class="signature-script">{{ hb.signature }}</p>
+      <a href="{{ ('/' + locale + '/about/') | relativeUrl }}" class="hosts-more">{{ hb.more }}</a>
+    </div>
+  </div>
+</section>

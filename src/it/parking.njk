@@ -129,6 +129,8 @@ ogImage: assets/img/og-parking.jpg
 
 
   <!-- Testimonianze (immagini) -->
+  {% include "hosts-band.njk" %}
+
   <section class="mt-3xl">
     <div class="section-header">
       <h2 class="section-title">{{ t.testimonials.title }}</h2>
@@ -157,6 +159,10 @@ ogImage: assets/img/og-parking.jpg
         “Niente da dire, pratico, posto tranquillo :-)”
       </blockquote>
     </div>
+    {% set quoteUnit = "parking" %}{% set quoteNoHeading = true %}
+    {% include "quote-cards.njk" %}
+    <details class="all-reviews">
+      <summary>{{ t.hostsBand.seeAll }}</summary>
     <div class="gallery-grid" id="testimonials-grid">
       {% set pageTestimonials = testimonials.parking[locale] or testimonials.parking['fr'] %}
       {% for testimonial in pageTestimonials %}
@@ -168,6 +174,7 @@ ogImage: assets/img/og-parking.jpg
       </div>
       {% endfor %}
     </div>
+    </details>
   </section>
 
   <!-- Tariffe -->

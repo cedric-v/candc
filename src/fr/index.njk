@@ -44,6 +44,11 @@ ogImage: assets/img/og-studio.jpg
   </div>
 
 
+  {% include "hosts-band.njk" %}
+
+  {% set quoteUnit = "all" %}{% set quotePerUnit = { studio: 2, parking: 1 } %}
+  {% include "quote-cards.njk" %}
+
   <!-- SEO Section -->
   <div class="card mt-12">
     <h2 class="section-title mb-6">Pourquoi La Sonnaz à la périphérie de Fribourg ?</h2>

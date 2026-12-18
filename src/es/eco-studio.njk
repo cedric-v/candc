@@ -207,6 +207,8 @@ ogImage: assets/img/og-studio.jpg
   </section>
 
   <!-- Testimonios -->
+  {% include "hosts-band.njk" %}
+
   <section id="testimonials" class="mt-2xl">
     <div class="section-header">
       <h2 class="section-title">{{ t.testimonials.title }}</h2>
@@ -223,6 +225,10 @@ ogImage: assets/img/og-studio.jpg
         “Excelente estancia de más de un mes, tranquilidad y naturaleza. Bien equipado, con una plaza de aparcamiento gratuita justo delante de la entrada y una pequeña terraza. El anfitrión es muy simpático. Lo recomiendo de verdad, sobre todo porque el precio es muy razonable.”
       </blockquote>
     </div>
+    {% set quoteUnit = "studio" %}{% set quoteNoHeading = true %}
+    {% include "quote-cards.njk" %}
+    <details class="all-reviews">
+      <summary>{{ t.hostsBand.seeAll }}</summary>
     <div class="gallery-grid" id="testimonials-grid">
       {% set localTestimonials = testimonials.studio[locale] or testimonials.studio['es'] %}
       {% for testimonial in localTestimonials %}
@@ -234,6 +240,7 @@ ogImage: assets/img/og-studio.jpg
       </div>
       {% endfor %}
     </div>
+    </details>
   </section>
 
   <!-- Lightbox -->

@@ -197,6 +197,17 @@
       "years": "13 ans d'accueil",
       "superhost": "Superhôtes Airbnb",
       "imageAlt": "Terrasse avec vue sur les champs à La Sonnaz"
+    },
+    "hostsBand": {
+      "kicker": "Vos hôtes",
+      "title": "Céline et Cédric vous accueillent",
+      "text": "Le voyage est l'une de nos passions communes. Nous avons créé ce studio et cet emplacement pour continuer à rencontrer des voyageurs, même à la maison. Nous habitons sur place : un conseil, une bonne adresse ou un lit parapluie, il suffit de demander.",
+      "signature": "Céline et Cédric",
+      "more": "En savoir plus sur nous",
+      "photoAlt": "Céline et Cédric, vos hôtes",
+      "reviewsKicker": "Ils ont séjourné ici",
+      "reviewsTitle": "Ce que disent nos voyageurs",
+      "seeAll": "Voir tous les avis en images"
     }
   },
   "en": {
@@ -397,6 +408,17 @@
       "years": "13 years of hosting",
       "superhost": "Airbnb Superhosts",
       "imageAlt": "Terrace overlooking the fields in La Sonnaz"
+    },
+    "hostsBand": {
+      "kicker": "Your hosts",
+      "title": "Céline and Cédric welcome you",
+      "text": "Travel is one of our shared passions. We created this studio and this pitch so we could keep meeting travellers, even at home. We live on site: a tip, a good address or a travel cot, just ask.",
+      "signature": "Céline and Cédric",
+      "more": "More about us",
+      "photoAlt": "Céline and Cédric, your hosts",
+      "reviewsKicker": "They stayed here",
+      "reviewsTitle": "What our guests say",
+      "seeAll": "See all reviews as images"
     }
   },
   "de": {
@@ -597,6 +619,17 @@
       "years": "13 Jahre Gastgeber",
       "superhost": "Airbnb-Superhosts",
       "imageAlt": "Terrasse mit Blick auf die Felder in La Sonnaz"
+    },
+    "hostsBand": {
+      "kicker": "Ihre Gastgeber",
+      "title": "Céline und Cédric heissen Sie willkommen",
+      "text": "Reisen ist eine unserer gemeinsamen Leidenschaften. Wir haben dieses Studio und diesen Stellplatz geschaffen, um auch zu Hause Reisende kennenzulernen. Wir wohnen vor Ort: ein Tipp, eine gute Adresse oder ein Reisebett, fragen Sie einfach.",
+      "signature": "Céline und Cédric",
+      "more": "Mehr über uns",
+      "photoAlt": "Céline und Cédric, Ihre Gastgeber",
+      "reviewsKicker": "Sie waren bei uns",
+      "reviewsTitle": "Was unsere Gäste sagen",
+      "seeAll": "Alle Bewertungen als Bilder ansehen"
     }
   },
   "es": {
@@ -797,6 +830,17 @@
       "years": "13 años como anfitriones",
       "superhost": "Superanfitriones de Airbnb",
       "imageAlt": "Terraza con vistas a los campos en La Sonnaz"
+    },
+    "hostsBand": {
+      "kicker": "Sus anfitriones",
+      "title": "Céline y Cédric le dan la bienvenida",
+      "text": "Viajar es una de nuestras pasiones compartidas. Creamos este estudio y esta parcela para seguir conociendo viajeros, incluso en casa. Vivimos aquí mismo: un consejo, una buena dirección o una cuna de viaje, solo tiene que pedirlo.",
+      "signature": "Céline y Cédric",
+      "more": "Más sobre nosotros",
+      "photoAlt": "Céline y Cédric, sus anfitriones",
+      "reviewsKicker": "Se alojaron aquí",
+      "reviewsTitle": "Lo que dicen nuestros huéspedes",
+      "seeAll": "Ver todas las opiniones en imágenes"
     }
   },
   "pt": {
@@ -997,6 +1041,17 @@
       "years": "13 anos como anfitriões",
       "superhost": "Superanfitriões Airbnb",
       "imageAlt": "Terraço com vista para os campos em La Sonnaz"
+    },
+    "hostsBand": {
+      "kicker": "Os seus anfitriões",
+      "title": "Céline e Cédric dão-lhe as boas-vindas",
+      "text": "Viajar é uma das nossas paixões em comum. Criámos este estúdio e este lugar para continuar a conhecer viajantes, mesmo em casa. Vivemos no local: um conselho, uma boa morada ou uma cama de viagem, basta pedir.",
+      "signature": "Céline e Cédric",
+      "more": "Mais sobre nós",
+      "photoAlt": "Céline e Cédric, os seus anfitriões",
+      "reviewsKicker": "Ficaram aqui",
+      "reviewsTitle": "O que dizem os nossos hóspedes",
+      "seeAll": "Ver todas as avaliações em imagens"
     }
   },
   "it": {
@@ -1197,6 +1252,17 @@
       "years": "13 anni di ospitalità",
       "superhost": "Superhost Airbnb",
       "imageAlt": "Terrazza con vista sui campi a La Sonnaz"
+    },
+    "hostsBand": {
+      "kicker": "I vostri host",
+      "title": "Céline e Cédric vi danno il benvenuto",
+      "text": "Viaggiare è una delle nostre passioni comuni. Abbiamo creato questo studio e questa piazzola per continuare a incontrare viaggiatori, anche a casa. Abitiamo sul posto: un consiglio, un buon indirizzo o un lettino da viaggio, basta chiedere.",
+      "signature": "Céline e Cédric",
+      "more": "Di più su di noi",
+      "photoAlt": "Céline e Cédric, i vostri host",
+      "reviewsKicker": "Sono stati qui",
+      "reviewsTitle": "Cosa dicono i nostri ospiti",
+      "seeAll": "Vedere tutte le recensioni in immagini"
     }
   },
   "nl": {
@@ -1397,6 +1463,17 @@
       "years": "13 jaar gastheerschap",
       "superhost": "Airbnb-superhosts",
       "imageAlt": "Terras met uitzicht op de velden in La Sonnaz"
+    },
+    "hostsBand": {
+      "kicker": "Uw gastheren",
+      "title": "Céline en Cédric heten u welkom",
+      "text": "Reizen is een van onze gedeelde passies. We hebben deze studio en deze standplaats gemaakt om ook thuis reizigers te blijven ontmoeten. We wonen ter plaatse: een tip, een goed adres of een campingbedje, vraag het gerust.",
+      "signature": "Céline en Cédric",
+      "more": "Meer over ons",
+      "photoAlt": "Céline en Cédric, uw gastheren",
+      "reviewsKicker": "Zij verbleven hier",
+      "reviewsTitle": "Wat onze gasten zeggen",
+      "seeAll": "Alle beoordelingen als afbeelding bekijken"
     }
   }
 }

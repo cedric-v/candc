@@ -40,6 +40,11 @@ ogImage: assets/img/og-studio.jpg
   </div>
 
 
+
+  {% include "hosts-band.njk" %}
+
+  {% set quoteUnit = "all" %}{% set quotePerUnit = { studio: 2, parking: 1 } %}
+  {% include "quote-cards.njk" %}
   <div class="card mt-12">
     <h2 class="section-title mb-6">Waarom La Sonnaz, aan de rand van Fribourg?</h2>
     <ul class="space-y-md">
