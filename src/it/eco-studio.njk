@@ -41,11 +41,11 @@ ogImage: assets/img/og-studio.jpg
         <h3 class="text-lg font-semibold text-primary mb-4">Camera</h3>
         <ul class="space-y-sm">
           <li class="flex items-start gap-sm">
-            <span>🛏️</span>
+            {% icon "bed-double" %}
             <span class="text-muted">{{ t.studio.bedroom }}</span>
           </li>
           <li class="flex items-start gap-sm">
-            <span>🛋️</span>
+            {% icon "sofa" %}
             <span class="text-muted">{{ t.studio.sofaBed }}</span>
           </li>
         </ul>
@@ -80,11 +80,11 @@ ogImage: assets/img/og-studio.jpg
         <h3 class="text-lg font-semibold text-primary mb-4">Esterno</h3>
         <ul class="space-y-sm">
           <li class="flex items-start gap-sm">
-            <span>🚗</span>
+            {% icon "car" %}
             <span class="text-muted">{{ t.studio.parking }}</span>
           </li>
           <li class="flex items-start gap-sm">
-            <span>🌳</span>
+            {% icon "trees" %}
             <span class="text-muted">{{ t.studio.terrace }}</span>
           </li>
         </ul>
@@ -109,18 +109,18 @@ ogImage: assets/img/og-studio.jpg
         <h3 class="text-lg font-semibold text-primary mb-4">{{ t.studio.rules }}</h3>
         <ul class="space-y-sm">
           <li class="flex items-start gap-sm">
-            <span>🚫🐾</span>
+            {% icon "paw-print", "icon-muted" %}
             <span class="text-muted">{{ t.studio.noPets }}</span>
           </li>
           <li class="flex items-start gap-sm">
-            <span>🚬</span>
+            {% icon "cigarette" %}
             <span class="text-muted">{{ t.studio.smokingOutdoor }}</span>
           </li>
         </ul>
       </div>
 
       <div class="service-box charging mt-8">
-        <h3 class="text-lg font-semibold text-primary mb-2">{{ t.parking.evChargingTitle }}</h3>
+        <h3 class="text-lg font-semibold text-primary mb-2">{% icon "plug-zap" %} {{ t.parking.evChargingTitle }}</h3>
         <p class="text-muted">{{ t.parking.evCharging }}</p>
         <p class="text-sm text-light mt-2">{{ t.parking.evCable }}</p>
       </div>
@@ -134,7 +134,7 @@ ogImage: assets/img/og-studio.jpg
       </div>
       <div class="mt-6">
         <a href="{{ t.googleMapsStudioLink }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          🗺️ {{ t.getDirections }}
+          {% icon "map" %} {{ t.getDirections }}
         </a>
       </div>
       <div class="service-box policy mt-6 max-w-xl mx-auto">
@@ -154,27 +154,27 @@ ogImage: assets/img/og-studio.jpg
     <p class="text-lg text-muted mb-8">{{ t.businessSubtitle }}</p>
     <ul class="space-y-md">
       <li class="flex items-start gap-sm">
-        <span class="text-primary font-bold">✓</span>
+        {% icon "check", "icon-accent" %}
         <span class="text-muted">{{ t.businessFeatures.wifi }}</span>
       </li>
       <li class="flex items-start gap-sm">
-        <span class="text-primary font-bold">✓</span>
+        {% icon "check", "icon-accent" %}
         <span class="text-muted">{{ t.businessFeatures.quiet }}</span>
       </li>
       <li class="flex items-start gap-sm">
-        <span class="text-primary font-bold">✓</span>
+        {% icon "check", "icon-accent" %}
         <span class="text-muted">{{ t.businessFeatures.office }}</span>
       </li>
       <li class="flex items-start gap-sm">
-        <span class="text-primary font-bold">✓</span>
+        {% icon "check", "icon-accent" %}
         <span class="text-muted">{{ t.businessFeatures.location | safe }}</span>
       </li>
       <li class="flex items-start gap-sm">
-        <span class="text-primary font-bold">✓</span>
+        {% icon "check", "icon-accent" %}
         <span class="text-muted">{{ t.businessFeatures.unifr }}</span>
       </li>
       <li class="flex items-start gap-sm">
-        <span class="text-primary font-bold">✓</span>
+        {% icon "check", "icon-accent" %}
         <span class="text-muted">{{ t.businessFeatures.monthly }}</span>
       </li>
     </ul>
@@ -211,6 +211,8 @@ ogImage: assets/img/og-studio.jpg
   </section>
 
   <!-- Testimonianze -->
+  {% include "hosts-band.njk" %}
+
   <section class="mt-2xl">
     <div class="section-header">
       <h2 class="section-title">{{ t.testimonials.title }}</h2>
@@ -220,13 +222,17 @@ ogImage: assets/img/og-studio.jpg
       <div class="featured-testimonial-head">
         <div>
           <p class="featured-testimonial-author">Fadil</p>
-          <p class="featured-testimonial-meta">5/5 · 4 giorni fa</p>
+          <p class="featured-testimonial-meta">5/5 · maggio 2026</p>
         </div>
       </div>
       <blockquote class="featured-testimonial-quote">
         “Ottimo soggiorno di oltre un mese, tranquillità e natura. Ben attrezzato, con un posto auto gratuito proprio davanti all'ingresso e una piccola terrazza. L'host è molto gentile. Lo consiglio davvero, soprattutto perché il prezzo è molto ragionevole.”
       </blockquote>
     </div>
+    {% set quoteUnit = "studio" %}{% set quoteNoHeading = true %}
+    {% include "quote-cards.njk" %}
+    <details class="all-reviews">
+      <summary>{{ t.hostsBand.seeAll }}</summary>
     <div class="gallery-grid" id="testimonials-grid">
       {% set localTestimonials = testimonials.studio[locale] or testimonials.studio['fr'] %}
       {% for testimonial in localTestimonials %}
@@ -238,6 +244,7 @@ ogImage: assets/img/og-studio.jpg
       </div>
       {% endfor %}
     </div>
+    </details>
   </section>
 
   <!-- Lightbox -->

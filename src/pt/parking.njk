@@ -35,27 +35,27 @@ ogImage: assets/img/og-parking.jpg
     <h2 class="section-title mb-8">O que fornecemos</h2>
     <ul class="features-list">
       <li>
-        <span class="text-xl">🅿️</span>
+        {% icon "square-parking", "icon-lg" %}
         <span class="text-muted">Lugar de estacionamento</span>
       </li>
       <li>
-        <span class="text-xl">⚡</span>
+        {% icon "plug-zap", "icon-lg" %}
         <span class="text-muted">Tomada elétrica doméstica suíça (tipo J / T11, 10 A)</span>
       </li>
       <li>
-        <span class="text-xl">🗑️</span>
+        {% icon "recycle", "icon-lg" %}
         <span class="text-muted">Gestão de resíduos</span>
       </li>
       <li>
-        <span class="text-xl">📶</span>
+        {% icon "wifi", "icon-lg" %}
         <span class="text-muted">WiFi rápido</span>
       </li>
       <li>
-        <span class="text-xl">💧</span>
+        {% icon "droplet", "icon-lg" %}
         <span class="text-muted">Torneira exterior (água potável da torneira)</span>
       </li>
       <li>
-        <span class="text-xl">🌄</span>
+        {% icon "sunrise", "icon-lg" %}
         <span class="text-muted">Terraça com vista</span>
       </li>
     </ul>
@@ -65,7 +65,7 @@ ogImage: assets/img/og-parking.jpg
     </div>
 
     <div class="warning-box mt-12 mb-12">
-      <p><strong class="text-xl">⚠️</strong> {{ t.parking.noChemicalToilet }}</p>
+      <p>{% icon "triangle-alert", "icon-lg icon-warning" %} {{ t.parking.noChemicalToilet }}</p>
     </div>
 
     <div class="space-y-lg mb-12">
@@ -75,7 +75,7 @@ ogImage: assets/img/og-parking.jpg
       </div>
 
       <div class="service-box charging mt-8">
-        <h3 class="text-lg font-semibold text-primary mb-2">{{ t.parking.evChargingTitle }}</h3>
+        <h3 class="text-lg font-semibold text-primary mb-2">{% icon "plug-zap" %} {{ t.parking.evChargingTitle }}</h3>
         <p class="text-muted">{{ t.parking.evCharging }}</p>
         <p class="text-sm text-light mt-2">{{ t.parking.evCable }}</p>
       </div>
@@ -86,7 +86,7 @@ ogImage: assets/img/og-parking.jpg
         {{ t.checkAvailability }}
       </a>
       <a href="{{ t.googleMapsParkingLink }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        🗺️ {{ t.getDirections }}
+        {% icon "map" %} {{ t.getDirections }}
       </a>
     </div>
     <div class="service-box policy mt-12 max-w-xl mx-auto">
@@ -128,6 +128,8 @@ ogImage: assets/img/og-parking.jpg
   </section>
 
   <!-- Témoignages (images) -->
+  {% include "hosts-band.njk" %}
+
   <section class="mt-3xl">
     <div class="section-header">
       <h2 class="section-title">{{ t.testimonials.title }}</h2>
@@ -156,6 +158,10 @@ ogImage: assets/img/og-parking.jpg
         “Nada a dizer, prático, lugar calmo :-)”
       </blockquote>
     </div>
+    {% set quoteUnit = "parking" %}{% set quoteNoHeading = true %}
+    {% include "quote-cards.njk" %}
+    <details class="all-reviews">
+      <summary>{{ t.hostsBand.seeAll }}</summary>
     <div class="gallery-grid" id="testimonials-grid">
       {% set pageTestimonials = testimonials.parking[locale] or testimonials.parking['fr'] %}
       {% for testimonial in pageTestimonials %}
@@ -167,6 +173,7 @@ ogImage: assets/img/og-parking.jpg
       </div>
       {% endfor %}
     </div>
+    </details>
   </section>
 
   <!-- Tarifas -->
@@ -359,7 +366,7 @@ ogImage: assets/img/og-parking.jpg
     "latitude": "46.6931",
     "longitude": "7.1694"
   },
-  "telephone": "+41763456789",
+  "telephone": "+41766738311",
   "mainEntityOfPage": "https://candc.ch/{{ locale }}/parking/",
   "amenityFeature": [
     {

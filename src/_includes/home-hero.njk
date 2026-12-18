@@ -1,0 +1,27 @@
+{#- Accueil : photo pleine largeur, promesse et ligne de confiance.
+    Textes : translations[locale].homeHero. Chiffres Airbnb à tenir à jour
+    à la main (note, nombre d'avis, années d'accueil). -#}
+{% set h = t.homeHero %}
+<div class="home-hero band-full">
+  {% image "assets/img/gallery/parking/cc-parking-space-terrace-with-field-view.jpg", h.imageAlt, "home-hero-image", "eager", "100vw", "high" %}
+  <div class="home-hero-veil" aria-hidden="true"></div>
+  <div class="home-hero-content">
+    <p class="home-hero-kicker">{{ h.kicker }}</p>
+    {#- « pied-à-terre » ne doit pas se couper au trait d'union sur mobile. -#}
+    <h1 class="home-hero-title">{{ h.title | escape | replace("pied-à-terre", "<span class=\"nowrap\">pied-à-terre</span>") | safe }}</h1>
+    <p class="home-hero-subtitle">{{ h.subtitle }}</p>
+    <div class="home-hero-actions">
+      <a href="{{ ('/' + locale + '/eco-studio/') | relativeUrl }}" class="btn btn-primary">{{ h.ctaStudio }}</a>
+      <a href="{{ ('/' + locale + '/parking/') | relativeUrl }}" class="btn btn-ghost-light">{{ h.ctaParking }}</a>
+    </div>
+  </div>
+</div>
+
+<a href="https://www.airbnb.ch/rooms/4116019" target="_blank" rel="noopener noreferrer" class="home-trust">
+  <span class="home-trust-item"><span class="home-trust-star" aria-hidden="true">★</span> <strong>{{ h.rating }}</strong></span>
+  <span class="home-trust-item">{{ h.reviews }}</span>
+  <span class="home-trust-item">{{ h.years }}</span>
+  <span class="home-trust-item">{{ h.superhost }}</span>
+</a>
+
+<p class="home-intro">{{ t.siteDescription }}</p>
