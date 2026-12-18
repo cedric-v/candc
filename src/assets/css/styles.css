@@ -3100,3 +3100,11 @@ li:has(> .icon:first-child) > .icon {
 .all-reviews[open] > summary::after {
   content: " \2212";
 }
+
+/* Dans un bouton, l'icône suit la couleur du texte (sinon icône terre
+   cuite invisible sur le fond terre cuite du survol). */
+.btn .icon,
+.maps-link .icon,
+.whatsapp-btn .icon {
+  color: currentColor;
+}
