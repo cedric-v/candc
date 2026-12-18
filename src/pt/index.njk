@@ -10,10 +10,7 @@ ogImage: assets/img/og-studio.jpg
 {% set t = translations[locale] or translations['pt'] %}
 
 <section class="page-section">
-  <div class="section-header">
-    <h1 class="hero-title">{{ t.siteName }}<span class="hero-title-sub text-xl text-muted">{{ t.siteDescription }}</span></h1>
-    <p class="text-lg text-light">{{ t.seo.baseCentral }}</p>
-  </div>
+  {% include "home-hero.njk" %}
 
   <div class="main-grid">
     <div class="card studio-gradient text-white">
@@ -41,7 +38,6 @@ ogImage: assets/img/og-studio.jpg
     </div>
   </div>
 
-{% include "superhost.njk" %}
 
   <div class="card mt-12">
     <h2 class="section-title mb-6">Por que La Sonnaz na periferia de Friburgo?</h2>

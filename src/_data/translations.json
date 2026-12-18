@@ -7,9 +7,9 @@
     "streetAddress": "La Sonnaz",
     "home": "Accueil",
     "ecoStudio": "Eco Studio",
-    "homeEcoStudioBtn": "C&C Eco Studio",
+    "homeEcoStudioBtn": "Découvrir le studio",
     "menuParking": "Parking",
-    "homeParkingBtn": "C&C Parking Space",
+    "homeParkingBtn": "Découvrir l'emplacement",
     "location": "Emplacement",
     "contact": "Contact",
     "menuAbout": "Qui sommes-nous ?",
@@ -185,7 +185,19 @@
       "privacy": "Vos informations servent uniquement à répondre à votre demande et ne sont jamais partagées.",
       "privacyLink": "Consultez notre politique de confidentialité."
     },
-    "replyTime": "Nous répondons généralement sous 24 h."
+    "replyTime": "Nous répondons généralement sous 24 h.",
+    "homeHero": {
+      "kicker": "La Sonnaz, aux portes de Fribourg",
+      "title": "Votre pied-à-terre au calme, face aux champs",
+      "subtitle": "Un studio et un emplacement pour van ou camping-car, chez Céline et Cédric, à quelques minutes de Fribourg.",
+      "ctaStudio": "Découvrir le studio",
+      "ctaParking": "Découvrir l'emplacement",
+      "rating": "4,89 sur 5",
+      "reviews": "46 avis",
+      "years": "13 ans d'accueil",
+      "superhost": "Superhôtes Airbnb",
+      "imageAlt": "Terrasse avec vue sur les champs à La Sonnaz"
+    }
   },
   "en": {
     "siteName": "C & C",
@@ -196,9 +208,9 @@
     "streetAddress": "La Sonnaz",
     "home": "Home",
     "ecoStudio": "Eco Studio",
-    "homeEcoStudioBtn": "C&C Eco Studio",
+    "homeEcoStudioBtn": "Discover the studio",
     "menuParking": "Parking",
-    "homeParkingBtn": "C&C Parking Space",
+    "homeParkingBtn": "Discover the pitch",
     "contact": "Contact",
     "menuAbout": "About us",
     "menuTestimonials": "Testimonials",
@@ -373,7 +385,19 @@
       "privacy": "Your details are only used to answer your request and are never shared.",
       "privacyLink": ""
     },
-    "replyTime": "We usually reply within 24 hours."
+    "replyTime": "We usually reply within 24 hours.",
+    "homeHero": {
+      "kicker": "La Sonnaz, on the edge of Fribourg",
+      "title": "A quiet base, looking out over the fields",
+      "subtitle": "A studio and a pitch for your van or motorhome, hosted by Céline and Cédric, a few minutes from Fribourg.",
+      "ctaStudio": "Discover the studio",
+      "ctaParking": "Discover the pitch",
+      "rating": "4.89 out of 5",
+      "reviews": "46 reviews",
+      "years": "13 years of hosting",
+      "superhost": "Airbnb Superhosts",
+      "imageAlt": "Terrace overlooking the fields in La Sonnaz"
+    }
   },
   "de": {
     "siteName": "C & C",
@@ -384,9 +408,9 @@
     "streetAddress": "La Sonnaz",
     "home": "Startseite",
     "ecoStudio": "Eco Studio",
-    "homeEcoStudioBtn": "C&C Eco Studio",
+    "homeEcoStudioBtn": "Das Studio entdecken",
     "menuParking": "Parkplatz",
-    "homeParkingBtn": "C&C Parking Space",
+    "homeParkingBtn": "Den Stellplatz entdecken",
     "contact": "Kontakt",
     "menuAbout": "Über uns",
     "menuTestimonials": "Bewertungen",
@@ -561,7 +585,19 @@
       "privacy": "Ihre Angaben werden ausschliesslich zur Beantwortung Ihrer Anfrage verwendet und niemals weitergegeben.",
       "privacyLink": ""
     },
-    "replyTime": "Wir antworten in der Regel innerhalb von 24 Stunden."
+    "replyTime": "Wir antworten in der Regel innerhalb von 24 Stunden.",
+    "homeHero": {
+      "kicker": "La Sonnaz, vor den Toren Freiburgs",
+      "title": "Ihr ruhiges Zuhause auf Zeit, mit Blick auf die Felder",
+      "subtitle": "Ein Studio und ein Stellplatz für Van oder Wohnmobil, bei Céline und Cédric, wenige Minuten von Freiburg.",
+      "ctaStudio": "Das Studio entdecken",
+      "ctaParking": "Den Stellplatz entdecken",
+      "rating": "4,89 von 5",
+      "reviews": "46 Bewertungen",
+      "years": "13 Jahre Gastgeber",
+      "superhost": "Airbnb-Superhosts",
+      "imageAlt": "Terrasse mit Blick auf die Felder in La Sonnaz"
+    }
   },
   "es": {
     "siteName": "C & C",
@@ -572,9 +608,9 @@
     "streetAddress": "La Sonnaz",
     "home": "Inicio",
     "ecoStudio": "Eco Studio",
-    "homeEcoStudioBtn": "C&C Eco Studio",
+    "homeEcoStudioBtn": "Descubrir el estudio",
     "menuParking": "Aparcamiento",
-    "homeParkingBtn": "C&C Parking Space",
+    "homeParkingBtn": "Descubrir la parcela",
     "contact": "Contacto",
     "menuAbout": "Quiénes somos",
     "menuTestimonials": "Testimonios",
@@ -749,7 +785,19 @@
       "privacy": "Tus datos solo se utilizan para responder a tu solicitud y nunca se comparten.",
       "privacyLink": ""
     },
-    "replyTime": "Solemos responder en menos de 24 horas."
+    "replyTime": "Solemos responder en menos de 24 horas.",
+    "homeHero": {
+      "kicker": "La Sonnaz, a las puertas de Friburgo",
+      "title": "Su refugio tranquilo, frente a los campos",
+      "subtitle": "Un estudio y una parcela para furgoneta o autocaravana, en casa de Céline y Cédric, a pocos minutos de Friburgo.",
+      "ctaStudio": "Descubrir el estudio",
+      "ctaParking": "Descubrir la parcela",
+      "rating": "4,89 sobre 5",
+      "reviews": "46 opiniones",
+      "years": "13 años como anfitriones",
+      "superhost": "Superanfitriones de Airbnb",
+      "imageAlt": "Terraza con vistas a los campos en La Sonnaz"
+    }
   },
   "pt": {
     "siteName": "C & C",
@@ -760,9 +808,9 @@
     "streetAddress": "La Sonnaz",
     "home": "Início",
     "ecoStudio": "Eco Studio",
-    "homeEcoStudioBtn": "C&C Eco Studio",
+    "homeEcoStudioBtn": "Descobrir o estúdio",
     "menuParking": "Estacionamento",
-    "homeParkingBtn": "C&C Parking Space",
+    "homeParkingBtn": "Descobrir o lugar",
     "contact": "Contato",
     "menuAbout": "Quem somos",
     "menuTestimonials": "Depoimentos",
@@ -937,7 +985,19 @@
       "privacy": "Os seus dados são utilizados apenas para responder ao seu pedido e nunca são partilhados.",
       "privacyLink": ""
     },
-    "replyTime": "Respondemos normalmente em menos de 24 horas."
+    "replyTime": "Respondemos normalmente em menos de 24 horas.",
+    "homeHero": {
+      "kicker": "La Sonnaz, às portas de Friburgo",
+      "title": "O seu refúgio tranquilo, com vista para os campos",
+      "subtitle": "Um estúdio e um lugar para carrinha ou autocaravana, em casa de Céline e Cédric, a poucos minutos de Friburgo.",
+      "ctaStudio": "Descobrir o estúdio",
+      "ctaParking": "Descobrir o lugar",
+      "rating": "4,89 em 5",
+      "reviews": "46 avaliações",
+      "years": "13 anos como anfitriões",
+      "superhost": "Superanfitriões Airbnb",
+      "imageAlt": "Terraço com vista para os campos em La Sonnaz"
+    }
   },
   "it": {
     "siteName": "C & C",
@@ -948,9 +1008,9 @@
     "streetAddress": "La Sonnaz",
     "home": "Home",
     "ecoStudio": "Eco Studio",
-    "homeEcoStudioBtn": "C&C Eco Studio",
+    "homeEcoStudioBtn": "Scoprire lo studio",
     "menuParking": "Parcheggio",
-    "homeParkingBtn": "C&C Parking Space",
+    "homeParkingBtn": "Scoprire la piazzola",
     "contact": "Contatto",
     "menuAbout": "Chi siamo",
     "menuTestimonials": "Testimonianze",
@@ -1125,7 +1185,19 @@
       "privacy": "I tuoi dati vengono utilizzati solo per rispondere alla tua richiesta e non sono mai condivisi.",
       "privacyLink": ""
     },
-    "replyTime": "Di solito rispondiamo entro 24 ore."
+    "replyTime": "Di solito rispondiamo entro 24 ore.",
+    "homeHero": {
+      "kicker": "La Sonnaz, alle porte di Friburgo",
+      "title": "Il vostro rifugio tranquillo, affacciato sui campi",
+      "subtitle": "Uno studio e una piazzola per furgone o camper, da Céline e Cédric, a pochi minuti da Friburgo.",
+      "ctaStudio": "Scoprire lo studio",
+      "ctaParking": "Scoprire la piazzola",
+      "rating": "4,89 su 5",
+      "reviews": "46 recensioni",
+      "years": "13 anni di ospitalità",
+      "superhost": "Superhost Airbnb",
+      "imageAlt": "Terrazza con vista sui campi a La Sonnaz"
+    }
   },
   "nl": {
     "siteName": "C & C",
@@ -1136,9 +1208,9 @@
     "streetAddress": "La Sonnaz",
     "home": "Home",
     "ecoStudio": "Eco Studio",
-    "homeEcoStudioBtn": "C&C Eco Studio",
+    "homeEcoStudioBtn": "Ontdek de studio",
     "menuParking": "Parkeren",
-    "homeParkingBtn": "C&C Parkeerplaats",
+    "homeParkingBtn": "Ontdek de standplaats",
     "contact": "Contact",
     "menuAbout": "Over ons",
     "menuTestimonials": "Beoordelingen",
@@ -1313,6 +1385,18 @@
       "privacy": "Uw gegevens worden alleen gebruikt om uw vraag te beantwoorden en worden nooit gedeeld.",
       "privacyLink": ""
     },
-    "replyTime": "Meestal antwoorden wij binnen 24 uur."
+    "replyTime": "Meestal antwoorden wij binnen 24 uur.",
+    "homeHero": {
+      "kicker": "La Sonnaz, aan de rand van Fribourg",
+      "title": "Uw rustige uitvalsbasis, met uitzicht op de velden",
+      "subtitle": "Een studio en een standplaats voor busje of camper, bij Céline en Cédric, op enkele minuten van Fribourg.",
+      "ctaStudio": "Ontdek de studio",
+      "ctaParking": "Ontdek de standplaats",
+      "rating": "4,89 op 5",
+      "reviews": "46 beoordelingen",
+      "years": "13 jaar gastheerschap",
+      "superhost": "Airbnb-superhosts",
+      "imageAlt": "Terras met uitzicht op de velden in La Sonnaz"
+    }
   }
 }

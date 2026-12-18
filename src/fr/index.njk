@@ -12,9 +12,7 @@ ogImage: assets/img/og-studio.jpg
 
 
 <section class="page-section">
-  <div class="section-header">
-    <h1 class="hero-title">{{ t.siteName }}<span class="hero-title-sub text-xl text-muted">{{ t.siteDescription }}</span></h1>
-  </div>
+  {% include "home-hero.njk" %}
 
   <div class="main-grid">
     <!-- Eco Studio Card -->
@@ -45,7 +43,6 @@ ogImage: assets/img/og-studio.jpg
     </div>
   </div>
 
-  {% include "superhost.njk" %}
 
   <!-- SEO Section -->
   <div class="card mt-12">

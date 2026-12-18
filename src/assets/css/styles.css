@@ -2736,3 +2736,180 @@ li:has(> .icon:first-child) > .icon {
   background: #FBF0E4;
   border-left-color: #C98A4B;
 }
+
+/* ============================================================
+   Accueil : photo pleine largeur, promesse, ligne de confiance.
+   ============================================================ */
+.page-main {
+  overflow-x: clip;
+}
+
+/* Bande pleine largeur à l'intérieur d'une section centrée. */
+.band-full {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.home-hero {
+  position: relative;
+  min-height: min(78vh, 46rem);
+  margin-top: calc(-1 * var(--spacing-xl));
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-hero picture,
+.home-hero .home-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.home-hero .home-hero-image {
+  object-fit: cover;
+  object-position: center 55%;
+  /* Photo prise par temps couvert : on la réchauffe légèrement. */
+  filter: saturate(1.05) sepia(0.12) brightness(1.02);
+}
+
+/* Voile « lumière dorée » : miel en haut, vert forêt brun en bas à gauche. */
+.home-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(33, 44, 28, 0.78) 0%, rgba(40, 46, 30, 0.32) 45%, rgba(214, 150, 72, 0.14) 100%),
+    linear-gradient(to right, rgba(33, 44, 28, 0.5) 0%, rgba(33, 44, 28, 0) 60%);
+}
+
+.home-hero-content {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 6rem var(--spacing-lg) 3.5rem;
+  color: white;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.home-hero-kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F3DDBB;
+}
+
+.home-hero-title {
+  max-width: 18ch;
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5.5vw, 4.25rem);
+  font-weight: 560;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: white;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.home-hero-subtitle {
+  max-width: 38rem;
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.btn-ghost-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+  backdrop-filter: blur(4px);
+}
+
+.btn-ghost-light:hover {
+  background: white;
+  color: var(--primary-color);
+  box-shadow: none;
+}
+
+/* Ligne de confiance : chiffres sobres, en texte. */
+.home-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0;
+  margin: 2rem auto 0.75rem;
+  color: #4A3526;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.home-trust:hover {
+  color: var(--primary-color);
+}
+
+.home-trust-item {
+  padding: 0 1.1rem;
+}
+
+.home-trust-item + .home-trust-item {
+  border-left: 1px solid rgba(146, 98, 38, 0.3);
+}
+
+.home-trust-star {
+  color: var(--terracotta);
+}
+
+.home-intro {
+  max-width: 40rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    min-height: 34rem;
+  }
+
+  .home-hero-veil {
+    background: linear-gradient(to top, rgba(33, 44, 28, 0.88) 0%, rgba(40, 46, 30, 0.55) 55%, rgba(214, 150, 72, 0.2) 100%);
+  }
+
+  .home-trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 0;
+    max-width: 22rem;
+  }
+
+  .home-trust-item {
+    padding: 0 0.7rem;
+    text-align: center;
+  }
+
+  .home-trust-item + .home-trust-item {
+    border-left: none;
+  }
+
+  .home-trust-item:nth-child(even) {
+    border-left: 1px solid rgba(146, 98, 38, 0.3);
+  }
+}
