@@ -10,7 +10,7 @@ ogImage: assets/img/og-parking.jpg
 {% set t = translations[locale] or translations['fr'] %}
 
 <section class="page-section">
-  {% image "assets/img/fond-hero-parking.jpg", "Parcheggio La Sonnaz", "page-hero-image", "eager", "(max-width: 1200px) 100vw, 1200px" %}
+  {% image "assets/img/gallery/parking/parking-02.jpg", "Parcheggio La Sonnaz", "page-hero-image", "eager", "(max-width: 1200px) 100vw, 1200px" %}
   <div class="section-header">
     <h1 class="hero-title">{{ t.parking.title }}</h1>
     <p class="text-xl text-muted">{{ t.parking.subtitle }}</p>
@@ -25,8 +25,8 @@ ogImage: assets/img/og-parking.jpg
       <div class="gallery-item lightbox-trigger" data-image="/assets/img/gallery/parking/cc-parking-space-terrace-with-field-view.jpg" data-caption="{{ t.gallery.terraceFieldView }}">
         {% image "assets/img/gallery/parking/cc-parking-space-terrace-with-field-view.jpg", "Anteprima parcheggio", "gallery-image", "eager", "(max-width: 768px) 25vw, 300px" %}
       </div>
-      <div class="gallery-item lightbox-trigger" data-image="/assets/img/gallery/parking/cc-parking-space-terrace-with-park-view.jpg" data-caption="{{ t.gallery.terraceParkView }}">
-        {% image "assets/img/gallery/parking/cc-parking-space-terrace-with-park-view.jpg", "Anteprima parcheggio", "gallery-image", "eager", "(max-width: 768px) 25vw, 300px" %}
+      <div class="gallery-item lightbox-trigger" data-image="/assets/img/gallery/parking/parking-02.jpg" data-caption="{{ t.gallery.terraceParkView }}">
+        {% image "assets/img/gallery/parking/parking-02.jpg", "Anteprima parcheggio", "gallery-image", "eager", "(max-width: 768px) 25vw, 300px" %}
       </div>
     </div>
   </div>
