@@ -9,6 +9,11 @@ Inter
   - inter-normal-100-to-900-latin.c9407645.woff2
   Licence : OFL-Inter.txt (SIL Open Font License 1.1)
 
+Fraunces (titres)
+  - fraunces-normal-100-to-900-latin.cb0f26e9.woff2 (axe wght seul,
+    paquet @fontsource-variable/fraunces)
+  Licence : OFL-Fraunces.txt (SIL Open Font License 1.1)
+
 BON À SAVOIR
 ------------
 - Sous-ensemble « latin » uniquement ; le unicode-range est déclaré dans

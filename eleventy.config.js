@@ -4,6 +4,7 @@ const i18n = require("eleventy-plugin-i18n");
 const Image = require("@11ty/eleventy-img").default;
 const fs = require("fs");
 const path = require("path");
+const { icon } = require("./scripts/icons.cjs");
 require("dotenv").config();
 
 const PATH_PREFIX = process.env.ELEVENTY_ENV === 'prod' ? "" : "";
@@ -125,6 +126,9 @@ module.exports = function (eleventyConfig) {
   });
 
   // 8. Shortcode pour générer les schémas Schema.org en JSON-LD spécifiques à chaque page
+  // Icônes fines au trait (Lucide) en SVG inline, à la place des emojis.
+  eleventyConfig.addShortcode("icon", icon);
+
   eleventyConfig.addShortcode("schemaOrg", function (page, locale, explicitTitle, explicitDescription) {
     const baseUrl = 'https://candc.ch';
     const schemas = [];

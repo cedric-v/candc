@@ -47,10 +47,10 @@ ogImage: assets/img/og-studio.jpg
   <div class="card mt-12">
     <h2 class="section-title mb-6">Why La Sonnaz on the outskirts of Fribourg?</h2>
     <ul class="space-y-md">
-      <li><span class="text-xl">📍</span><span>{{ t.seo.baseCentral }}</span></li>
-      <li><span class="text-xl">🛣️</span><span>{{ t.seo.highway }}</span></li>
-      <li><span class="text-xl">🚌</span><span>{{ t.seo.publicTransport }}</span></li>
-      <li><span class="text-xl">🏟️</span><span>{{ t.seo.forum }}</span></li>
+      <li>{% icon "map-pin", "icon-lg" %}<span>{{ t.seo.baseCentral }}</span></li>
+      <li>{% icon "route", "icon-lg" %}<span>{{ t.seo.highway }}</span></li>
+      <li>{% icon "bus", "icon-lg" %}<span>{{ t.seo.publicTransport }}</span></li>
+      <li>{% icon "building-2", "icon-lg" %}<span>{{ t.seo.forum }}</span></li>
     </ul>
   </div>
 </section>

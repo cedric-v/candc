@@ -57,8 +57,8 @@ h6 {
 
 :root {
   /* Couleurs primaires */
-  --primary-color: #2D5016;
-  --secondary-color: #6B8E23;
+  --primary-color: #2F4A2C;
+  --secondary-color: #B8673F;
   --accent-color: #9CAF88;
   --terracotta-color: #C97D60;
   --parking-slate: #5B6E7D;
@@ -67,7 +67,7 @@ h6 {
   /* Couleurs neutres */
   --white: #ffffff;
   --black: #000000;
-  --background: #fdfaf6;
+  --background: #F7F1E8;
   --text-color: #1f1f1f;
   --text-muted: rgba(31, 31, 31, 0.8);
   --text-light: rgba(31, 31, 31, 0.7);
@@ -91,9 +91,9 @@ h6 {
 
   /* Ombres */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow: 0 25px 60px rgba(15, 23, 42, 0.08);
-  --shadow-hover: 0 25px 60px rgba(15, 23, 42, 0.12);
-  --shadow-lg: 0 25px 40px rgba(107, 142, 35, 0.45);
+  --shadow: 0 1px 2px rgb(146 98 38 / 0.06), 0 24px 56px -24px rgb(146 98 38 / 0.28);
+  --shadow-hover: 0 1px 2px rgb(146 98 38 / 0.08), 0 28px 60px -22px rgb(146 98 38 / 0.36);
+  --shadow-lg: 0 2px 4px rgb(146 98 38 / 0.08), 0 32px 64px -28px rgb(146 98 38 / 0.42);
 
   /* Transitions */
   --transition-fast: 0.15s ease;
@@ -245,12 +245,12 @@ a:hover {
   padding: var(--spacing-2xl);
   background: var(--white);
   box-shadow: var(--shadow);
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(47, 74, 44, 0.1);
 }
 
 /* Support Boxes */
 .note-box {
-  background: rgba(91, 110, 125, 0.1);
+  background: rgba(122, 98, 74, 0.1);
   padding: var(--spacing-lg);
   border-radius: var(--border-radius-lg);
 }
@@ -315,7 +315,7 @@ a:hover {
 .booking-main-card,
 .booking-summary-card {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.94)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(251, 247, 241, 0.94)),
     var(--white);
 }
 
@@ -331,7 +331,7 @@ a:hover {
   display: grid;
   gap: var(--spacing-md);
   padding-bottom: var(--spacing-xl);
-  border-bottom: 1px solid rgba(91, 110, 125, 0.18);
+  border-bottom: 1px solid rgba(122, 98, 74, 0.18);
   min-width: 0;
   width: 100%;
   max-width: 100%;
@@ -361,8 +361,8 @@ a:hover {
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   border-radius: var(--border-radius-xl);
-  background: linear-gradient(180deg, rgba(248, 250, 252, 0.92), rgba(255, 255, 255, 0.98));
-  border: 1px solid rgba(91, 110, 125, 0.18);
+  background: linear-gradient(180deg, rgba(251, 247, 241, 0.92), rgba(255, 255, 255, 0.98));
+  border: 1px solid rgba(122, 98, 74, 0.18);
 }
 
 .booking-calendar-shell[data-state="error"] {
@@ -415,8 +415,8 @@ a:hover {
 }
 
 .booking-calendar-dot-available {
-  background: rgba(45, 80, 22, 0.18);
-  border: 1px solid rgba(45, 80, 22, 0.24);
+  background: rgba(47, 74, 44, 0.18);
+  border: 1px solid rgba(47, 74, 44, 0.24);
 }
 
 .booking-calendar-dot-selected {
@@ -424,12 +424,12 @@ a:hover {
 }
 
 .booking-calendar-dot-blocked {
-  background: rgba(91, 110, 125, 0.28);
+  background: rgba(122, 98, 74, 0.28);
 }
 
 .booking-calendar-dot-checkout {
   background: transparent;
-  border: 1.5px dashed rgba(45, 80, 22, 0.6);
+  border: 1.5px dashed rgba(47, 74, 44, 0.6);
 }
 
 .booking-calendar-toolbar {
@@ -447,7 +447,7 @@ a:hover {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(91, 110, 125, 0.2);
+  border: 1px solid rgba(122, 98, 74, 0.2);
   background: var(--white);
   color: var(--text-color);
   cursor: pointer;
@@ -458,8 +458,8 @@ a:hover {
 }
 
 .booking-calendar-nav:hover {
-  background: rgba(45, 80, 22, 0.08);
-  border-color: rgba(45, 80, 22, 0.3);
+  background: rgba(47, 74, 44, 0.08);
+  border-color: rgba(47, 74, 44, 0.3);
   transform: translateY(-1px);
 }
 
@@ -506,7 +506,7 @@ a:hover {
   min-height: 3rem;
   padding: 0.3rem 0.1rem;
   border-radius: 1rem;
-  border: 1px solid rgba(91, 110, 125, 0.14);
+  border: 1px solid rgba(122, 98, 74, 0.14);
   background: rgba(255, 255, 255, 0.98);
   color: var(--text-color);
   cursor: pointer;
@@ -523,7 +523,7 @@ a:hover {
 }
 
 .booking-day:hover {
-  border-color: rgba(45, 80, 22, 0.28);
+  border-color: rgba(47, 74, 44, 0.28);
   transform: translateY(-1px);
 }
 
@@ -548,10 +548,10 @@ a:hover {
 }
 
 .booking-day-in-range {
-  background: rgba(45, 80, 22, 0.18);
-  border-color: rgba(45, 80, 22, 0.28);
+  background: rgba(47, 74, 44, 0.18);
+  border-color: rgba(47, 74, 44, 0.28);
   color: var(--primary-color);
-  box-shadow: inset 0 0 0 1px rgba(45, 80, 22, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(47, 74, 44, 0.08);
 }
 
 .booking-day-in-range .booking-day-number {
@@ -559,7 +559,7 @@ a:hover {
 }
 
 .booking-day-in-range .booking-day-state {
-  color: rgba(45, 80, 22, 0.8);
+  color: rgba(47, 74, 44, 0.8);
 }
 
 .booking-day-selected {
@@ -574,14 +574,14 @@ a:hover {
 
 .booking-day-unavailable-data {
   cursor: wait;
-  background: rgba(91, 110, 125, 0.05);
-  color: rgba(91, 110, 125, 0.72);
+  background: rgba(122, 98, 74, 0.05);
+  color: rgba(122, 98, 74, 0.72);
   pointer-events: none;
   opacity: 0.38;
 }
 
 .booking-day-unavailable-data .booking-day-state {
-  color: rgba(91, 110, 125, 0.58);
+  color: rgba(122, 98, 74, 0.58);
 }
 
 /* A night that is already booked by the next arrival, but which can still be
@@ -590,7 +590,7 @@ a:hover {
 .booking-day-checkout-capable {
   cursor: pointer;
   background: rgba(255, 255, 255, 0.98);
-  border: 1px dashed rgba(45, 80, 22, 0.45);
+  border: 1px dashed rgba(47, 74, 44, 0.45);
   color: var(--text-color);
 }
 
@@ -606,8 +606,8 @@ a:hover {
 
 /* Live range preview while hovering a potential check-out day. */
 .booking-day-preview-in-range {
-  background: rgba(45, 80, 22, 0.1);
-  border-color: rgba(45, 80, 22, 0.22);
+  background: rgba(47, 74, 44, 0.1);
+  border-color: rgba(47, 74, 44, 0.22);
 }
 
 .booking-day-preview-in-range .booking-day-number {
@@ -615,7 +615,7 @@ a:hover {
 }
 
 .booking-day-preview-checkout {
-  background: rgba(45, 80, 22, 0.08);
+  background: rgba(47, 74, 44, 0.08);
   border: 1px solid var(--primary-color);
 }
 
@@ -628,8 +628,8 @@ a:hover {
 .booking-day-past {
   cursor: not-allowed;
   background:
-    linear-gradient(135deg, transparent 0 46%, rgba(91, 110, 125, 0.34) 46% 54%, transparent 54% 100%),
-    rgba(91, 110, 125, 0.08);
+    linear-gradient(135deg, transparent 0 46%, rgba(122, 98, 74, 0.34) 46% 54%, transparent 54% 100%),
+    rgba(122, 98, 74, 0.08);
   color: var(--text-lighter);
   pointer-events: none;
   opacity: 0.38;
@@ -653,12 +653,12 @@ a:hover {
 
 .booking-status-neutral,
 .booking-status-loading {
-  background: rgba(91, 110, 125, 0.12);
+  background: rgba(122, 98, 74, 0.12);
   color: var(--parking-slate);
 }
 
 .booking-status-success {
-  background: rgba(107, 142, 35, 0.12);
+  background: rgba(184, 103, 63, 0.12);
   color: var(--primary-color);
 }
 
@@ -682,7 +682,7 @@ a:hover {
 .booking-checkbox-terms {
   padding: var(--spacing-lg);
   border-radius: var(--border-radius-lg);
-  background: rgba(91, 110, 125, 0.08);
+  background: rgba(122, 98, 74, 0.08);
 }
 
 .booking-inline-note {
@@ -701,7 +701,7 @@ a:hover {
 }
 
 .booking-fieldset {
-  border: 1px solid rgba(45, 80, 22, 0.2);
+  border: 1px solid rgba(47, 74, 44, 0.2);
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-md);
   margin-bottom: var(--spacing-md);
@@ -729,10 +729,10 @@ a:hover {
 
 .booking-additional-guest {
   padding: var(--spacing-md);
-  border: 1px solid rgba(45, 80, 22, 0.15);
+  border: 1px solid rgba(47, 74, 44, 0.15);
   border-radius: var(--border-radius-md);
   margin-bottom: var(--spacing-sm);
-  background: rgba(45, 80, 22, 0.03);
+  background: rgba(47, 74, 44, 0.03);
 }
 
 .booking-guest-number {
@@ -741,7 +741,7 @@ a:hover {
   color: var(--color-text-muted);
   margin-bottom: var(--spacing-sm);
   padding-bottom: var(--spacing-xs);
-  border-bottom: 1px solid rgba(45, 80, 22, 0.1);
+  border-bottom: 1px solid rgba(47, 74, 44, 0.1);
 }
 
 .booking-actions {
@@ -792,7 +792,7 @@ a:hover {
   gap: var(--spacing-xs);
   padding: var(--spacing-lg);
   border-radius: var(--border-radius-lg);
-  background: linear-gradient(135deg, rgba(91, 110, 125, 0.12), rgba(156, 175, 136, 0.12));
+  background: linear-gradient(135deg, rgba(122, 98, 74, 0.12), rgba(236, 224, 204, 0.12));
 }
 
 .booking-summary-label {
@@ -832,7 +832,7 @@ a:hover {
 .booking-total-row {
   margin-top: var(--spacing-sm);
   padding-top: var(--spacing-md);
-  border-top: 1px solid rgba(91, 110, 125, 0.18);
+  border-top: 1px solid rgba(122, 98, 74, 0.18);
 }
 
 .booking-total-row dt,
@@ -846,8 +846,8 @@ a:hover {
   gap: var(--spacing-sm);
   padding: var(--spacing-xl);
   border-radius: var(--border-radius-lg);
-  background: rgba(248, 250, 252, 0.92);
-  border: 1px solid rgba(91, 110, 125, 0.14);
+  background: rgba(251, 247, 241, 0.92);
+  border: 1px solid rgba(122, 98, 74, 0.14);
 }
 
 .booking-summary-block h3 {
@@ -879,8 +879,8 @@ a:hover {
   margin-top: var(--spacing-md);
   padding: 0.95rem 1rem;
   border-radius: var(--border-radius-lg);
-  background: rgba(45, 80, 22, 0.05);
-  border: 1px solid rgba(45, 80, 22, 0.12);
+  background: rgba(47, 74, 44, 0.05);
+  border: 1px solid rgba(47, 74, 44, 0.12);
 }
 
 .booking-rules-title {
@@ -894,7 +894,7 @@ a:hover {
   gap: var(--spacing-sm);
   padding: var(--spacing-lg);
   border-radius: var(--border-radius-lg);
-  background: rgba(107, 142, 35, 0.12);
+  background: rgba(184, 103, 63, 0.12);
 }
 
 .booking-success-reference {
@@ -949,7 +949,7 @@ a:hover {
 
 .service-box.policy {
   background: #f8fafc;
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(47, 74, 44, 0.1);
 }
 
 /* List Components */
@@ -1016,7 +1016,7 @@ a:hover {
 /* Section Cards */
 .section-card {
   border-radius: var(--border-radius-xl);
-  border: 1px solid rgba(45, 80, 22, 0.15);
+  border: 1px solid rgba(47, 74, 44, 0.15);
   background: var(--white);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -1061,12 +1061,12 @@ a:hover {
   border: none;
   cursor: pointer;
   transition: all var(--transition-normal);
-  box-shadow: 0 15px 30px rgba(107, 142, 35, 0.35);
+  box-shadow: 0 15px 30px rgba(184, 103, 63, 0.35);
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 25px 40px rgba(107, 142, 35, 0.45);
+  box-shadow: 0 25px 40px rgba(184, 103, 63, 0.45);
 }
 
 .btn-primary {
@@ -1112,7 +1112,7 @@ a:hover {
   min-width: 0;
   min-inline-size: 0;
   padding: var(--spacing-md);
-  border: 1px solid rgba(45, 80, 22, 0.3);
+  border: 1px solid rgba(47, 74, 44, 0.3);
   border-radius: var(--border-radius-lg);
   font-size: 1rem;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
@@ -1142,7 +1142,7 @@ input.form-input[type="date"] {
 .form-input:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.1);
+  box-shadow: 0 0 0 3px rgba(47, 74, 44, 0.1);
 }
 
 .form-label {
@@ -1368,7 +1368,7 @@ input.form-input[type="date"] {
 
 /* Borders */
 .border {
-  border: 1px solid rgba(45, 80, 22, 0.15);
+  border: 1px solid rgba(47, 74, 44, 0.15);
 }
 
 .border-2 {
@@ -1716,11 +1716,11 @@ input.form-input[type="date"] {
   align-items: center;
   gap: var(--spacing-md);
   font-weight: 500;
-  color: rgba(156, 175, 136, 0.8);
+  color: rgba(236, 224, 204, 0.8);
 }
 
 .nav-link {
-  color: rgba(156, 175, 136, 0.8);
+  color: rgba(236, 224, 204, 0.8);
   text-decoration: none;
   transition: opacity var(--transition-fast);
 }
@@ -1733,7 +1733,7 @@ input.form-input[type="date"] {
   position: relative;
   margin-left: var(--spacing-xs);
   padding-left: var(--spacing-md);
-  border-left: 1px solid rgba(156, 175, 136, 0.3);
+  border-left: 1px solid rgba(236, 224, 204, 0.3);
 }
 
 .lang-toggle {
@@ -1742,7 +1742,7 @@ input.form-input[type="date"] {
   gap: var(--spacing-xs);
   background: none;
   border: none;
-  color: rgba(156, 175, 136, 0.8);
+  color: rgba(236, 224, 204, 0.8);
   font-weight: 600;
   font-size: 0.8125rem;
   cursor: pointer;
@@ -1752,8 +1752,8 @@ input.form-input[type="date"] {
 }
 
 .lang-toggle:hover {
-  background: rgba(156, 175, 136, 0.1);
-  color: rgba(156, 175, 136, 0.9);
+  background: rgba(236, 224, 204, 0.1);
+  color: rgba(236, 224, 204, 0.9);
 }
 
 .lang-chevron {
@@ -1770,7 +1770,7 @@ input.form-input[type="date"] {
   right: 0;
   min-width: 140px;
   background: var(--white);
-  border: 1px solid rgba(45, 80, 22, 0.2);
+  border: 1px solid rgba(47, 74, 44, 0.2);
   border-radius: var(--border-radius-md);
   box-shadow: var(--shadow);
   opacity: 0;
@@ -1798,7 +1798,7 @@ input.form-input[type="date"] {
 }
 
 .lang-option:hover {
-  background: rgba(45, 80, 22, 0.1);
+  background: rgba(47, 74, 44, 0.1);
 }
 
 .lang-option:first-child {
@@ -1844,7 +1844,7 @@ input.form-input[type="date"] {
 .mobile-nav-link {
   display: block;
   padding: 0.375rem 0;
-  border-bottom: 1px solid rgba(156, 175, 136, 0.2);
+  border-bottom: 1px solid rgba(236, 224, 204, 0.2);
   color: var(--white);
   text-decoration: none;
   font-weight: 500;
@@ -1856,7 +1856,7 @@ input.form-input[type="date"] {
 
 .mobile-language-selector {
   position: relative;
-  border-top: 1px solid rgba(156, 175, 136, 0.2);
+  border-top: 1px solid rgba(236, 224, 204, 0.2);
   padding: var(--spacing-sm) 0;
 }
 
@@ -1877,7 +1877,7 @@ input.form-input[type="date"] {
 }
 
 .mobile-lang-toggle:hover {
-  background: rgba(156, 175, 136, 0.1);
+  background: rgba(236, 224, 204, 0.1);
 }
 
 .mobile-lang-chevron {
@@ -1921,7 +1921,7 @@ input.form-input[type="date"] {
 }
 
 .mobile-lang-option:hover {
-  background: rgba(156, 175, 136, 0.1);
+  background: rgba(236, 224, 204, 0.1);
 }
 
 .mobile-lang-option:hover .lang-name {
@@ -1943,7 +1943,7 @@ input.form-input[type="date"] {
 }
 
 .footer-content {
-  border-bottom: 1px solid rgba(156, 175, 136, 0.2);
+  border-bottom: 1px solid rgba(236, 224, 204, 0.2);
   padding-bottom: var(--spacing-xl);
   margin-bottom: var(--spacing-xl);
 }
@@ -1970,7 +1970,7 @@ input.form-input[type="date"] {
   gap: var(--spacing-sm);
   display: flex;
   flex-direction: column;
-  color: rgba(156, 175, 136, 0.8);
+  color: rgba(236, 224, 204, 0.8);
   font-size: 0.875rem;
 }
 
@@ -1982,17 +1982,17 @@ input.form-input[type="date"] {
 
 .footer-column li span:first-child {
   font-weight: 600;
-  color: rgba(156, 175, 136, 0.9);
+  color: rgba(236, 224, 204, 0.9);
 }
 
 .footer-column a {
-  color: rgba(156, 175, 136, 0.8);
+  color: rgba(236, 224, 204, 0.8);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 .footer-column a:hover {
-  color: rgba(156, 175, 136, 0.9);
+  color: rgba(236, 224, 204, 0.9);
 }
 
 .language-list {
@@ -2015,7 +2015,7 @@ input.form-input[type="date"] {
   text-align: center;
   font-size: 0.875rem;
   padding-top: var(--spacing-sm);
-  color: rgba(156, 175, 136, 0.7);
+  color: rgba(236, 224, 204, 0.7);
 }
 
 /* Responsive Header & Footer */
@@ -2066,15 +2066,15 @@ input.form-input[type="date"] {
 }
 
 .studio-gradient {
-  background: linear-gradient(135deg, rgba(156, 175, 136, 0.85), rgba(201, 125, 96, 0.9));
+  background: linear-gradient(135deg, rgba(236, 224, 204, 0.85), rgba(201, 125, 96, 0.9));
 }
 
 .parking-gradient {
-  background: linear-gradient(135deg, rgba(91, 110, 125, 0.85), rgba(139, 154, 171, 0.9));
+  background: linear-gradient(135deg, rgba(122, 98, 74, 0.85), rgba(139, 154, 171, 0.9));
 }
 
 #main-header.header-scrolled {
-  background: rgba(45, 80, 22, 0.95);
+  background: rgba(47, 74, 44, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -2125,7 +2125,7 @@ input.form-input[type="date"] {
   position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   /* aspect-ratio: 4/3;  Removed to allow natural image size */
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(47, 74, 44, 0.1);
   background: var(--white);
   padding: var(--spacing-sm);
   box-shadow: var(--shadow);
@@ -2201,8 +2201,8 @@ input.form-input[type="date"] {
   margin-inline: auto;
   padding: var(--spacing-xl);
   border-radius: var(--border-radius-xl);
-  border: 1px solid rgba(45, 80, 22, 0.12);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.94));
+  border: 1px solid rgba(47, 74, 44, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(251, 247, 241, 0.94));
   box-shadow: var(--shadow);
 }
 
@@ -2411,7 +2411,7 @@ input.form-input[type="date"] {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  border: 1px solid rgba(45, 80, 22, 0.1);
+  border: 1px solid rgba(47, 74, 44, 0.1);
   transform: translateY(120%);
   transition: transform var(--transition-slow);
 }
@@ -2505,8 +2505,8 @@ input.form-input[type="date"] {
 }
 
 .booking-promo-banner-secondary {
-  background: linear-gradient(135deg, rgba(45, 80, 22, 0.07), rgba(45, 80, 22, 0.03));
-  border-color: rgba(45, 80, 22, 0.2);
+  background: linear-gradient(135deg, rgba(47, 74, 44, 0.07), rgba(47, 74, 44, 0.03));
+  border-color: rgba(47, 74, 44, 0.2);
 }
 
 .booking-promo-banner-secondary .booking-promo-content {
@@ -2517,4 +2517,222 @@ input.form-input[type="date"] {
 .booking-discount-highlight {
   color: #059669;
   font-weight: 600;
+}
+
+/* ============================================================
+   Chaleur et premium (2026-12) : palette « lin et forêt ».
+   Lin = fond, sable = zones humaines, vert forêt = titres, en-tête
+   et pied de page, terre cuite = boutons et liens actifs.
+   Ombres brun doux (même recette que cedricv.com et fluance.io).
+   ============================================================ */
+:root {
+  --sand: #EFE4D3;
+  --terracotta: #B8673F;
+  --terracotta-dark: #9A522F;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --text-muted: rgba(43, 36, 30, 0.78);
+  --text-light: rgba(43, 36, 30, 0.66);
+}
+
+body,
+.page-body {
+  color: #2B241E;
+}
+
+/* Titres : serif à caractère, graisse moyenne. */
+h1,
+h2,
+h3,
+.hero-title,
+.section-title,
+.featured-testimonial-quote {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+h1,
+.hero-title {
+  font-weight: 600;
+}
+
+h2,
+.section-title {
+  font-weight: 560;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+/* Les petits h3 en Inter restent sobres (listes d'équipements). */
+h3.text-lg {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+/* Boutons : terre cuite plein, contour fin pour le secondaire. */
+.btn {
+  box-shadow: 0 10px 24px -12px rgb(154 82 47 / 0.55);
+}
+
+.btn:hover {
+  box-shadow: 0 14px 30px -12px rgb(154 82 47 / 0.6);
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-dark);
+  filter: none;
+}
+
+.btn-secondary {
+  border-width: 1px;
+  box-shadow: none;
+}
+
+/* Cartes : blanc, filet chaud, ombre brune. */
+.card {
+  border-color: rgba(146, 98, 38, 0.12);
+}
+
+/* Accueil : cartes studio et parking sans dégradé, photo dominante. */
+.card.studio-gradient,
+.card.parking-gradient {
+  background: white;
+  color: #2B241E;
+}
+
+.card.studio-gradient .text-white,
+.card.parking-gradient .text-white,
+.card.studio-gradient [class*="text-white/"],
+.card.parking-gradient [class*="text-white/"] {
+  color: var(--text-muted);
+}
+
+.card.studio-gradient .section-title,
+.card.parking-gradient .section-title {
+  color: var(--primary-color);
+}
+
+.card.studio-gradient .btn-white,
+.card.parking-gradient .btn-white {
+  background: var(--terracotta);
+  color: white;
+}
+
+.card.studio-gradient .btn-white:hover,
+.card.parking-gradient .btn-white:hover {
+  background: var(--terracotta-dark);
+}
+
+/* En-tête et pied de page vert forêt, textes lin. */
+.nav-link,
+.main-nav,
+.lang-toggle,
+.footer-column ul,
+.footer-column a {
+  color: rgba(236, 224, 204, 0.88);
+}
+
+.nav-link:hover,
+.footer-column a:hover {
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+#main-header.header-scrolled {
+  background: rgba(47, 74, 44, 0.96);
+}
+
+.footer-column h3 {
+  font-family: var(--font-display);
+  font-weight: 560;
+}
+
+/* Encadrés : sable et lin au lieu des verts et bleus froids. */
+.service-box.charging,
+.service-box.toilet,
+.note-box {
+  background: var(--sand);
+}
+
+.service-box.policy {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(146, 98, 38, 0.14);
+}
+
+/* Avis mis en avant : citation en serif, guillemet sur surligneur miel. */
+.featured-testimonial-card {
+  background: white;
+  border-color: rgba(146, 98, 38, 0.12);
+}
+
+.featured-testimonial-quote {
+  font-weight: 450;
+  font-style: italic;
+  color: #2B241E;
+}
+
+/* Réservation directe : bandeau sable, accent terre cuite. */
+.booking-promo-banner {
+  background: var(--sand);
+  border-color: rgba(146, 98, 38, 0.2);
+}
+
+.booking-promo-svg {
+  color: var(--terracotta);
+}
+
+.booking-promo-content {
+  color: #4A3526;
+}
+
+/* Icônes fines (shortcode « icon »). Le reset met les svg en block. */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.22em;
+  color: var(--terracotta);
+}
+
+.icon-lg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.icon-accent {
+  color: var(--primary-color);
+}
+
+.icon-muted {
+  color: var(--text-light);
+}
+
+.icon-warning {
+  color: #B4572B;
+}
+
+/* Sous-titre du h1 d'accueil : reste en Inter. */
+.hero-title-sub {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: normal;
+}
+
+/* Puces remplacées par l'icône quand la ligne en porte une. */
+li:has(> .icon:first-child) {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+li:has(> .icon:first-child) > .icon {
+  margin-top: 0.1em;
+}
+
+/* Avertissements : ambre chaud au lieu du jaune vif. */
+.warning-box {
+  background: #FBF0E4;
+  border-left-color: #C98A4B;
 }

@@ -326,7 +326,7 @@
         </button>
 
         <p class="form-privacy">
-          🔒 {{ t.contactForm.privacy }}
+          {% icon "lock" %} {{ t.contactForm.privacy }}
           {% if t.contactForm.privacyLink %}
             <a href="/fr/legal/" target="_blank" rel="noopener">{{ t.contactForm.privacyLink }}</a>
           {% endif %}
@@ -344,7 +344,7 @@
         <a href="https://wa.me/message/J3EROZAQFOSJM1" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
           {{ t.whatsapp }}
         </a>
-        <p class="reply-time">⏱️ {{ t.replyTime }}</p>
+        <p class="reply-time">{% icon "timer" %} {{ t.replyTime }}</p>
       </div>
 
       <div class="contact-card">
@@ -359,7 +359,7 @@
       </div>
 
       <div class="contact-card">
-        <h2>📍 {{ t.address }}</h2>
+        <h2>{% icon "map-pin" %} {{ t.address }}</h2>
         <a href="{{ ('/' ~ locale ~ '/location/') | relativeUrl }}" class="btn btn-secondary" style="display: inline-block; text-decoration: none;">
           {{ t.addressButton }}
         </a>
