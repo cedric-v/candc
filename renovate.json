@@ -68,6 +68,11 @@
         "patch"
       ],
       "automerge": true
+    },
+    {
+      "description": "Digests, pins and lock file maintenance have no release timestamp: with minimumReleaseAge they would stay pending on renovate/stability-days forever and never automerge (and they fill prConcurrentLimit)",
+      "matchUpdateTypes": ["digest", "pin", "pinDigest", "lockFileMaintenance"],
+      "minimumReleaseAge": null
     }
   ],
   "minimumReleaseAge": "7 days"
