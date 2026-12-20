@@ -14,11 +14,12 @@
     "schedule": [
       "at any time"
     ],
-    "automerge": true
+    "automerge": true,
+    "minimumReleaseAge": "0 days"
   },
   "timezone": "Europe/Zurich",
   "schedule": [
-    "after 5am and before 8am on tuesday"
+    "before 7am on monday"
   ],
   "lockFileMaintenance": {
     "enabled": true,
@@ -29,8 +30,18 @@
   },
   "packageRules": [
     {
+      "description": "Un seul PR hebdomadaire pour les patch/minor (économise la CI)",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "mises à jour mineures et patch"
+    },
+    {
       "description": "cross-spawn 8 removes its default export and breaks npm-run-all2 (run-s/npm-run-all fail with 'does not provide an export named default'): stay on 7 until npm-run-all2 supports 8",
-      "matchPackageNames": ["cross-spawn"],
+      "matchPackageNames": [
+        "cross-spawn"
+      ],
       "allowedVersions": "<8"
     },
     {
@@ -71,9 +82,15 @@
     },
     {
       "description": "Digests, pins and lock file maintenance have no release timestamp: with minimumReleaseAge they would stay pending on renovate/stability-days forever and never automerge (and they fill prConcurrentLimit)",
-      "matchUpdateTypes": ["digest", "pin", "pinDigest", "lockFileMaintenance"],
+      "matchUpdateTypes": [
+        "digest",
+        "pin",
+        "pinDigest",
+        "lockFileMaintenance"
+      ],
       "minimumReleaseAge": null
     }
   ],
-  "minimumReleaseAge": "7 days"
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 3
 }
