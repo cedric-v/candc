@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// >>> seo-guard:vendor v1.2.0 sha256:1647f2bf89f8
+// >>> seo-guard:vendor v1.2.1 sha256:6fae231f39d9
 // Source de vérité : tools/seo-guard/seo-audit.mjs — cette copie est générée.
 // Ne pas éditer ici : corriger l'amont puis resynchroniser (`npm run sync`).
 // <<< seo-guard:vendor
@@ -701,7 +701,11 @@ if (existsSync(baselinePath)) {
   fail(`Manifeste SEO absent (${config.routeBaseline}). Générez-le avec npm run seo:manifest.`);
 }
 
-for (const page of indexablePages) {
+const writingBaseline = process.argv.includes('--write-baseline');
+
+// En régénération, les écarts canonical/langues sont justement ce qu'on accepte :
+// ils ne doivent pas bloquer la commande qui les corrige.
+for (const page of writingBaseline ? [] : indexablePages) {
   const expected = baselineRoutes.get(page.route);
   if (!expected) {
     warn(`Nouvelle route absente du manifeste SEO : ${page.route}`);
@@ -714,9 +718,16 @@ for (const page of indexablePages) {
   }
   const expectedLanguages = [...(expected.languages || [])].sort();
   const currentLanguages = pageLanguages(page);
-  if (expectedLanguages.join('|') !== currentLanguages.join('|')) {
+  const lost = expectedLanguages.filter((lang) => !currentLanguages.includes(lang));
+  const gained = currentLanguages.filter((lang) => !expectedLanguages.includes(lang));
+  if (lost.length > 0) {
     fail(
-      `Langues disponibles modifiées sans mise à jour du manifeste — ${page.route} : ${expectedLanguages.join(', ')} → ${currentLanguages.join(', ')}`
+      `Langues disponibles retirées sans mise à jour du manifeste — ${page.route} : ${expectedLanguages.join(', ')} → ${currentLanguages.join(', ')}`
+    );
+  } else if (gained.length > 0) {
+    // Une traduction publiée (ex. à date planifiée) est un ajout, comme une nouvelle route.
+    warn(
+      `Langues ajoutées, manifeste à mettre à jour — ${page.route} : ${expectedLanguages.join(', ')} → ${currentLanguages.join(', ')}`
     );
   }
 }
@@ -745,7 +756,7 @@ for (const page of indexablePages) {
   }
 }
 
-if (process.argv.includes('--write-baseline')) {
+if (writingBaseline) {
   if (errors.length > 0) {
     console.error('❌ Manifeste non écrit : corriger les erreurs SEO avant de le régénérer.');
     process.exit(1);

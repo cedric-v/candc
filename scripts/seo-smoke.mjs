@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// >>> seo-guard:vendor v1.2.0 sha256:b91fb7562aca
+// >>> seo-guard:vendor v1.2.1 sha256:b91fb7562aca
 // Source de vérité : tools/seo-guard/seo-smoke.mjs — cette copie est générée.
 // Ne pas éditer ici : corriger l'amont puis resynchroniser (`npm run sync`).
 // <<< seo-guard:vendor
