@@ -15,7 +15,7 @@ import {
 import { isArrivalWithin48Hours } from "../../../_lib/date.js";
 import { getConfig } from "../../../_lib/env.js";
 import { badRequest, conflict, json, notFound, serverError } from "../../../_lib/http.js";
-import { sendReservationEmail, sendReservationNtfy, syncReservationToGoogleCalendar } from "../../../_lib/booking-ops.js";
+import { dropUnpaidChange, sendReservationEmail, sendReservationNtfy, syncReservationToGoogleCalendar } from "../../../_lib/booking-ops.js";
 import { attemptAutomaticRefund, getNetPaidAmount, getRefundForLowerTotal } from "../../../_lib/refunds.js";
 import { generateOpaqueToken, sha256Hex } from "../../../_lib/security.js";
 import { isSecureRequest, setManageTokenCookie } from "../../../_lib/cookies.js";
@@ -137,6 +137,17 @@ async function refreshPaymentStateIfNeeded(env, token, reservation) {
   }
 
   return reservation;
+}
+
+// Sans page de paiement, la modification ne pourra pas être réglée : le séjour
+// d'origine est rétabli tout de suite, sans attendre l'expiration du délai.
+async function createSupplementCheckout(env, reservationId, payload) {
+  try {
+    return await createHostedCheckout(env, payload);
+  } catch (error) {
+    await dropUnpaidChange(env, reservationId, "payment page could not be created");
+    throw error;
+  }
 }
 
 function buildEditablePayload(reservation, rawBody) {
@@ -561,7 +572,7 @@ export async function onRequestPost(context) {
 
       if (isSumUpConfigured(context.env)) {
         const checkoutReference = `${reservation.public_reference}-ADJ-${generateOpaqueToken(6).slice(0, 6).toUpperCase()}`;
-        const checkout = await createHostedCheckout(context.env, {
+        const checkout = await createSupplementCheckout(context.env, reservation.id, {
           amount: deltaAmount,
           checkoutReference,
           currency: quote.currency,

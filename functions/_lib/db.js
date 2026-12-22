@@ -479,8 +479,9 @@ export async function createManageToken(env, reservationId, { rotate = false } =
 
 // Réservations à publier dans le flux ICS sortant : séjours confirmés, y
 // compris les ajustements de dates en attente de paiement (`
-// pending_adjustment_payment` : les nouvelles dates sont déjà acquises, et le
-// séjour y reste même si le hold expire — voir `releaseExpiredPendingPayments`).
+// pending_adjustment_payment`). Pour ces derniers, on publie la période du bloc :
+// elle couvre l'ancien ET le nouveau séjour, car l'ancien est rétabli si le
+// complément n'est pas payé (`restorePreviousStay`).
 // En revanche les holds de paiement INITIAL (`pending_payment`) en sont
 // volontairement exclus : un client n'ayant pas encore payé ne bloque pas les
 // OTA.
@@ -495,8 +496,16 @@ export async function getReservationsForIcsFeed(env, unitId) {
           public_reference,
           guest_first_name,
           guest_last_name,
-          check_in_date,
-          check_out_date,
+          COALESCE(
+            (SELECT MIN(start_date) FROM calendar_blocks
+             WHERE reservation_id = reservations.id AND status = 'pending_payment'),
+            check_in_date
+          ) AS check_in_date,
+          COALESCE(
+            (SELECT MAX(end_date) FROM calendar_blocks
+             WHERE reservation_id = reservations.id AND status = 'pending_payment'),
+            check_out_date
+          ) AS check_out_date,
           status
         FROM reservations
         WHERE unit_id IS ?
@@ -904,6 +913,8 @@ export async function updatePaymentByCheckoutId(env, checkoutId, updates) {
     .run();
 }
 
+// Le bloc reprend les dates du séjour : pendant l'attente d'un complément, il
+// couvrait aussi les anciennes dates.
 export async function updateReservationAndCalendarStatus(env, reservationId, reservationStatus, calendarBlockStatus) {
   const db = requireDb(env);
   const nowIso = new Date().toISOString();
@@ -922,7 +933,11 @@ export async function updateReservationAndCalendarStatus(env, reservationId, res
       .prepare(
         `
           UPDATE calendar_blocks
-          SET status = ?, updated_at = ?
+          SET
+            status = ?,
+            start_date = (SELECT check_in_date FROM reservations WHERE id = calendar_blocks.reservation_id),
+            end_date = (SELECT check_out_date FROM reservations WHERE id = calendar_blocks.reservation_id),
+            updated_at = ?
           WHERE reservation_id = ?
         `,
       )
@@ -1351,12 +1366,111 @@ export async function getReservationByPublicReference(env, publicReference) {
     .first();
 }
 
+// Colonnes qu'une modification de séjour change, et qu'un complément impayé
+// doit rétablir.
+const STAY_COLUMNS = [
+  "check_in_date",
+  "check_out_date",
+  "check_in_start_time",
+  "check_in_end_time",
+  "check_out_time",
+  "adults",
+  "children",
+  "infants",
+  "vehicle_type",
+  "vehicle_length_m",
+  "remarks",
+  "wc_shower_requested",
+  "wc_shower_confirmed",
+  "refundable_policy_type",
+  "arrival_less_than_24h",
+  "base_rate_snapshot",
+  "base_amount",
+  "tourist_tax_amount",
+  "options_amount",
+  "guest_surcharge_amount",
+  "long_stay_discount_amount",
+  "non_refundable_discount_amount",
+  "weekly_stay_discount_amount",
+  "payment_fee_amount",
+  "total_amount",
+  "status",
+];
+
+function heldPeriod(updates, previousStay) {
+  const starts = [updates.checkInDate, previousStay?.check_in_date].filter(Boolean).sort();
+  const ends = [updates.checkOutDate, previousStay?.check_out_date].filter(Boolean).sort();
+  return [starts[0], ends.at(-1)];
+}
+
+// Annule une modification dont le complément n'a pas été payé : rétablit le
+// séjour d'origine (dates, options, montants, statut). Ne fait rien si le
+// paiement est arrivé entre-temps. Renvoie l'avant/après pour le journal.
+export async function restorePreviousStay(env, reservationId) {
+  const db = requireDb(env);
+  const nowIso = new Date().toISOString();
+  const current = await db
+    .prepare(
+      `
+        SELECT unit_id, public_reference, check_in_date, check_out_date, total_amount, guest_details_json
+        FROM reservations
+        WHERE id = ? AND status = 'pending_adjustment_payment'
+      `,
+    )
+    .bind(reservationId)
+    .first();
+  const previous = JSON.parse(current?.guest_details_json || "{}").previousStay;
+
+  if (!previous) {
+    return null;
+  }
+
+  await db.batch([
+    db
+      .prepare(
+        `
+          UPDATE calendar_blocks
+          SET start_date = ?, end_date = ?, status = 'confirmed', updated_at = ?
+          WHERE reservation_id = ?
+            AND EXISTS (
+              SELECT 1 FROM reservations
+              WHERE id = calendar_blocks.reservation_id AND status = 'pending_adjustment_payment'
+            )
+        `,
+      )
+      .bind(previous.check_in_date, previous.check_out_date, nowIso, reservationId),
+    db
+      .prepare(
+        `
+          UPDATE reservations
+          SET ${STAY_COLUMNS.map((column) => `${column} = ?`).join(", ")}, updated_at = ?
+          WHERE id = ? AND status = 'pending_adjustment_payment'
+        `,
+      )
+      .bind(...STAY_COLUMNS.map((column) => previous[column]), nowIso, reservationId),
+  ]);
+
+  return { current, previous };
+}
+
 // Modifie le séjour (dates, voyageurs, montants). L'identité du voyageur n'est
 // volontairement pas touchée : aucun appelant ne la modifie, et l'écrire ici
 // avec des champs absents faisait échouer toute modification côté client.
+//
+// Complément à payer (`pending_adjustment_payment`) : la modification n'est
+// acquise qu'une fois payée (CGV §5). Le séjour d'origine est donc gardé dans
+// `guest_details_json.previousStay` et le bloc tient les deux périodes.
 export async function updateReservationBookingDetails(env, reservationId, updates) {
   const db = requireDb(env);
   const nowIso = new Date().toISOString();
+  const awaitsPayment = updates.status === "pending_adjustment_payment";
+  const previousStay = awaitsPayment
+    ? await db
+        .prepare(`SELECT ${STAY_COLUMNS.join(", ")} FROM reservations WHERE id = ?`)
+        .bind(reservationId)
+        .first()
+    : null;
+  const [blockStart, blockEnd] = heldPeriod(updates, previousStay);
 
   await db.batch([
     db
@@ -1411,6 +1525,7 @@ export async function updateReservationBookingDetails(env, reservationId, update
           vehicleLengthM: updates.vehicleLengthM ?? null,
           infants: updates.infants || 0,
           wcShowerRequested: Boolean(updates.wcShowerRequested),
+          ...(previousStay ? { previousStay } : {}),
         }),
         updates.wcShowerRequested ? 1 : 0,
         updates.refundablePolicyType,
@@ -1442,8 +1557,8 @@ export async function updateReservationBookingDetails(env, reservationId, update
         `,
       )
       .bind(
-        updates.checkInDate,
-        updates.checkOutDate,
+        blockStart,
+        blockEnd,
         updates.calendarBlockStatus,
         nowIso,
         reservationId,
@@ -1529,13 +1644,9 @@ export async function releaseExpiredPendingPayments(env, options = {}) {
   const expiredInitialBlockIds = rows
     .filter((row) => row.reservation_status === "pending_payment")
     .map((row) => row.block_id);
-  const revertedAdjustments = rows
+  const unpaidAdjustments = rows
     .filter((row) => row.reservation_status === "pending_adjustment_payment")
     .map((row) => row.reservation_id);
-  const revertedAdjustmentBlockIds = rows
-    .filter((row) => row.reservation_status === "pending_adjustment_payment")
-    .map((row) => row.block_id);
-
   const inPlaceholders = (ids) => ids.map(() => "?").join(", ");
 
   const statements = [];
@@ -1572,36 +1683,6 @@ export async function releaseExpiredPendingPayments(env, options = {}) {
     );
   }
 
-  if (revertedAdjustments.length > 0) {
-    // Un paiement complémentaire non réglé dans le délai : la réservation
-    // confirmée reste valide sur les nouvelles dates (le bloc redevient
-    // confirmé). L'hôte est notifié via le log de synchronisation pour un
-    // éventuel suivi manuel du complément. Même règle que ci-dessus : les
-    // WHERE utilisent les identifiants pré-détectés.
-    statements.push(
-      db
-        .prepare(
-          `
-            UPDATE reservations
-            SET status = 'modified', updated_at = ?, remarks = TRIM(COALESCE(remarks, '') || ?)
-            WHERE id IN (${inPlaceholders(revertedAdjustments)})
-              AND status = 'pending_adjustment_payment'
-          `,
-        )
-        .bind(nowIso, "\n[automatic_release] Adjustment payment hold expired; stay kept confirmed on new dates.", ...revertedAdjustments),
-      db
-        .prepare(
-          `
-            UPDATE calendar_blocks
-            SET status = 'confirmed', updated_at = ?
-            WHERE id IN (${inPlaceholders(revertedAdjustmentBlockIds)})
-              AND status = 'pending_payment'
-          `,
-        )
-        .bind(nowIso, ...revertedAdjustmentBlockIds),
-    );
-  }
-
   // Blocs orphelins (sans réservation) laissés en pending_payment.
   statements.push(
     db
@@ -1619,9 +1700,11 @@ export async function releaseExpiredPendingPayments(env, options = {}) {
 
   await db.batch(statements);
 
+  // Compléments impayés : c'est l'appelant qui rétablit chaque séjour
+  // (`dropUnpaidChange`), avec journal et e-mail.
   return {
     expiredInitial,
-    revertedAdjustments,
+    unpaidAdjustments,
   };
 }
 

@@ -11,6 +11,7 @@ const EMAIL_I18N = {
     subjects: {
       booking_confirmation: "confirmation de réservation",
       booking_modification: "réservation modifiée",
+      change_not_applied: "modification non prise en compte",
       booking_cancellation: "réservation annulée",
       arrival_instructions: "informations d'arrivée",
       departure_instructions: "instructions de départ",
@@ -136,6 +137,8 @@ Céline et Cédric`,
       `Si vous avez besoin d'aide avant votre arrivée, Cédric reste disponible via cette messagerie ou WhatsApp __WHATSAPP_LINE__ (messages uniquement)`,
     kindRegards: "Bien cordialement,",
     updatedReservation: "Votre réservation a été mise à jour.",
+    changeNotApplied:
+      "Votre demande de modification n'a pas été prise en compte : le paiement complémentaire n'a pas pu être finalisé, ou les nouvelles dates ne sont plus disponibles. Votre réservation d'origine reste confirmée :",
     updatedTotalLabel: "Nouveau total",
     additionalPayment: (amount) =>
       `Un paiement complémentaire de ${amount} est nécessaire pour confirmer cette modification.`,
@@ -182,6 +185,7 @@ Céline et Cédric`,
     subjects: {
       booking_confirmation: "booking confirmation",
       booking_modification: "booking updated",
+      change_not_applied: "change not applied",
       booking_cancellation: "booking cancelled",
       arrival_instructions: "arrival information",
       departure_instructions: "departure information",
@@ -306,6 +310,8 @@ Celine and Cedric`,    greeting: (name) => (name ? `Dear ${name},` : "Hello,"),
       `If you need assistance before arrival, Cédric is available via this messaging system or via WhatsApp __WHATSAPP_LINE__ (messages only)`,
     kindRegards: "Kind regards,",
     updatedReservation: "Your reservation has been updated.",
+    changeNotApplied:
+      "Your requested change was not applied: the additional payment could not be completed, or the new dates are no longer available. Your original reservation remains confirmed:",
     updatedTotalLabel: "Updated total",
     additionalPayment: (amount) =>
       `An additional payment of ${amount} is required to confirm the change.`,
@@ -352,6 +358,7 @@ Celine and Cedric`,    greeting: (name) => (name ? `Dear ${name},` : "Hello,"),
     subjects: {
       booking_confirmation: "Buchungsbestätigung",
       booking_modification: "Buchung aktualisiert",
+      change_not_applied: "Änderung nicht übernommen",
       booking_cancellation: "Buchung storniert",
       arrival_instructions: "Anreiseinformationen",
       departure_instructions: "Abreiseinformationen",
@@ -476,6 +483,8 @@ Céline und Cédric`,    greeting: (name) => (name ? `Hallo ${name},` : "Guten T
       `Wenn Sie vor Ihrer Anreise Hilfe benötigen, ist Cédric über dieses Nachrichtensystem oder per WhatsApp erreichbar: __WHATSAPP_LINE__ (nur Nachrichten)`,
     kindRegards: "Freundliche Grüsse,",
     updatedReservation: "Ihre Reservierung wurde aktualisiert.",
+    changeNotApplied:
+      "Ihre Änderung wurde nicht übernommen: Die Zusatzzahlung konnte nicht abgeschlossen werden oder die neuen Daten sind nicht mehr verfügbar. Ihre ursprüngliche Reservierung bleibt bestätigt:",
     updatedTotalLabel: "Neuer Gesamtbetrag",
     additionalPayment: (amount) =>
       `Eine zusätzliche Zahlung von ${amount} ist erforderlich, um diese Änderung zu bestätigen.`,
@@ -522,6 +531,7 @@ Céline und Cédric`,    greeting: (name) => (name ? `Hallo ${name},` : "Guten T
     subjects: {
       booking_confirmation: "confirmación de reserva",
       booking_modification: "reserva actualizada",
+      change_not_applied: "cambio no aplicado",
       booking_cancellation: "reserva cancelada",
       arrival_instructions: "información de llegada",
       departure_instructions: "información de salida",
@@ -578,6 +588,8 @@ Céline y Cédric`,
       `Si necesitas ayuda antes de llegar, Cédric está disponible a través de este sistema de mensajería o por WhatsApp __WHATSAPP_LINE__ (solo mensajes)`,
     kindRegards: "Un cordial saludo,",
     updatedReservation: "Tu reserva ha sido actualizada.",
+    changeNotApplied:
+      "El cambio solicitado no se ha aplicado: el pago adicional no se pudo completar o las nuevas fechas ya no están disponibles. Tu reserva original sigue confirmada:",
     updatedTotalLabel: "Nuevo total",
     additionalPayment: (amount) =>
       `Se requiere un pago adicional de ${amount} para confirmar este cambio.`,
@@ -624,6 +636,7 @@ Céline y Cédric`,
     subjects: {
       booking_confirmation: "confirmação da reserva",
       booking_modification: "reserva atualizada",
+      change_not_applied: "alteração não aplicada",
       booking_cancellation: "reserva cancelada",
       arrival_instructions: "informações de chegada",
       departure_instructions: "informações de partida",
@@ -680,6 +693,8 @@ Céline e Cédric`,
       `Se precisar de ajuda antes da chegada, Cédric está disponível através deste sistema de mensagens ou por WhatsApp __WHATSAPP_LINE__ (apenas mensagens)`,
     kindRegards: "Com os melhores cumprimentos,",
     updatedReservation: "A sua reserva foi atualizada.",
+    changeNotApplied:
+      "A alteração pedida não foi aplicada: o pagamento adicional não foi concluído ou as novas datas já não estão disponíveis. A sua reserva original continua confirmada:",
     updatedTotalLabel: "Novo total",
     additionalPayment: (amount) =>
       `É necessário um pagamento adicional de ${amount} para confirmar esta alteração.`,
@@ -726,6 +741,7 @@ Céline e Cédric`,
     subjects: {
       booking_confirmation: "conferma di prenotazione",
       booking_modification: "prenotazione aggiornata",
+      change_not_applied: "modifica non applicata",
       booking_cancellation: "prenotazione annullata",
       arrival_instructions: "informazioni di arrivo",
       departure_instructions: "informazioni di partenza",
@@ -782,6 +798,8 @@ Céline e Cédric`,
       `Se hai bisogno di assistenza prima dell'arrivo, Cédric è disponibile tramite questo sistema di messaggistica o via WhatsApp __WHATSAPP_LINE__ (solo messaggi)`,
     kindRegards: "Cordiali saluti,",
     updatedReservation: "La tua prenotazione è stata aggiornata.",
+    changeNotApplied:
+      "La modifica richiesta non è stata applicata: il pagamento aggiuntivo non è stato completato o le nuove date non sono più disponibili. La tua prenotazione originale resta confermata:",
     updatedTotalLabel: "Nuovo totale",
     additionalPayment: (amount) =>
       `È richiesto un pagamento aggiuntivo di ${amount} per confermare questa modifica.`,
@@ -828,6 +846,7 @@ Céline e Cédric`,
     subjects: {
       booking_confirmation: "boekingsbevestiging",
       booking_modification: "boeking bijgewerkt",
+      change_not_applied: "wijziging niet doorgevoerd",
       booking_cancellation: "boeking geannuleerd",
       arrival_instructions: "aankomstinformatie",
       departure_instructions: "vertrekinformatie",
@@ -884,6 +903,8 @@ Céline en Cédric`,
       `Als je voor aankomst hulp nodig hebt, is Cédric bereikbaar via dit berichtensysteem of via WhatsApp __WHATSAPP_LINE__ (alleen berichten)`,
     kindRegards: "Met vriendelijke groet,",
     updatedReservation: "Je reservering is bijgewerkt.",
+    changeNotApplied:
+      "De gevraagde wijziging is niet doorgevoerd: de extra betaling kon niet worden afgerond of de nieuwe data zijn niet meer beschikbaar. Je oorspronkelijke reservering blijft bevestigd:",
     updatedTotalLabel: "Nieuw totaal",
     additionalPayment: (amount) =>
       `Een extra betaling van ${amount} is nodig om deze wijziging te bevestigen.`,
@@ -1123,6 +1144,25 @@ function buildModificationText(reservation, deltaAmount, manageLink) {
     `${text.departureLabel}: ${formatDateForLocale(reservation.check_out_date, reservation.locale)}`,
     `${text.updatedTotalLabel}: ${formatMoney(reservation.total_amount, reservation.currency, reservation.locale)}`,
     amountLabel,
+    "",
+    `${text.manageReservation}: ${manageLink}`,
+    "",
+    text.kindRegards,
+    "Celine and Cedric",
+  ].join("\n");
+}
+
+function buildChangeNotAppliedText(reservation, manageLink) {
+  const text = getEmailText(reservation.locale);
+
+  return [
+    greetGuest(reservation, text),
+    "",
+    text.changeNotApplied,
+    "",
+    `${text.referenceLabel}: ${reservation.public_reference}`,
+    `${text.arrivalLabel}: ${formatDateForLocale(reservation.check_in_date, reservation.locale)}`,
+    `${text.departureLabel}: ${formatDateForLocale(reservation.check_out_date, reservation.locale)}`,
     "",
     `${text.manageReservation}: ${manageLink}`,
     "",
@@ -1382,6 +1422,9 @@ function buildEmailPayload(type, reservation, config, options = {}) {
       break;
     case "booking_modification":
       rawText = buildModificationText(reservation, options.deltaAmount || 0, manageLink || "-");
+      break;
+    case "change_not_applied":
+      rawText = buildChangeNotAppliedText(reservation, manageLink || "-");
       break;
     case "booking_cancellation":
       rawText = buildCancellationText(reservation);

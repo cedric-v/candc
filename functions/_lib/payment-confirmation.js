@@ -10,6 +10,7 @@ import {
   updateReservationAndCalendarStatus,
 } from "./db.js";
 import {
+  dropUnpaidChange,
   sendImmediateArrivalEmailIfNeeded,
   sendReservationEmail,
   sendReservationNtfy,
@@ -78,17 +79,23 @@ const EXPORTED_RESERVATION_STATUSES = new Set([
 // l'hôte, jamais appliqué à la réservation.
 //  - initial : hold actif, hold libéré (rattrapable, avec revérification des
 //    dates) ou création du checkout échouée puis relancée ;
-//  - ajustement : complément en attente, ou hold du complément expiré (la
-//    réservation est revenue en `modified` sur les nouvelles dates).
+//  - ajustement : complément en attente. Une fois le délai passé, le séjour
+//    d'origine est rétabli : un paiement tardif est signalé à l'hôte.
 const PAYABLE_INITIAL_STATUSES = new Set([
   "pending_payment",
   "payment_expired",
   "payment_setup_failed",
 ]);
-const PAYABLE_ADJUSTMENT_STATUSES = new Set([
-  "pending_adjustment_payment",
-  "modified",
-]);
+const PAYABLE_ADJUSTMENT_STATUSES = new Set(["pending_adjustment_payment"]);
+
+// Le client peut avoir gardé la page de paiement d'une modification abandonnée :
+// seul le dernier complément demandé correspond à la modification en attente.
+function isLatestAdjustment(payments, checkoutId) {
+  const [latest] = (payments || [])
+    .filter((payment) => payment.type === "adjustment")
+    .sort((left, right) => String(right.created_at).localeCompare(String(left.created_at)));
+  return latest?.provider_checkout_id === checkoutId;
+}
 
 async function reportUnexpectedPayment(env, { reservation, checkoutId, checkout, amount, currency, source }) {
   const amountLabel = amount !== undefined && amount !== null
@@ -214,7 +221,11 @@ export async function applySumupCheckoutStatus(
       ? PAYABLE_ADJUSTMENT_STATUSES
       : PAYABLE_INITIAL_STATUSES;
 
-  if (!payableStatuses.has(previousReservationStatus)) {
+  const isAwaited =
+    payableStatuses.has(previousReservationStatus) &&
+    (reservation.payment_type !== "adjustment" || isLatestAdjustment(payments, checkoutId));
+
+  if (!isAwaited) {
     // Redélivrance d'un checkout déjà enregistré comme payé : rien à faire
     // (sans cette garde, une redélivrance repassait un séjour `modified` en
     // `confirmed`, ou ressuscitait une réservation annulée).
@@ -256,9 +267,7 @@ export async function applySumupCheckoutStatus(
   //
   // Elle couvre aussi le paiement complémentaire d'une modification de dates
   // (`payment_type = adjustment`) : `handlePaymentConflict` gère alors le cas
-  // ajustement (remboursement du complément, séjour conservé sur les
-  // nouvelles dates). Sans ce cas, la branche `isAdjustment` n'était jamais
-  // atteinte et les ajustements passaient sans contrôle.
+  // ajustement (remboursement du complément, retour au séjour d'origine).
   const isAdjustmentPayment = reservation.payment_type === "adjustment";
   const needsAvailabilityRecheck =
     mappedStatus.paymentStatus === "paid" &&
@@ -422,9 +431,7 @@ export async function applySumupCheckoutStatus(
 //  - paiement initial : remboursement intégral et statut `conflict_refund_due`
 //    (le client est notifié, la réservation n'est pas confirmée) ;
 //  - paiement complémentaire (ajustement) : remboursement du montant de
-//    l'ajustement, la réservation reste confirmée sur les nouvelles dates
-//    (revert en `modified`) et l'hôte est notifié pour un éventuel suivi
-//    manuel du complément.
+//    l'ajustement et retour au séjour d'origine ; client et hôte notifiés.
 async function handlePaymentConflict(env, reservation, minimalReservation, checkoutId, conflicts, source = "webhook") {
   const payments = await getPaymentsForReservation(env, reservation.id);
 
@@ -456,7 +463,7 @@ async function handlePaymentConflict(env, reservation, minimalReservation, check
   );
 
   if (isAdjustment) {
-    await updateReservationAndCalendarStatus(env, reservation.id, "modified", "confirmed");
+    await dropUnpaidChange(env, reservation.id, "new dates no longer available, supplement refunded");
   } else {
     await updateReservationAndCalendarStatus(env, reservation.id, "conflict_refund_due", "released");
   }
@@ -466,7 +473,7 @@ async function handlePaymentConflict(env, reservation, minimalReservation, check
     syncType: "payment_conflict",
     status: "warning",
     message: isAdjustment
-      ? `Adjustment payment ${checkoutId} for ${reservation.public_reference} conflicts with another booking; delta refunded, host follow-up needed`
+      ? `Adjustment payment ${checkoutId} for ${reservation.public_reference} conflicts with another booking; delta refunded, original stay restored`
       : `Payment ${checkoutId} for ${reservation.public_reference} conflicts with another booking; NOT confirmed, refund ${refund.mode}`,
     payloadSummary: {
       reservationId: reservation.id,
