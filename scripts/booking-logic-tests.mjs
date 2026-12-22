@@ -7,6 +7,7 @@ import { isIcsCalendarDocument, parseIcsEvents } from "../functions/_lib/ics-imp
 import { findLiveExternalConflicts, rangesOverlap } from "../functions/_lib/ota-availability.js";
 import { normalizeBookingInput, validateBookingInput } from "../functions/_lib/validation.js";
 import { jsonForInlineScript } from "../functions/_lib/ui.js";
+import { isBookingRateLimited, recordBookingCreated } from "../functions/_lib/rate-limit.js";
 import { sendAdminAlert } from "../functions/_lib/alerts.js";
 import { normalizeTopicUrl } from "../functions/_lib/ntfy.js";
 import { readdirSync, readFileSync } from "node:fs";
@@ -2150,7 +2151,29 @@ async function runInlineScriptInjectionTests() {
   assert(!page.includes("<script>alert(1)"), "The manage page must not render injected scripts");
 }
 
+async function runBookingRateLimitTests() {
+  const store = new Map();
+  const env = {
+    CONTACT_KV: { get: async (key) => store.get(key) ?? null, put: async (key, value) => store.set(key, value) },
+  };
+  const contextFor = (ip) => ({
+    env,
+    request: new Request("https://example.test/", { headers: { "CF-Connecting-IP": ip } }),
+  });
+  for (let index = 0; index < 10; index += 1) {
+    assert(!(await isBookingRateLimited(contextFor("1.1.1.1"), "a@example.test")), "First bookings must pass");
+    await recordBookingCreated(contextFor("1.1.1.1"), "a@example.test");
+  }
+  assert(await isBookingRateLimited(contextFor("1.1.1.1"), "b@example.test"), "Limit applies per IP");
+  assert(await isBookingRateLimited(contextFor("2.2.2.2"), "A@example.test "), "Limit applies per email");
+  assert(!(await isBookingRateLimited(contextFor("2.2.2.2"), "b@example.test")), "Other guests are unaffected");
+  const broken = { env: { CONTACT_KV: { get: async () => { throw new Error("quota"); } } }, request: contextFor("1.1.1.1").request };
+  assert(!(await isBookingRateLimited(broken, "a@example.test")), "KV failure must not block bookings");
+  assert(!(await isBookingRateLimited({ env: {}, request: broken.request }, "a@example.test")), "Missing KV must not block");
+}
+
 async function main() {
+  await runBookingRateLimitTests();
   await runInlineScriptInjectionTests();
   runValidationTests();
   runGuestContactValidationTests();

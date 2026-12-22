@@ -10,7 +10,8 @@ import {
   markReservationPaymentSetupFailed,
 } from "../../_lib/db.js";
 import { buildQuote } from "../../_lib/pricing.js";
-import { badRequest, conflict, json, serverError } from "../../_lib/http.js";
+import { badRequest, conflict, json, serverError, tooManyRequests } from "../../_lib/http.js";
+import { isBookingRateLimited, recordBookingCreated } from "../../_lib/rate-limit.js";
 import { isSecureRequest, setManageTokenCookie } from "../../_lib/cookies.js";
 import { generateOpaqueToken, sha256Hex } from "../../_lib/security.js";
 import { sendReservationEmail, sendReservationNtfy, sendNewBookingAdminEmail } from "../../_lib/booking-ops.js";
@@ -39,6 +40,12 @@ export async function onRequestPost(context) {
 
     if (errors.length > 0) {
       return badRequest("Invalid reservation payload", errors);
+    }
+
+    // Chaque réservation bloque des dates et envoie des e-mails : sans limite,
+    // un script pourrait fermer tout le calendrier.
+    if (await isBookingRateLimited(context, payload.guestEmail)) {
+      return tooManyRequests("Too many reservations, please try again later");
     }
 
     const conflicts = await getAvailabilityConflicts(
@@ -90,6 +97,8 @@ export async function onRequestPost(context) {
       pricing,
       manageTokenHash,
     );
+
+    await recordBookingCreated(context, payload.guestEmail);
 
     // Contrôle post-écriture : deux requêtes concurrentes peuvent passer le
     // contrôle DB avant insertion (aucune contrainte d'exclusivité sur les
