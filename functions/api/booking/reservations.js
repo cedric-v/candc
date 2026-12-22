@@ -19,6 +19,22 @@ import { createHostedCheckout, isSumUpConfigured } from "../../_lib/sumup.js";
 import { normalizeBookingInput, validateBookingInput } from "../../_lib/validation.js";
 import { findLiveExternalConflicts, reportLiveOtaCheck } from "../../_lib/ota-availability.js";
 
+// Un envoi en échec ne doit jamais bloquer la création de la réservation.
+async function notifyNewReservation(env, reservationId, manageToken) {
+  const notifications = [
+    () => sendReservationEmail(env, reservationId, "booking_confirmation", { manageToken }),
+    () => sendReservationNtfy(env, reservationId, "new_booking"),
+    () => sendNewBookingAdminEmail(env, reservationId, { manageToken }),
+  ];
+  for (const notify of notifications) {
+    try {
+      await notify();
+    } catch {
+      // Notification secondaire : la réservation est déjà enregistrée.
+    }
+  }
+}
+
 export async function onRequestPost(context) {
   try {
     const payload = normalizeBookingInput(await context.request.json());
@@ -119,26 +135,7 @@ export async function onRequestPost(context) {
     }
 
     if (!isSumUpConfigured(context.env)) {
-      try {
-        await sendReservationEmail(
-          context.env,
-          reservationRecord.reservationId,
-          "booking_confirmation",
-          { manageToken },
-        );
-      } catch {
-        // Email failures should not block reservation creation.
-      }
-      try {
-        await sendReservationNtfy(context.env, reservationRecord.reservationId, "new_booking");
-      } catch {
-        // ntfy failures should not block reservation creation.
-      }
-      try {
-        await sendNewBookingAdminEmail(context.env, reservationRecord.reservationId, { manageToken });
-      } catch {
-        // Admin alert failures should not block reservation creation.
-      }
+      await notifyNewReservation(context.env, reservationRecord.reservationId, manageToken);
 
       const response = json(
         {
@@ -210,26 +207,7 @@ ${error?.stack || error?.message || String(error)}`,
       rawPayload: checkout,
     });
 
-    try {
-      await sendReservationEmail(
-        context.env,
-        reservationRecord.reservationId,
-        "booking_confirmation",
-        { manageToken },
-      );
-    } catch {
-      // Email failures should not block reservation creation.
-    }
-    try {
-      await sendReservationNtfy(context.env, reservationRecord.reservationId, "new_booking");
-    } catch {
-      // ntfy failures should not block reservation creation.
-    }
-    try {
-      await sendNewBookingAdminEmail(context.env, reservationRecord.reservationId, { manageToken });
-    } catch {
-      // Admin alert failures should not block reservation creation.
-    }
+    await notifyNewReservation(context.env, reservationRecord.reservationId, manageToken);
 
     const response = json(
       {
