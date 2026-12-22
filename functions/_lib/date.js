@@ -1,7 +1,13 @@
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+// Refuse aussi les dates qui n'existent pas (2027-02-30).
+function isCalendarDate(value) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return DATE_RE.test(value) && !Number.isNaN(date.getTime()) && formatIsoDate(date) === value;
+}
+
 export function isIsoDateString(value) {
-  return typeof value === "string" && DATE_RE.test(value);
+  return typeof value === "string" && isCalendarDate(value);
 }
 
 export function parseIsoDate(value) {
@@ -9,18 +15,7 @@ export function parseIsoDate(value) {
     throw new Error(`Invalid ISO date: ${value}`);
   }
 
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-
-  if (
-    date.getUTCFullYear() !== year ||
-    date.getUTCMonth() !== month - 1 ||
-    date.getUTCDate() !== day
-  ) {
-    throw new Error(`Invalid calendar date: ${value}`);
-  }
-
-  return date;
+  return new Date(`${value}T00:00:00Z`);
 }
 
 export function formatIsoDate(date) {

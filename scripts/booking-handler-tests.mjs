@@ -7,10 +7,13 @@
 import assert from "node:assert/strict";
 import { onRequestGet as adminGet, onRequestPost as adminPost } from "../functions/api/admin/booking.js";
 import { onRequestGet as manageGet, onRequestPost as managePost } from "../functions/api/booking/manage/%5Btoken%5D.js";
+import { onRequestGet as availabilityGet } from "../functions/api/booking/availability.js";
 import { onRequestPost as quotePost } from "../functions/api/booking/quote.js";
 import { onRequestPost as reservePost } from "../functions/api/booking/reservations.js";
 import { onRequestPost as webhookPost } from "../functions/api/booking/sumup/webhook.js";
 import { addDays, getCurrentIsoDateInZone } from "../functions/_lib/date.js";
+import { runPendingPaymentHoldMaintenance } from "../functions/_lib/booking-ops.js";
+import { getReservationsForIcsFeed } from "../functions/_lib/db.js";
 import { buildReservationTimeline } from "../functions/_lib/reservation-history.js";
 import { ADMIN_TOKEN, call, withBookingEnv } from "./test-support/booking-env.mjs";
 
@@ -358,6 +361,191 @@ test("manage: payment cannot resume once the dates went to someone else", async 
   await bookAndPay(context, { guestEmail: "bob@example.test" });
   assert.equal((await manage(context, booking.token, { action: "resume_payment" })).status, 409);
   assert.equal(context.sumup.checkouts.size, 2, "No new checkout");
+});
+
+test("manage: shortening a stay refunds the difference and keeps the guest details", async (context) => {
+  const booking = await bookAndPay(context, { guestNationality: "FR", guestIdDocumentNumber: "ID-1" });
+  const before = stored(context, booking.id);
+  const { status, body } = await manage(context, booking.token, { action: "update", checkOutDate: day(42) });
+  assert.equal(status, 200, JSON.stringify(body));
+  assert.deepEqual([body.reservationStatus, body.nextTotal], ["modified", 57.4]);
+  assert.deepEqual(context.sumup.refunds, [{ transactionId: booking.transactionId, amount: 28.7 }]);
+  const row = stored(context, booking.id);
+  assert.deepEqual([row.status, row.total_amount, row.block_status, row.block_end], ["modified", 57.4, "confirmed", day(42)]);
+  for (const column of Object.keys(before).filter((name) => name.startsWith("guest_") && !["guest_details_json"].includes(name))) {
+    assert.equal(row[column], before[column], `${column} must survive a change of dates`);
+  }
+  assert.equal(logsOf(context, "reservation_updated").length, 1);
+  assert.equal((await manage(context, booking.token, { action: "cancel" })).status, 200);
+  assert.deepEqual(context.sumup.refunds.map((refund) => refund.amount), [28.7, 57.4], "Cancelling refunds only what is left");
+});
+
+test("manage: a longer stay is confirmed once the supplement is paid", async (context) => {
+  const booking = await bookAndPay(context);
+  // Paid long ago: the supplement must get its own hold.
+  context.sqlite.prepare("UPDATE calendar_blocks SET created_at = '2026-01-01T00:00:00.000Z'").run();
+  // 4 nights : 88 + 24 = 112 ; fee 2.80 → 114.80.
+  const { body } = await manage(context, booking.token, { action: "update", checkOutDate: day(44) });
+  assert.deepEqual([body.deltaAmount, body.reservationStatus], [28.7, "pending_adjustment_payment"]);
+  const checkout = context.sumup.lastCheckout();
+  assert.equal(checkout.amount, 28.7, "Only the supplement is charged");
+  assert.equal((await reserve(context, { guestEmail: "bob@example.test" })).status, 409, "The dates stay closed meanwhile");
+  assert.equal(
+    (await manage(context, booking.token, { action: "update" })).status,
+    400,
+    "Repeating the request must not confirm the change without payment",
+  );
+  assert.equal(stored(context, booking.id).status, "pending_adjustment_payment");
+  context.sumup.pay(checkout.id);
+  await notifyPayment(context, checkout.id);
+  const row = stored(context, booking.id);
+  assert.deepEqual([row.status, row.block_status, row.total_amount, row.check_out_date], ["modified", "confirmed", 114.8, day(44)]);
+});
+
+// The hold is older than 30 minutes: the 20-minute maintenance acts on it.
+async function expireHold(context) {
+  context.sqlite.prepare("UPDATE calendar_blocks SET created_at = '2026-01-01T00:00:00.000Z' WHERE status = 'pending_payment'").run();
+  return runPendingPaymentHoldMaintenance(context.env);
+}
+
+test("supplement not paid in time: the original stay comes back whole", async (context) => {
+  const booking = await bookAndPay(context);
+  const before = stored(context, booking.id);
+  const change = { action: "update", checkInDate: day(42), checkOutDate: day(47), adults: 3, wcShowerRequested: true, remarks: "late" };
+  await manage(context, booking.token, change);
+  const pending = stored(context, booking.id);
+  assert.deepEqual([pending.block_start, pending.block_end], [day(40), day(47)], "Old and new dates are both held");
+  const [exported] = await getReservationsForIcsFeed(context.env, "unit_parking_space");
+  assert.deepEqual([exported.check_in_date, exported.check_out_date], [day(40), day(47)], "Also on the other platforms");
+
+  await expireHold(context);
+  const after = stored(context, booking.id);
+  for (const column of Object.keys(before).filter((name) => !["updated_at", "guest_details_json"].includes(name))) {
+    assert.equal(after[column], before[column], column);
+  }
+  assert.equal(logsOf(context, "unpaid_change_dropped").length, 1);
+  const email = context.emails.at(-1);
+  assert.deepEqual([email.to, email.cc], [[STAY.guestEmail], ["admin@candc.test"]]);
+  assert.match(email.text, /original reservation remains confirmed/);
+  await book(context, { checkInDate: day(43), checkOutDate: day(44) });
+
+  // The guest pays on the page left open: nothing changes, the host decides.
+  const late = context.sumup.pay("co-2");
+  await notifyPayment(context, late.id);
+  assert.equal(stored(context, booking.id).check_out_date, STAY.checkOutDate);
+  assert.equal(logsOf(context, "payment_unexpected").length, 1);
+});
+
+test("supplement paid just before the deadline, webhook lost: the change is kept", async (context) => {
+  const booking = await bookAndPay(context);
+  await manage(context, booking.token, { action: "update", checkInDate: day(41), checkOutDate: day(46) });
+  context.sumup.pay(context.sumup.lastCheckout().id);
+  await expireHold(context);
+  const row = stored(context, booking.id);
+  assert.deepEqual([row.status, row.check_out_date], ["modified", day(46)]);
+  assert.deepEqual([row.block_status, row.block_start, row.block_end], ["confirmed", day(41), day(46)], "The old night is free again");
+});
+
+test("paying for an abandoned change does not validate the next one", async (context) => {
+  const booking = await bookAndPay(context);
+  await manage(context, booking.token, { action: "update", checkOutDate: day(44) });
+  await expireHold(context);
+  await manage(context, booking.token, { action: "update", checkOutDate: day(60) });
+  context.sqlite.prepare("UPDATE payments SET created_at = '2026-01-01' WHERE provider_checkout_id = 'co-2'").run();
+  context.sumup.pay("co-2");
+  await notifyPayment(context, "co-2");
+  assert.equal(stored(context, booking.id).status, "pending_adjustment_payment");
+  assert.equal(logsOf(context, "payment_unexpected").length, 1);
+});
+
+test("supplement paid but new dates taken: refunded, original stay kept", async (context) => {
+  const booking = await bookAndPay(context);
+  await manage(context, booking.token, { action: "update", checkOutDate: day(44) });
+  const checkout = context.sumup.pay(context.sumup.lastCheckout().id);
+  await admin(context, { action: "create_calendar_block", unitId: "unit_parking_space", startDate: day(43), endDate: day(44) });
+  await notifyPayment(context, checkout.id);
+  const row = stored(context, booking.id);
+  assert.deepEqual([row.status, row.check_out_date, row.block_end, row.total_amount], ["confirmed", day(43), day(43), STAY_TOTAL]);
+  assert.deepEqual(context.sumup.refunds, [{ transactionId: checkout.transaction_id, amount: 28.7 }]);
+});
+
+test("supplement page unavailable: the original stay is kept at once", async (context) => {
+  const booking = await bookAndPay(context);
+  context.sumup.failCheckouts = true;
+  assert.equal((await manage(context, booking.token, { action: "update", checkOutDate: day(44) })).status, 500);
+  const row = stored(context, booking.id);
+  assert.deepEqual([row.status, row.block_status, row.check_out_date], ["confirmed", "confirmed", STAY.checkOutDate]);
+});
+
+test("cancelling while a supplement is due refunds only what was paid", async (context) => {
+  const booking = await bookAndPay(context);
+  await manage(context, booking.token, { action: "update", checkOutDate: day(45) });
+  assert.equal((await manage(context, booking.token, { action: "cancel" })).status, 200);
+  assert.deepEqual(context.sumup.refunds.map((refund) => refund.amount), [STAY_TOTAL]);
+  assert.equal(paymentsOf(context, booking.id).filter((payment) => payment.status === "manual_refund_due").length, 0);
+});
+
+test("manage: cancelling after a WC refund gives back the rest automatically", async (context) => {
+  // 86.10 + WC 10 + fee 0.25 = 96.35.
+  const booking = await bookAndPay(context, { wcShowerRequested: true });
+  await admin(context, { action: "update_wc_confirmation", reservationId: booking.id, wcConfirmed: false });
+  await manage(context, booking.token, { action: "cancel" });
+  assert.deepEqual(context.sumup.refunds.map((refund) => refund.amount), [10, 86.35]);
+});
+
+test("manage: a non-refundable or imminent stay cannot be made cheaper online", async (context) => {
+  const nonRefundable = await bookAndPay(context, { nonRefundableSelected: true });
+  const imminent = await bookAndPay(context, { checkInDate: day(1), checkOutDate: day(4) });
+  for (const [booking, checkOutDate] of [[nonRefundable, day(41)], [imminent, day(2)]]) {
+    for (const action of ["quote", "update"]) {
+      const { status, body } = await manage(context, booking.token, { action, checkOutDate });
+      assert.equal(status, 400);
+      assert.match(body.message, /not refundable/);
+    }
+    assert.equal(stored(context, booking.id).status, "confirmed");
+  }
+  assert.equal(context.sumup.refunds.length, 0);
+  assert.equal((await manage(context, nonRefundable.token, { action: "update", checkOutDate: day(44) })).status, 200, "Extending stays possible");
+});
+
+test("manage: an expired or failed booking cannot be confirmed without paying", async (context) => {
+  const booking = await book(context);
+  for (const status of ["payment_expired", "payment_setup_failed", "conflict_refund_due"]) {
+    setStatus(context, booking.id, status, "released");
+    assert.equal((await manage(context, booking.token, { action: "update" })).status, 400);
+    const row = stored(context, booking.id);
+    assert.deepEqual([row.status, row.block_status], [status, "released"]);
+  }
+});
+
+test("dates that do not exist are refused as invalid input", async (context) => {
+  const nextYear = Number(today.slice(0, 4)) + 1;
+  const dates = { checkInDate: `${nextYear}-02-27`, checkOutDate: `${nextYear}-02-30` };
+  for (const handler of [quotePost, reservePost]) {
+    const { status, body } = await call(handler, { env: context.env, body: { ...STAY, ...dates } });
+    assert.equal(status, 400);
+    assert.deepEqual(body.details.map((item) => item.field), ["checkOutDate"]);
+  }
+  assert.equal(context.emails.length, 0, "A typo must not alert the host");
+});
+
+test("an unknown or deactivated unit cannot be booked", async (context) => {
+  context.sqlite.exec("UPDATE rentable_units SET is_active = 0 WHERE code = 'eco-studio'");
+  for (const unitCode of ["villa", "eco-studio"]) {
+    for (const handler of [quotePost, reservePost]) {
+      const { status } = await call(handler, { env: context.env, body: { ...STAY, unitCode, checkOutDate: day(45) } });
+      assert.equal(status, 400);
+    }
+  }
+  assert.equal(count(context, "reservations"), 0);
+});
+
+test("the host is alerted when prices or availability fail", async (context) => {
+  context.sqlite.exec("DROP TABLE rate_periods");
+  assert.equal((await call(quotePost, { env: context.env, body: STAY })).status, 500);
+  const url = `https://candc.test/api?from=${STAY.checkInDate}&to=${STAY.checkOutDate}`;
+  assert.equal((await call(availabilityGet, { env: context.env, method: "GET", url })).status, 500);
+  assert.equal(context.emails.length, 2);
 });
 
 // --- Admin -----------------------------------------------------------------
