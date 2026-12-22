@@ -124,6 +124,11 @@
             <div class="booking-calendar-grid" id="booking-calendar-grid"></div>
           </div>
           <div class="booking-status" id="booking-availability-status">{{ b.availabilityEnterDates }}</div>
+          <div class="booking-inline-total" id="booking-inline-total" aria-live="polite" hidden>
+            <span class="booking-inline-total-label">{{ b.totalLabel }}</span>
+            <strong class="booking-inline-total-amount" data-booking-live-total></strong>
+            <span class="booking-inline-total-stay" data-booking-live-stay></span>
+          </div>
         </section>
 
         <section class="booking-section">
@@ -416,6 +421,16 @@
         </div>
       </div>
     </aside>
+  </div>
+
+  {# Rappel du total sur téléphone, où le récapitulatif est sous le bouton de
+     paiement. aria-hidden : le même total est déjà annoncé sous les dates. #}
+  <div class="booking-total-bar" id="booking-total-bar" aria-hidden="true" hidden>
+    <span class="booking-total-bar-text">
+      <span>{{ b.totalLabel }}</span>
+      <span class="booking-total-bar-stay" data-booking-live-stay></span>
+    </span>
+    <strong class="booking-total-bar-amount" data-booking-live-total></strong>
   </div>
 </section>
 

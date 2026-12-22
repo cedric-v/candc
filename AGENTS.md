@@ -49,6 +49,13 @@ Important:
   `GA_MEASUREMENT_ID` env var (Cloudflare Pages dashboard / local `.env`,
   see `.env.example`) — never hardcode it; do not add other GA/GTM snippets
   elsewhere, and do not load GA before consent
+- booking funnel steps are sent with `window.candcTrack` (`base.njk`), a no-op
+  without consent: `booking_dates_available` / `booking_dates_unavailable`,
+  `booking_quote_shown`, `booking_details_started`, `booking_submitted`,
+  `begin_checkout`; never pass guest details in the parameters
+- the base prices at the top of the studio and parking pages are static text
+  (`priceFrom` in `translations.json`, 7 languages): update them, and
+  `basePrices` in `scripts/smoke-tests.js`, when the admin base rate changes
 - preserve existing agent-ready surfaces unless you are intentionally changing discovery or WebMCP behavior
 
 ## Booking-specific guidance
