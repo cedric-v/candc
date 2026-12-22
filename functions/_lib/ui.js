@@ -7,6 +7,15 @@ export function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+// JSON destiné à un <script> inline : JSON.stringify seul laisse passer
+// « </script> », qui fermerait la balise et exécuterait la suite.
+export function jsonForInlineScript(value) {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
 export function htmlDocument({ title, body, lang = "fr" }) {
   return `<!doctype html>
 <html lang="${escapeHtml(lang)}">

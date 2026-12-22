@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// >>> seo-guard:vendor v1.2.0 sha256:1e7493e24dd6
+// >>> seo-guard:vendor v1.2.1 sha256:1e7493e24dd6
 // Source de vérité : tools/seo-guard/indexnow.mjs — cette copie est générée.
 // Ne pas éditer ici : corriger l'amont puis resynchroniser (`npm run sync`).
 // <<< seo-guard:vendor

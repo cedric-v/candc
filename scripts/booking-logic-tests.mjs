@@ -5,7 +5,9 @@ import { buildAutomaticRefundPlan } from "../functions/_lib/refunds.js";
 import { buildReservationFeed } from "../functions/_lib/ics.js";
 import { isIcsCalendarDocument, parseIcsEvents } from "../functions/_lib/ics-import.js";
 import { findLiveExternalConflicts, rangesOverlap } from "../functions/_lib/ota-availability.js";
-import { validateBookingInput } from "../functions/_lib/validation.js";
+import { normalizeBookingInput, validateBookingInput } from "../functions/_lib/validation.js";
+import { jsonForInlineScript } from "../functions/_lib/ui.js";
+import { isBookingRateLimited, recordBookingCreated } from "../functions/_lib/rate-limit.js";
 import { sendAdminAlert } from "../functions/_lib/alerts.js";
 import { normalizeTopicUrl } from "../functions/_lib/ntfy.js";
 import { readdirSync, readFileSync } from "node:fs";
@@ -2124,7 +2126,55 @@ async function runSumupCheckoutRequestTests() {
   }
 }
 
+// La langue envoyée par le client est stockée puis réinjectée dans la page de
+// gestion : elle ne doit jamais permettre de fermer le <script> inline.
+async function runInlineScriptInjectionTests() {
+  const hostile = "</script><script>alert(1)</script>";
+  assert(normalizeBookingInput({ locale: hostile }).locale === "en", "Unknown locales must be normalised");
+  assert(normalizeBookingInput({ locale: "de" }).locale === "de", "Supported locales must be kept");
+  assert(normalizeBookingInput({}).locale === "fr", "Missing locale must default to fr");
+  assert(!jsonForInlineScript(hostile).includes("<"), "Inline JSON must not contain a raw <");
+  assert(JSON.parse(jsonForInlineScript(hostile)) === hostile, "Inline JSON must round-trip");
+
+  // Réservation déjà enregistrée avec une langue piégée (avant le correctif).
+  const row = { id: "r1", locale: hostile, status: "pending_payment" };
+  const statement = { bind: () => statement, first: async () => row, all: async () => ({ results: [row] }), run: async () => ({}) };
+  const db = { prepare: () => statement, batch: async () => [] };
+  const env = new Proxy({}, { get: (_target, key) => (/DB/.test(String(key)) ? db : undefined) });
+  const { onRequestGet } = await import("../functions/booking/manage/%5Btoken%5D.js");
+  const response = await onRequestGet({
+    params: { token: hostile },
+    env,
+    request: new Request("https://example.test/booking/manage/x"),
+  });
+  const page = await response.text();
+  assert(!page.includes("<script>alert(1)"), "The manage page must not render injected scripts");
+}
+
+async function runBookingRateLimitTests() {
+  const store = new Map();
+  const env = {
+    CONTACT_KV: { get: async (key) => store.get(key) ?? null, put: async (key, value) => store.set(key, value) },
+  };
+  const contextFor = (ip) => ({
+    env,
+    request: new Request("https://example.test/", { headers: { "CF-Connecting-IP": ip } }),
+  });
+  for (let index = 0; index < 10; index += 1) {
+    assert(!(await isBookingRateLimited(contextFor("1.1.1.1"), "a@example.test")), "First bookings must pass");
+    await recordBookingCreated(contextFor("1.1.1.1"), "a@example.test");
+  }
+  assert(await isBookingRateLimited(contextFor("1.1.1.1"), "b@example.test"), "Limit applies per IP");
+  assert(await isBookingRateLimited(contextFor("2.2.2.2"), "A@example.test "), "Limit applies per email");
+  assert(!(await isBookingRateLimited(contextFor("2.2.2.2"), "b@example.test")), "Other guests are unaffected");
+  const broken = { env: { CONTACT_KV: { get: async () => { throw new Error("quota"); } } }, request: contextFor("1.1.1.1").request };
+  assert(!(await isBookingRateLimited(broken, "a@example.test")), "KV failure must not block bookings");
+  assert(!(await isBookingRateLimited({ env: {}, request: broken.request }, "a@example.test")), "Missing KV must not block");
+}
+
 async function main() {
+  await runBookingRateLimitTests();
+  await runInlineScriptInjectionTests();
   runValidationTests();
   runGuestContactValidationTests();
   runPricingTests();

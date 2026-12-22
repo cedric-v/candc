@@ -10,13 +10,30 @@ import {
   markReservationPaymentSetupFailed,
 } from "../../_lib/db.js";
 import { buildQuote } from "../../_lib/pricing.js";
-import { badRequest, conflict, json, serverError } from "../../_lib/http.js";
+import { badRequest, conflict, json, serverError, tooManyRequests } from "../../_lib/http.js";
+import { isBookingRateLimited, recordBookingCreated } from "../../_lib/rate-limit.js";
 import { isSecureRequest, setManageTokenCookie } from "../../_lib/cookies.js";
 import { generateOpaqueToken, sha256Hex } from "../../_lib/security.js";
 import { sendReservationEmail, sendReservationNtfy, sendNewBookingAdminEmail } from "../../_lib/booking-ops.js";
 import { createHostedCheckout, isSumUpConfigured } from "../../_lib/sumup.js";
 import { normalizeBookingInput, validateBookingInput } from "../../_lib/validation.js";
 import { findLiveExternalConflicts, reportLiveOtaCheck } from "../../_lib/ota-availability.js";
+
+// Un envoi en échec ne doit jamais bloquer la création de la réservation.
+async function notifyNewReservation(env, reservationId, manageToken) {
+  const notifications = [
+    () => sendReservationEmail(env, reservationId, "booking_confirmation", { manageToken }),
+    () => sendReservationNtfy(env, reservationId, "new_booking"),
+    () => sendNewBookingAdminEmail(env, reservationId, { manageToken }),
+  ];
+  for (const notify of notifications) {
+    try {
+      await notify();
+    } catch {
+      // Notification secondaire : la réservation est déjà enregistrée.
+    }
+  }
+}
 
 export async function onRequestPost(context) {
   try {
@@ -39,6 +56,12 @@ export async function onRequestPost(context) {
 
     if (errors.length > 0) {
       return badRequest("Invalid reservation payload", errors);
+    }
+
+    // Chaque réservation bloque des dates et envoie des e-mails : sans limite,
+    // un script pourrait fermer tout le calendrier.
+    if (await isBookingRateLimited(context, payload.guestEmail)) {
+      return tooManyRequests("Too many reservations, please try again later");
     }
 
     const conflicts = await getAvailabilityConflicts(
@@ -91,6 +114,8 @@ export async function onRequestPost(context) {
       manageTokenHash,
     );
 
+    await recordBookingCreated(context, payload.guestEmail);
+
     // Contrôle post-écriture : deux requêtes concurrentes peuvent passer le
     // contrôle DB avant insertion (aucune contrainte d'exclusivité sur les
     // dates). Le bloc étant maintenant posé, ce second contrôle — qui exclut
@@ -110,26 +135,7 @@ export async function onRequestPost(context) {
     }
 
     if (!isSumUpConfigured(context.env)) {
-      try {
-        await sendReservationEmail(
-          context.env,
-          reservationRecord.reservationId,
-          "booking_confirmation",
-          { manageToken },
-        );
-      } catch {
-        // Email failures should not block reservation creation.
-      }
-      try {
-        await sendReservationNtfy(context.env, reservationRecord.reservationId, "new_booking");
-      } catch {
-        // ntfy failures should not block reservation creation.
-      }
-      try {
-        await sendNewBookingAdminEmail(context.env, reservationRecord.reservationId, { manageToken });
-      } catch {
-        // Admin alert failures should not block reservation creation.
-      }
+      await notifyNewReservation(context.env, reservationRecord.reservationId, manageToken);
 
       const response = json(
         {
@@ -201,26 +207,7 @@ ${error?.stack || error?.message || String(error)}`,
       rawPayload: checkout,
     });
 
-    try {
-      await sendReservationEmail(
-        context.env,
-        reservationRecord.reservationId,
-        "booking_confirmation",
-        { manageToken },
-      );
-    } catch {
-      // Email failures should not block reservation creation.
-    }
-    try {
-      await sendReservationNtfy(context.env, reservationRecord.reservationId, "new_booking");
-    } catch {
-      // ntfy failures should not block reservation creation.
-    }
-    try {
-      await sendNewBookingAdminEmail(context.env, reservationRecord.reservationId, { manageToken });
-    } catch {
-      // Admin alert failures should not block reservation creation.
-    }
+    await notifyNewReservation(context.env, reservationRecord.reservationId, manageToken);
 
     const response = json(
       {

@@ -74,6 +74,13 @@ function currentLocalHour(env) {
   return currentLocalParts(env).hour;
 }
 
+// Exécution de la minute 20 (cron toutes les 20 min), avec tolérance au jitter :
+// un test « === 20 » saute la tâche si le cron démarre à la minute 21.
+function isMinute20Run(env) {
+  const minutes = currentLocalMinutes(env);
+  return minutes >= 20 && minutes < 40;
+}
+
 function currentLocalMinutes(env) {
   return currentLocalParts(env).minute;
 }
@@ -127,7 +134,7 @@ export default {
       // Vérification de santé du funnel de réservation (disponibilité +
       // tarif) toutes les 2 heures (heure paire, minute 20) ; en cas
       // d'échec, un e-mail / push admin est envoyé par le job lui-même.
-      if (currentLocalHour(env) % 2 === 0 && currentLocalMinutes(env) === 20) {
+      if (currentLocalHour(env) % 2 === 0 && isMinute20Run(env)) {
         const res = await runJob(env, "funnel_check");
         console.log(`Funnel health check complete: status ${res.status}, response: ${res.body}`);
       }
@@ -136,7 +143,7 @@ export default {
   // horaire (minute 20), l'API Resend est interrogée séquentiellement pour les
   // envois récents dont la remise est encore inconnue (rate limit 2 req/s).
   // Un bounce déclenche une alerte admin (voir runEmailDeliveryCheck).
-  if (currentLocalMinutes(env) === 20) {
+  if (isMinute20Run(env)) {
     const res = await runJob(env, "email_delivery_check");
     console.log(`Email delivery check complete: status ${res.status}, response: ${res.body}`);
   }

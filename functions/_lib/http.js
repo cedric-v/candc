@@ -87,6 +87,10 @@ export function conflict(message, details = undefined) {
   );
 }
 
+export function tooManyRequests(message) {
+  return json({ error: "rate_limited", message }, { status: 429, headers: { "Retry-After": "3600" } });
+}
+
 export function serverError(message = "Internal server error", details = undefined) {
   return json(
     {

@@ -601,6 +601,8 @@ le namespace KV est **partagé avec le projet cedric-v** (bindings
 `CONTACT_KV` + `NEWSLETTER_KV` de cedricv.com) — les clés de candc sont
 préfixées `candc:contact:` (cedric-v utilise `cedricv:contact:` /
 `cedricv:newsletter:`), ce qui isole les compteurs de rate limit ;
+le meme binding limite les reservations directes a 10 par heure et par IP ou
+e-mail (cles `candc:booking:`, voir `functions/_lib/rate-limit.js`) ;
 - Cloudflare Turnstile : verification automatiquement activee si
 `TURNSTILE_SECRET_KEY` est defini (cf. variable de build
 `TURNSTILE_SITE_KEY` ci-dessus) ; sans secret, elle est simplement sautee.
