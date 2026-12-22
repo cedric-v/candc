@@ -1,4 +1,5 @@
 import { diffNights, getCurrentIsoDateInZone, isIsoDateString } from "./date.js";
+import { normalizeLocale } from "./manage-i18n.js";
 
 const ALLOWED_VEHICLE_TYPES = new Set([
   "standard_car",
@@ -255,7 +256,8 @@ export function validateBookingInput(input, { requireGuestInfo = false, unit = n
 export function normalizeBookingInput(raw) {
   return {
     unitCode: typeof raw.unitCode === "string" ? raw.unitCode.trim() : "parking-space",
-    locale: typeof raw.locale === "string" ? raw.locale : "fr",
+    // Liste fermée : la langue est réinjectée dans des pages HTML et des e-mails.
+    locale: typeof raw.locale === "string" ? normalizeLocale(raw.locale) : "fr",
     checkInDate: raw.checkInDate,
     checkOutDate: raw.checkOutDate,
     vehicleType: raw.vehicleType,

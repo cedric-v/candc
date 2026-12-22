@@ -5,7 +5,8 @@ import { buildAutomaticRefundPlan } from "../functions/_lib/refunds.js";
 import { buildReservationFeed } from "../functions/_lib/ics.js";
 import { isIcsCalendarDocument, parseIcsEvents } from "../functions/_lib/ics-import.js";
 import { findLiveExternalConflicts, rangesOverlap } from "../functions/_lib/ota-availability.js";
-import { validateBookingInput } from "../functions/_lib/validation.js";
+import { normalizeBookingInput, validateBookingInput } from "../functions/_lib/validation.js";
+import { jsonForInlineScript } from "../functions/_lib/ui.js";
 import { sendAdminAlert } from "../functions/_lib/alerts.js";
 import { normalizeTopicUrl } from "../functions/_lib/ntfy.js";
 import { readdirSync, readFileSync } from "node:fs";
@@ -2124,7 +2125,33 @@ async function runSumupCheckoutRequestTests() {
   }
 }
 
+// La langue envoyée par le client est stockée puis réinjectée dans la page de
+// gestion : elle ne doit jamais permettre de fermer le <script> inline.
+async function runInlineScriptInjectionTests() {
+  const hostile = "</script><script>alert(1)</script>";
+  assert(normalizeBookingInput({ locale: hostile }).locale === "en", "Unknown locales must be normalised");
+  assert(normalizeBookingInput({ locale: "de" }).locale === "de", "Supported locales must be kept");
+  assert(normalizeBookingInput({}).locale === "fr", "Missing locale must default to fr");
+  assert(!jsonForInlineScript(hostile).includes("<"), "Inline JSON must not contain a raw <");
+  assert(JSON.parse(jsonForInlineScript(hostile)) === hostile, "Inline JSON must round-trip");
+
+  // Réservation déjà enregistrée avec une langue piégée (avant le correctif).
+  const row = { id: "r1", locale: hostile, status: "pending_payment" };
+  const statement = { bind: () => statement, first: async () => row, all: async () => ({ results: [row] }), run: async () => ({}) };
+  const db = { prepare: () => statement, batch: async () => [] };
+  const env = new Proxy({}, { get: (_target, key) => (/DB/.test(String(key)) ? db : undefined) });
+  const { onRequestGet } = await import("../functions/booking/manage/%5Btoken%5D.js");
+  const response = await onRequestGet({
+    params: { token: hostile },
+    env,
+    request: new Request("https://example.test/booking/manage/x"),
+  });
+  const page = await response.text();
+  assert(!page.includes("<script>alert(1)"), "The manage page must not render injected scripts");
+}
+
 async function main() {
+  await runInlineScriptInjectionTests();
   runValidationTests();
   runGuestContactValidationTests();
   runPricingTests();

@@ -1,6 +1,6 @@
 import { html } from "../../_lib/http.js";
-import { htmlDocument, escapeHtml } from "../../_lib/ui.js";
-import { getManageText, localeFromAcceptLanguage } from "../../_lib/manage-i18n.js";
+import { htmlDocument, escapeHtml, jsonForInlineScript } from "../../_lib/ui.js";
+import { getManageText, localeFromAcceptLanguage, normalizeLocale } from "../../_lib/manage-i18n.js";
 import { getReservationForManageToken } from "../../_lib/db.js";
 import { sha256Hex } from "../../_lib/security.js";
 
@@ -13,7 +13,7 @@ export async function onRequestGet(context) {
   try {
     const tokenHash = await sha256Hex(token);
     const reservation = await getReservationForManageToken(context.env, tokenHash);
-    locale = reservation?.locale || null;
+    locale = reservation?.locale ? normalizeLocale(reservation.locale) : null;
   } catch {
     // Keep going with the header fallback.
   }
@@ -23,7 +23,7 @@ export async function onRequestGet(context) {
   }
 
   const t = getManageText(locale);
-  const textsForJs = JSON.stringify(t);
+  const textsForJs = jsonForInlineScript(t);
 
   const body = `
     <section class="hero">
@@ -102,8 +102,8 @@ export async function onRequestGet(context) {
     <script>
       (() => {
         const t = ${textsForJs};
-        const locale = ${JSON.stringify(locale)};
-        const token = ${JSON.stringify(token)};
+        const locale = ${jsonForInlineScript(locale)};
+        const token = ${jsonForInlineScript(token)};
         const apiUrl = '/api/booking/manage/' + encodeURIComponent(token);
         const notice = document.getElementById('manage-notice');
         const quoteNotice = document.getElementById('quote-notice');

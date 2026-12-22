@@ -106,7 +106,7 @@ export async function getCheckout(env, checkoutId) {
     throw new Error("sumup_not_configured");
   }
 
-  const response = await fetch(`${config.sumUpApiBaseUrl}/v0.1/checkouts/${checkoutId}`, {
+  const response = await fetch(`${config.sumUpApiBaseUrl}/v0.1/checkouts/${encodeURIComponent(checkoutId)}`, {
     method: "GET",
     headers: buildHeaders(config.sumUpApiKey),
   });
