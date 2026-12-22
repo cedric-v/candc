@@ -344,6 +344,11 @@ Le scaffold couvre :
 - fallback d'e-mail d'arrivee immediat pour les reservations confirmees le jour meme apres 08:00 locale
 - remboursements automatiques SumUp pour les cas eligibles, avec fallback `manual_refund_due` si la transaction n'est pas remboursable automatiquement
 - tests metier dedies dans `scripts/booking-logic-tests.mjs`
+- regles de prix et de validation : `scripts/booking-rules-tests.mjs`
+- API de reservation de bout en bout (devis, reservation, webhook, page de
+  gestion, admin) sur une vraie base SQLite construite depuis `migrations/`,
+  avec SumUp, Resend et les calendriers OTA simules :
+  `scripts/booking-handler-tests.mjs`
 
 ## Controle de securite recommande
 

@@ -350,6 +350,10 @@ npm run build
 npm test
 ```
 
+Any change to a booking handler (`functions/api/booking/`, `functions/api/admin/`)
+needs a case in `scripts/booking-handler-tests.mjs`: it runs the real handlers on
+a SQLite database built from `migrations/` (`scripts/test-support/booking-env.mjs`).
+
 If editing functions-only logic, import checks via Node ESM are also useful.
 
 After deploying to production (or after ANY Cloudflare env-var change), verify the live payment funnel:
