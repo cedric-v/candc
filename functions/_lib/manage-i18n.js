@@ -66,6 +66,8 @@ const fr = {
     "Cette réservation attend toujours son paiement. Utilisez le bouton de paiement ci-dessous pour la confirmer. La modification des dates reste désactivée tant que le paiement n'est pas terminé.",
   noticePaymentExpired:
     "Le paiement n'a pas été finalisé à temps et vos dates ont été libérées. Vous pouvez encore tenter de finaliser le paiement si les dates sont disponibles, ou refaire une réservation.",
+  priceReductionNotAllowed:
+    "Cette réservation n’est pas remboursable (tarif non remboursable ou arrivée dans moins de 48 h) : elle ne peut pas être modifiée en ligne vers un prix plus bas. Contactez-nous.",
   datesNoLongerAvailable:
     "Ces dates ne sont plus disponibles. Vous pouvez annuler la réservation ou choisir d'autres dates.",
   noticeRefundProcessing:
@@ -157,6 +159,8 @@ const en = {
     "This reservation is still waiting for payment. Use the payment button below to confirm it. Date changes stay disabled until payment is completed.",
   noticePaymentExpired:
     "The payment was not completed in time and your dates have been released. You can still try to complete the payment if the dates are available, or make a new reservation.",
+  priceReductionNotAllowed:
+    "This booking is not refundable (non-refundable rate or arrival within 48 hours), so it cannot be changed online to a lower price. Please contact us.",
   datesNoLongerAvailable:
     "These dates are no longer available. You can cancel the reservation or choose different dates.",
   noticeRefundProcessing:
@@ -248,6 +252,8 @@ const de = {
     "Diese Buchung wartet noch auf die Zahlung. Verwenden Sie den Zahlungsbutton unten, um sie zu bestätigen. Datumsänderungen bleiben bis zum Abschluss der Zahlung deaktiviert.",
   noticePaymentExpired:
     "Die Zahlung wurde nicht rechtzeitig abgeschlossen und Ihre Daten wurden freigegeben. Sie können die Zahlung noch versuchen abzuschliessen, falls die Daten verfügbar sind, oder eine neue Reservierung vornehmen.",
+  priceReductionNotAllowed:
+    "Diese Buchung ist nicht erstattbar (nicht erstattbarer Tarif oder Anreise in weniger als 48 Stunden) und kann online nicht auf einen niedrigeren Preis geändert werden. Bitte kontaktieren Sie uns.",
   datesNoLongerAvailable:
     "Diese Daten sind nicht mehr verfügbar. Sie können die Reservierung stornieren oder andere Daten wählen.",
   noticeRefundProcessing:
@@ -339,6 +345,8 @@ const es = {
     "Esta reserva sigue esperando el pago. Usa el botón de pago de abajo para confirmarla. Los cambios de fecha permanecen desactivados hasta que se complete el pago.",
   noticePaymentExpired:
     "El pago no se completó a tiempo y tus fechas se han liberado. Todavía puedes intentar completar el pago si las fechas están disponibles, o hacer una nueva reserva.",
+  priceReductionNotAllowed:
+    "Esta reserva no es reembolsable (tarifa no reembolsable o llegada en menos de 48 horas), por lo que no puede modificarse en línea a un precio inferior. Póngase en contacto con nosotros.",
   datesNoLongerAvailable:
     "Estas fechas ya no están disponibles. Puedes cancelar la reserva o elegir otras fechas.",
   noticeRefundProcessing:
@@ -430,6 +438,8 @@ const pt = {
     "Esta reserva continua a aguardar pagamento. Use o botão de pagamento abaixo para a confirmar. As alterações de datas permanecem desativadas até o pagamento estar concluído.",
   noticePaymentExpired:
     "O pagamento não foi concluído a tempo e as suas datas foram libertadas. Ainda pode tentar concluir o pagamento se as datas estiverem disponíveis, ou fazer uma nova reserva.",
+  priceReductionNotAllowed:
+    "Esta reserva não é reembolsável (tarifa não reembolsável ou chegada em menos de 48 horas), pelo que não pode ser alterada online para um preço inferior. Contacte-nos.",
   datesNoLongerAvailable:
     "Estas datas já não estão disponíveis. Pode cancelar a reserva ou escolher outras datas.",
   noticeRefundProcessing:
@@ -521,6 +531,8 @@ const it = {
     "Questa prenotazione è ancora in attesa di pagamento. Usa il pulsante di pagamento qui sotto per confermarla. Le modifiche alle date restano disabilitate finché il pagamento non è completato.",
   noticePaymentExpired:
     "Il pagamento non è stato completato in tempo e le tue date sono state liberate. Puoi ancora provare a completare il pagamento se le date sono disponibili, oppure fare una nuova prenotazione.",
+  priceReductionNotAllowed:
+    "Questa prenotazione non è rimborsabile (tariffa non rimborsabile o arrivo entro 48 ore) e non può essere modificata online a un prezzo inferiore. Contattateci.",
   datesNoLongerAvailable:
     "Queste date non sono più disponibili. Puoi annullare la prenotazione o scegliere altre date.",
   noticeRefundProcessing:
@@ -612,6 +624,8 @@ const nl = {
     "Deze reservering wacht nog op betaling. Gebruik de betaalknop hieronder om te bevestigen. Datumwijzigingen blijven uitgeschakeld totdat de betaling is voltooid.",
   noticePaymentExpired:
     "De betaling is niet op tijd voltooid en je datums zijn vrijgegeven. Je kunt nog proberen de betaling te voltooien als de datums beschikbaar zijn, of een nieuwe reservering maken.",
+  priceReductionNotAllowed:
+    "Deze boeking is niet restitueerbaar (niet-restitueerbaar tarief of aankomst binnen 48 uur) en kan online niet naar een lagere prijs worden gewijzigd. Neem contact met ons op.",
   datesNoLongerAvailable:
     "Deze datums zijn niet meer beschikbaar. Je kunt de reservering annuleren of andere datums kiezen.",
   noticeRefundProcessing:

@@ -12,11 +12,14 @@ import { sendAdminAlert } from "../../_lib/alerts.js";
 export async function onRequestGet(context) {
   const { request, env } = context;
 
+  // Déclarés hors du try : l'alerte du catch cite la demande.
+  const url = new URL(request.url);
+  const from = url.searchParams.get("from");
+  const to = url.searchParams.get("to");
+  let unitCode = null;
+
   try {
-    const url = new URL(request.url);
-    const from = url.searchParams.get("from");
-    const to = url.searchParams.get("to");
-    const unitCode = url.searchParams.get("unitCode") || getConfig(env).defaultUnitCode;
+    unitCode = url.searchParams.get("unitCode") || getConfig(env).defaultUnitCode;
 
     const unit = await getUnitByCode(env, unitCode);
 

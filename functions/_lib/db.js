@@ -1,4 +1,3 @@
-import { getDefaultUnitByCode } from "./catalog.js";
 import { enumerateNights } from "./date.js";
 import { getConfig, requireDb } from "./env.js";
 import { generateOpaqueToken, sha256Hex } from "./security.js";
@@ -50,37 +49,7 @@ export async function getUnitByCode(env, unitCode) {
     return normalizeUnitRecord(unit, env);
   }
 
-  const fallback = getDefaultUnitByCode(code);
-  const normalizedFallback = fallback
-    ? {
-        id: null,
-        code: fallback.code,
-        unitType: fallback.unitType,
-        publicReferencePrefix: fallback.publicReferencePrefix,
-        displayName: fallback.displayName,
-        currency: fallback.currency,
-        defaultBaseRateChf: fallback.defaultBaseRateChf,
-        googleCalendarId: fallback.googleCalendarId || null,
-        checkInStartTime: fallback.checkInStartTime,
-        checkInEndTime: fallback.checkInEndTime,
-        checkOutTime: fallback.checkOutTime,
-        maxConcurrentReservations: fallback.maxConcurrentReservations,
-        includedBaseFeatures: fallback.includedBaseFeatures,
-        settings: { ...fallback.settings },
-      }
-    : null;
-
-  if (normalizedFallback && env) {
-    const envKey = `MIN_STAY_NIGHTS_${normalizedFallback.code.toUpperCase().replace("-", "_")}`;
-    if (env[envKey] !== undefined && env[envKey] !== null && env[envKey] !== "") {
-      const val = Number(env[envKey]);
-      if (!Number.isNaN(val)) {
-        normalizedFallback.settings.minStayNights = val;
-      }
-    }
-  }
-
-  return normalizedFallback;
+  return null;
 }
 
 export async function getUnitByFeedToken(env, feedToken) {
@@ -1382,6 +1351,9 @@ export async function getReservationByPublicReference(env, publicReference) {
     .first();
 }
 
+// Modifie le séjour (dates, voyageurs, montants). L'identité du voyageur n'est
+// volontairement pas touchée : aucun appelant ne la modifie, et l'écrire ici
+// avec des champs absents faisait échouer toute modification côté client.
 export async function updateReservationBookingDetails(env, reservationId, updates) {
   const db = requireDb(env);
   const nowIso = new Date().toISOString();
@@ -1404,18 +1376,6 @@ export async function updateReservationBookingDetails(env, reservationId, update
             vehicle_length_m = ?,
             remarks = ?,
             guest_details_json = ?,
-            guest_first_name = ?,
-            guest_last_name = ?,
-            guest_phone = ?,
-            guest_mobile_phone = ?,
-            guest_address_street = ?,
-            guest_address_zip = ?,
-            guest_address_city = ?,
-            guest_address_country = ?,
-            guest_date_of_birth = ?,
-            guest_nationality = ?,
-            guest_id_document_number = ?,
-            additional_guests_json = ?,
             wc_shower_requested = ?,
             refundable_policy_type = ?,
             arrival_less_than_24h = ?,
@@ -1452,18 +1412,6 @@ export async function updateReservationBookingDetails(env, reservationId, update
           infants: updates.infants || 0,
           wcShowerRequested: Boolean(updates.wcShowerRequested),
         }),
-        updates.guestFirstName || null,
-        updates.guestLastName || null,
-        updates.guestPhone || null,
-        updates.guestMobilePhone || null,
-        updates.guestAddressStreet || null,
-        updates.guestAddressZip || null,
-        updates.guestAddressCity || null,
-        updates.guestAddressCountry || null,
-        updates.guestDateOfBirth || null,
-        updates.guestNationality || null,
-        updates.guestIdDocumentNumber || null,
-        JSON.stringify(updates.additionalGuests || []),
         updates.wcShowerRequested ? 1 : 0,
         updates.refundablePolicyType,
         updates.arrivalLessThan24h ? 1 : 0,

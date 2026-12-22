@@ -329,6 +329,13 @@ Le systeme doit gerer :
 - encaissement d'un complement si le total augmente
 - remboursement partiel si le total baisse
 
+Regles de protection (page de gestion) :
+
+- seul un sejour deja paye peut etre modifie en ligne
+- une modification qui baisse le prix suit la regle de l'annulation : refusee
+  pour un tarif non remboursable ou a moins de 48 heures de l'arrivee
+- un remboursement ne depasse jamais ce que le client a reellement paye
+
 Cote admin, l'hote peut egalement enregistrer un **depart anticipe** (clients
 qui partent plus tot que prevu — standard Booking.com / Airbnb « Modify
 booking ») : le sejour est raccourci (nouvelle date de depart), les nuits

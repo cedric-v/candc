@@ -6,8 +6,11 @@ import { sendAdminAlert } from "../../_lib/alerts.js";
 import { normalizeBookingInput, validateBookingInput } from "../../_lib/validation.js";
 
 export async function onRequestPost(context) {
+  // Déclaré hors du try : l'alerte du catch cite la demande.
+  let payload;
+
   try {
-    const payload = normalizeBookingInput(await context.request.json());
+    payload = normalizeBookingInput(await context.request.json());
     const unit = await getUnitByCode(context.env, payload.unitCode);
 
     if (!unit) {
@@ -63,7 +66,7 @@ export async function onRequestPost(context) {
       await sendAdminAlert(context.env, {
         key: "quote_failed",
         subject: "⚠️ Booking API: échec du calcul du tarif",
-        message: `Le calcul du tarif a échoué (unitCode=${payload.unitCode}, ${payload.checkInDate} → ${payload.checkOutDate}).
+        message: `Le calcul du tarif a échoué (unitCode=${payload?.unitCode}, ${payload?.checkInDate} → ${payload?.checkOutDate}).
 
 ${error?.stack || error?.message || String(error)}`,
         tags: "critical",

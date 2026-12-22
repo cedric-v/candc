@@ -16,7 +16,7 @@ import { isArrivalWithin48Hours } from "../../../_lib/date.js";
 import { getConfig } from "../../../_lib/env.js";
 import { badRequest, conflict, json, notFound, serverError } from "../../../_lib/http.js";
 import { sendReservationEmail, sendReservationNtfy, syncReservationToGoogleCalendar } from "../../../_lib/booking-ops.js";
-import { attemptAutomaticRefund } from "../../../_lib/refunds.js";
+import { attemptAutomaticRefund, getNetPaidAmount, getRefundForLowerTotal } from "../../../_lib/refunds.js";
 import { generateOpaqueToken, sha256Hex } from "../../../_lib/security.js";
 import { isSecureRequest, setManageTokenCookie } from "../../../_lib/cookies.js";
 import { createHostedCheckout, isSumUpConfigured } from "../../../_lib/sumup.js";
@@ -27,29 +27,34 @@ import {
   reservationMayAwaitSumupConfirmation,
 } from "../../../_lib/payment-reconciliation.js";
 
+// Seuls les séjours déjà payés peuvent être modifiés en ligne. Sans cette
+// règle côté serveur, « modifier » une réservation expirée la confirmait sans
+// paiement, et répéter une modification dont le complément est en attente la
+// validait sans le complément.
+const SELF_MANAGED_STATUSES = ["confirmed", "modified", "refund_due", "pending_refund"];
+
+// Annulation gratuite, et donc toute baisse de prix : tarif flexible, à plus de
+// 48 h de l'arrivée.
+function isRefundable(reservation, env) {
+  const isFlexible = ["flexible_48h", "flexible_24h"].includes(reservation.refundable_policy_type);
+  return (
+    isFlexible &&
+    !isArrivalWithin48Hours(
+      reservation.check_in_date,
+      reservation.check_in_start_time,
+      getConfig(env).timeZone,
+    )
+  );
+}
+
 function toManageResponse(reservation, env) {
   const t = getManageText(reservation.locale);
-  const canSelfManage = ["confirmed", "modified", "refund_due", "pending_refund"].includes(
-    reservation.status,
-  );
   const paymentPending =
     reservation.status === "pending_payment" ||
     (reservation.status === "cancelled" && reservation.payment_status !== "paid") ||
     reservation.status === "payment_setup_failed" ||
     reservation.status === "payment_expired";
   const canResumePayment = paymentPending;
-  const within48h =
-    reservation.status === "pending_payment"
-      ? false
-      : isArrivalWithin48Hours(
-          reservation.check_in_date,
-          reservation.check_in_start_time,
-          getConfig(env).timeZone,
-        );
-
-  const hasFlexibleCancellation =
-    reservation.refundable_policy_type === "flexible_48h" ||
-    reservation.refundable_policy_type === "flexible_24h";
 
   const notices = [];
   if (paymentPending) {
@@ -95,10 +100,10 @@ function toManageResponse(reservation, env) {
       currency: reservation.currency,
     },
     permissions: {
-      canUpdate: canSelfManage,
+      canUpdate: SELF_MANAGED_STATUSES.includes(reservation.status),
       canCancel:
         reservation.status !== "cancelled" &&
-        (reservation.status === "pending_payment" || (hasFlexibleCancellation && !within48h)),
+        (reservation.status === "pending_payment" || isRefundable(reservation, env)),
       paymentPending,
       canResumePayment,
     },
@@ -200,36 +205,24 @@ export async function onRequestPost(context) {
         return badRequest("Reservation is already cancelled");
       }
 
-      if (reservation.status !== "pending_payment") {
-        const within48h = isArrivalWithin48Hours(
-          reservation.check_in_date,
-          reservation.check_in_start_time,
-          getConfig(context.env).timeZone,
-        );
-
-        const hasFlexibleCancellation =
-          reservation.refundable_policy_type === "flexible_48h" ||
-          reservation.refundable_policy_type === "flexible_24h";
-
-        if (!hasFlexibleCancellation || within48h) {
-          return badRequest("This reservation is no longer eligible for self-service cancellation");
-        }
+      if (reservation.status !== "pending_payment" && !isRefundable(reservation, context.env)) {
+        return badRequest("This reservation is no longer eligible for self-service cancellation");
       }
 
       let cancellationRefund = null;
 
       if (reservation.status !== "pending_payment") {
         const payments = await getPaymentsForReservation(context.env, reservation.id);
-        const hasPaidCharges = payments.some(
-          (payment) =>
-            ["initial", "adjustment"].includes(payment.type) && payment.status === "paid",
+        const refundAmount = Math.min(
+          Number(reservation.total_amount || 0),
+          getNetPaidAmount(payments),
         );
 
-        if (hasPaidCharges) {
+        if (refundAmount > 0) {
           cancellationRefund = await attemptAutomaticRefund(
             context.env,
             reservation,
-            Number(reservation.total_amount || 0),
+            refundAmount,
             "customer_self_service_cancellation",
           );
         }
@@ -451,6 +444,10 @@ export async function onRequestPost(context) {
       return badRequest("Changes are disabled until the initial payment is completed");
     }
 
+    if (!SELF_MANAGED_STATUSES.includes(reservation.status)) {
+      return badRequest("This reservation cannot be changed online in its current state");
+    }
+
     const unit = await getUnitByCode(context.env, reservation.unit_code);
 
     if (!unit) {
@@ -496,6 +493,12 @@ export async function onRequestPost(context) {
     const nextTotal = Number(quote.totalAmount || 0);
     const deltaAmount = Math.round((nextTotal - currentTotal + Number.EPSILON) * 100) / 100;
 
+    // Même règle que l'annulation : raccourcir un séjour non remboursable ne
+    // doit pas permettre d'en récupérer le prix.
+    if (deltaAmount < 0 && !isRefundable(reservation, context.env)) {
+      return badRequest(getManageText(reservation.locale).priceReductionNotAllowed);
+    }
+
     if (action === "quote") {
       return json({
         ok: true,
@@ -515,6 +518,7 @@ export async function onRequestPost(context) {
     let calendarBlockStatus = "confirmed";
     let payment = null;
     let refund = null;
+    let refundOwed = 0;
 
     if (deltaAmount > 0) {
       reservationStatus = "pending_adjustment_payment";
@@ -551,6 +555,10 @@ export async function onRequestPost(context) {
     });
 
     if (deltaAmount > 0) {
+      // Sans cela le hold garde l'âge de la réservation d'origine : il serait
+      // aussitôt périmé et les dates de ce séjour redeviendraient réservables.
+      await renewPendingPaymentHold(context.env, reservation.id);
+
       if (isSumUpConfigured(context.env)) {
         const checkoutReference = `${reservation.public_reference}-ADJ-${generateOpaqueToken(6).slice(0, 6).toUpperCase()}`;
         const checkout = await createHostedCheckout(context.env, {
@@ -587,10 +595,12 @@ export async function onRequestPost(context) {
         };
       }
     } else if (deltaAmount < 0) {
+      const payments = await getPaymentsForReservation(context.env, reservation.id);
+      refundOwed = getRefundForLowerTotal(payments, currentTotal, nextTotal);
       refund = await attemptAutomaticRefund(
         context.env,
         reservation,
-        Math.abs(deltaAmount),
+        refundOwed,
         "customer_self_service_modification",
         {
           previousTotal: currentTotal,
@@ -614,7 +624,7 @@ export async function onRequestPost(context) {
 
     try {
       await sendReservationEmail(context.env, reservation.id, "booking_modification", {
-        deltaAmount,
+        deltaAmount: deltaAmount > 0 ? deltaAmount : 0 - refundOwed,
         manageToken: context.params.token,
       });
     } catch {
