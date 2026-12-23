@@ -26,8 +26,8 @@ const studioSelfCheckInMarkers = {
   nl: "Autonome aankomst 24/7",
 };
 
-// Prix de base affichés en tête des pages : à aligner sur default_base_rate.
-const basePrices = { 'eco-studio': '99 CHF', parking: '22 CHF' };
+// Prix affichés en tête des pages (montants vérifiés par booking-rules-tests.mjs).
+const headlinePrices = { 'eco-studio': /^99 CHF/, parking: /^25[.,]63 CHF/ };
 
 let errors = [];
 let warnings = [];
@@ -86,10 +86,10 @@ for (const lang of languages) {
         }
       }
 
-      if (basePrices[page]) {
+      if (headlinePrices[page]) {
         const amount = content.match(/price-highlight-amount"?>([^<]*)</)?.[1] || '';
-        if (!amount.includes(basePrices[page])) {
-          errors.push(`${pagePath}: base price ${basePrices[page]} missing at the top of the page`);
+        if (!headlinePrices[page].test(amount)) {
+          errors.push(`${pagePath}: headline price ${headlinePrices[page]} missing at the top of the page`);
         }
       }
 
