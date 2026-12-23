@@ -35,7 +35,7 @@ Le repository contient maintenant deux couches principales :
 - selection des dates
 - adultes / enfants / bebes
 - creation de reservation et redirection paiement si configure
-- base `99 CHF` par nuit
+- base `96.50 CHF` par nuit, annoncee `99 CHF` (frais de paiement inclus, hors taxe de sejour)
 - `7 CHF` par adulte supplementaire et par nuit
 - `5 CHF` par enfant supplementaire et par nuit
 - bebes `0-2` gratuits

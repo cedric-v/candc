@@ -14,6 +14,9 @@ ogImage: assets/img/og-parking.jpg
   <div class="section-header">
     <h1 class="hero-title">{{ t.parking.title }}</h1>
     <p class="text-xl text-muted">{{ t.parking.subtitle }}</p>
+    {% set offer = t.parking %}
+    {% set offerBookingHref = "/" + locale + "/parking/booking/" %}
+    {% include "price-highlight.njk" %}
     <p class="text-lg text-light">{{ t.parking.description }}</p>
     <div class="gallery-grid mt-4" style="grid-template-columns: repeat(4, 1fr);">
       <div class="gallery-item lightbox-trigger" data-image="/assets/img/gallery/parking/cc-parking-space-front-view.jpg" data-caption="{{ t.gallery.parkingFrontView }}">

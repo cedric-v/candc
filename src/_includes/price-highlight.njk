@@ -1,0 +1,9 @@
+{#- Prix, remises et réservation visibles dès le premier écran.
+    Attend : offer (t.studio ou t.parking) et offerBookingHref. -#}
+<div class="price-highlight">
+  <p class="price-highlight-amount">{{ offer.priceFrom }}</p>
+  <p class="price-highlight-detail">{{ offer.priceDetail }}</p>
+  <p class="price-highlight-benefit">{{ offer.longStayPrice }}</p>
+  <a href="{{ offerBookingHref }}" class="btn btn-primary">{{ t.checkAvailability }}</a>
+  <p class="price-highlight-note">{{ offer.priceTotalNote }}</p>
+</div>

@@ -26,6 +26,9 @@ const studioSelfCheckInMarkers = {
   nl: "Autonome aankomst 24/7",
 };
 
+// Prix affichés en tête des pages (montants vérifiés par booking-rules-tests.mjs).
+const headlinePrices = { 'eco-studio': /^99 CHF/, parking: /^25[.,]63 CHF/ };
+
 let errors = [];
 let warnings = [];
 
@@ -83,6 +86,13 @@ for (const lang of languages) {
         }
       }
 
+      if (headlinePrices[page]) {
+        const amount = content.match(/price-highlight-amount"?>([^<]*)</)?.[1] || '';
+        if (!headlinePrices[page].test(amount)) {
+          errors.push(`${pagePath}: headline price ${headlinePrices[page]} missing at the top of the page`);
+        }
+      }
+
       if (page === 'eco-studio') {
         if (!content.includes('featured-testimonial-card')) {
           warnings.push(`${pagePath}: Missing featured studio testimonial`);
@@ -119,6 +129,20 @@ for (const lang of languages) {
           errors.push(`${pagePath}: Plain-text email address leaked in HTML`);
         }
       }
+    }
+  }
+}
+
+// Test 3 bis: le total doit rester visible avant le bouton de paiement
+for (const lang of languages) {
+  for (const page of bookingPages) {
+    const pagePath = `/${lang}/${page}/index.html`;
+    const fullPath = path.join(baseDir, pagePath);
+    if (!fs.existsSync(fullPath)) continue;
+    const content = fs.readFileSync(fullPath, 'utf8');
+    const inlineTotal = content.indexOf('booking-inline-total');
+    if (inlineTotal === -1 || inlineTotal > content.indexOf('booking-submit')) {
+      errors.push(`${pagePath}: total missing before the payment button`);
     }
   }
 }

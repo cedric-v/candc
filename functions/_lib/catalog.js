@@ -39,7 +39,7 @@ export const DEFAULT_UNITS = [
     publicReferencePrefix: "STUDIO",
     displayName: "C&C Eco Studio",
     currency: "CHF",
-    defaultBaseRateChf: 99,
+    defaultBaseRateChf: 96.5,
     checkInStartTime: "15:00:00",
     checkInEndTime: "21:00:00",
     checkOutTime: "10:00:00",

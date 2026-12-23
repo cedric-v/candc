@@ -98,6 +98,16 @@
     totalAmount: document.getElementById("booking-total-amount"),
   };
 
+  const liveTotal = {
+    containers: [
+      document.getElementById("booking-inline-total"),
+      document.getElementById("booking-total-bar"),
+    ].filter(Boolean),
+    amounts: document.querySelectorAll("[data-booking-live-total]"),
+    stays: document.querySelectorAll("[data-booking-live-stay]"),
+  };
+  const trackedSteps = new Set();
+
   let latestQuote = null;
   let availabilityController = null;
   let quoteController = null;
@@ -125,18 +135,12 @@
     fields.checkInDate.min = minCheckIn;
     fields.checkOutDate.min = minCheckOut;
 
-    // Date of birth best practice (2026): never default to the current date
-    // (a guest cannot be born "today"). Instead, default to a plausible adult
-    // birth date (~30 years ago), cap the upper bound at today so future or
-    // impossible dates cannot be selected, and reject dates before 1900.
+    // Date of birth: left empty on purpose. A plausible default gets submitted
+    // untouched and records a wrong identity; the required field asks instead.
+    // Future dates and dates before 1900 cannot be selected.
     if (fields.guestDateOfBirth) {
       fields.guestDateOfBirth.max = minCheckIn;
       fields.guestDateOfBirth.min = "1900-01-01";
-      if (!fields.guestDateOfBirth.value) {
-        const dobDefault = new Date(today);
-        dobDefault.setFullYear(today.getFullYear() - 30);
-        fields.guestDateOfBirth.value = toDateInputValue(dobDefault);
-      }
     }
   }
 
@@ -190,6 +194,9 @@
     }
 
     form.addEventListener("submit", handleSubmit);
+    fields.guestFirstName.addEventListener("input", () => trackStep("booking_details_started"), {
+      once: true,
+    });
 
     if (fields.guestNationality) {
       fields.guestNationality.addEventListener("change", handleNationalityChange);
@@ -313,10 +320,12 @@
         latestQuote = null;
         setAvailabilityStatus(texts.unavailable, "error");
         resetSummary();
+        trackStep("booking_dates_unavailable");
         return;
       }
 
       setAvailabilityStatus(texts.available, "success");
+      trackStep("booking_dates_available");
 
       if (!canBuildQuote()) {
         latestQuote = null;
@@ -335,6 +344,7 @@
 
       latestQuote = quoteResult.quote;
       renderQuote(latestQuote, payload);
+      trackStep("booking_quote_shown", quoteEventParams(latestQuote));
       submitButton.disabled = false;
     } catch (error) {
       if (error.name === "AbortError") {
@@ -369,6 +379,7 @@
     }
 
     submitButton.disabled = true;
+    trackStep("booking_submitted", quoteEventParams(latestQuote));
     submitStatus.textContent = texts.created;
     submitStatus.className = "booking-submit-status booking-submit-status-loading";
 
@@ -386,6 +397,7 @@
       if (reservationResult.payment?.hostedCheckoutUrl) {
         submitStatus.textContent = texts.redirecting;
         submitStatus.className = "booking-submit-status booking-submit-status-loading";
+        trackStep("begin_checkout", quoteEventParams(latestQuote));
         window.location.assign(reservationResult.payment.hostedCheckoutUrl);
         return;
       }
@@ -991,7 +1003,7 @@
 
   function renderQuote(quote, payload) {
     const nightLabel = quote.nights > 1 ? texts.nightPlural : texts.nightSingular;
-    summary.stayLabel.textContent = `${formatDate(payload.checkInDate)} → ${formatDate(payload.checkOutDate)} · ${quote.nights} ${nightLabel}`;
+    summary.stayLabel.textContent = `${formatDate(payload.checkInDate)} → ${formatDate(payload.checkOutDate)} · ${quote.nights}\u00a0${nightLabel}`;
     summary.baseAmount.textContent = formatCurrency(quote.baseAmount, quote.currency);
     summary.taxAmount.textContent = formatCurrency(quote.touristTaxAmount, quote.currency);
     if (summary.guestSurcharge) {
@@ -1032,10 +1044,48 @@
 
     summary.paymentFee.textContent = formatCurrency(quote.paymentFeeAmount, quote.currency);
     summary.totalAmount.textContent = formatCurrency(quote.totalAmount, quote.currency);
+    renderLiveTotal(summary.totalAmount.textContent, summary.stayLabel.textContent);
 
     nonRefundableCheckbox.disabled = !quote.canSelectNonRefundableDiscount;
     if (!quote.canSelectNonRefundableDiscount) {
       nonRefundableCheckbox.checked = false;
+    }
+  }
+
+  // Below 980px the summary card sits under the pay button: repeat the total
+  // next to the dates and in a bar at the bottom of the screen.
+  function renderLiveTotal(amount, stay) {
+    liveTotal.amounts.forEach((element) => {
+      element.textContent = amount;
+    });
+    liveTotal.stays.forEach((element) => {
+      element.textContent = stay;
+    });
+    liveTotal.containers.forEach((element) => {
+      element.hidden = !amount;
+    });
+    document.body.classList.toggle("booking-has-total", Boolean(amount));
+  }
+
+  function quoteEventParams(quote) {
+    return {
+      value: quote.totalAmount,
+      currency: quote.currency || "CHF",
+      nights: quote.nights,
+    };
+  }
+
+  // One event per step and page view, so the GA4 funnel counts visitors rather
+  // than date changes. candcTrack (base.njk) drops everything without consent.
+  // Never add guest details to the parameters.
+  function trackStep(eventName, params = {}) {
+    if (trackedSteps.has(eventName) || typeof window.candcTrack !== "function") {
+      return;
+    }
+
+    const sent = window.candcTrack(eventName, { unit_code: unitCode, site_locale: locale, ...params });
+    if (sent) {
+      trackedSteps.add(eventName);
     }
   }
 
@@ -1074,6 +1124,7 @@
 
     summary.paymentFee.textContent = texts.summaryPendingAmount;
     summary.totalAmount.textContent = texts.summaryPendingAmount;
+    renderLiveTotal("", "");
     submitButton.disabled = true;
   }
 

@@ -3,6 +3,7 @@
  * field. Expected prices are computed by hand from the published rules, never
  * from the code under test.
  */
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { DEFAULT_UNITS } from "../functions/_lib/catalog.js";
 import { addDays, getCurrentIsoDateInZone } from "../functions/_lib/date.js";
@@ -61,19 +62,19 @@ function testFullBreakdown() {
     "Parking, 7 nights, every option",
   );
 
-  // 4 × 99 = 396 ; (3−1) × 7 × 4 + 1 × 5 × 4 = 76 ; tax 3 × 3 × 4 = 36 ;
-  // → 508 ; fee 13.00 → 521.00. Infants are free.
+  // 4 × 96.50 = 386 ; (3−1) × 7 × 4 + 1 × 5 × 4 = 76 ; tax 3 × 3 × 4 = 36 ;
+  // → 498 ; fee 12.75 → 510.75. Infants are free.
   assertAmounts(
     quote(studio, 4, { input: { adults: 3, children: 1, infants: 1 } }),
     {
-      baseAmount: 396,
+      baseAmount: 386,
       guestSurchargeAmount: 76,
       touristTaxAmount: 36,
       optionsAmount: 0,
       longStayDiscountAmount: 0,
       nonRefundableDiscountAmount: 0,
-      paymentFeeAmount: 13,
-      totalAmount: 521,
+      paymentFeeAmount: 12.75,
+      totalAmount: 510.75,
       refundablePolicyType: "flexible_48h",
       nonRefundableApplied: false,
     },
@@ -95,8 +96,40 @@ function testLongStayTiers() {
     }
   }
   assert.equal(quote(parking, 60, { settings: { longStayDiscountTiers: undefined } }).longStayDiscountAmount, 0, "No tier, no discount");
-  // 7 × 99 + 7 × 7 = 742 : the extra guest is discounted too, never the tourist tax.
-  assert.equal(quote(studio, 7, { input: { adults: 2 } }).longStayDiscountAmount, 74.2, "Discount base includes guest surcharges");
+  // 7 × 96.50 + 7 × 7 = 724.50 : the extra guest is discounted too, never the tourist tax.
+  assert.equal(quote(studio, 7, { input: { adults: 2 } }).longStayDiscountAmount, 72.45, "Discount base includes guest surcharges");
+}
+
+// The prices printed at the top of the studio and parking pages are static
+// texts: recompute them so that a rate, tier or fee change cannot leave a wrong
+// price online.
+function testAnnouncedPrices() {
+  const translations = JSON.parse(readFileSync(new URL("../src/_data/translations.json", import.meta.url), "utf8"));
+  const total = (unit, nights, settings) => quote(unit, nights, { settings, configPatch: { paymentFeeFixedChf: 0 } }).totalAmount;
+  const cleaning = { cleaningFeeChf: 64, cleaningFeeThresholdNights: 5 }; // migration 0005
+  const touristTax = studio.settings.adultTouristTaxChf;
+  const studioNightly = total(studio, 5, cleaning) / 5;
+  // "99 CHF + 3 CHF tourist tax" must round the real price up, never down.
+  assert.equal(Math.ceil(studioNightly - touristTax), 99, "Studio headline price");
+  assert.ok(studioNightly <= 99 + touristTax, "The guest never pays more than announced");
+
+  const locales = Object.keys(translations);
+  assert.equal(locales.length, 7);
+  for (const locale of locales) {
+    const chf = (amount) => `${amount.toFixed(2).replace(".", locale === "en" ? "." : ",")} CHF`;
+    const { studio: studioTexts, parking: parkingTexts } = translations[locale];
+    const expected = [
+      [studioTexts.priceFrom, "99 CHF"],
+      [studioTexts.priceDetail, `${touristTax} CHF`],
+      [studioTexts.priceTotalNote, chf(total(studio, 4, cleaning))],
+      [parkingTexts.priceFrom, chf(total(parking, 1))],
+      [parkingTexts.longStayPrice, chf(total(parking, 7) / 7)],
+      [parkingTexts.longStayPrice, chf(total(parking, 30) / 30)],
+    ];
+    for (const [text, amount] of expected) {
+      assert.ok(text.includes(amount), `${locale}: "${text}" must show ${amount}`);
+    }
+  }
 }
 
 function testWcShowerOption() {
@@ -322,6 +355,7 @@ function testNormalization() {
 testFullBreakdown();
 testBaseRates();
 testLongStayTiers();
+testAnnouncedPrices();
 testWcShowerOption();
 testTouristTax();
 testNonRefundableDiscount();

@@ -49,6 +49,15 @@ Important:
   `GA_MEASUREMENT_ID` env var (Cloudflare Pages dashboard / local `.env`,
   see `.env.example`) — never hardcode it; do not add other GA/GTM snippets
   elsewhere, and do not load GA before consent
+- booking funnel steps are sent with `window.candcTrack` (`base.njk`), a no-op
+  without consent: `booking_dates_available` / `booking_dates_unavailable`,
+  `booking_quote_shown`, `booking_details_started`, `booking_submitted`,
+  `begin_checkout`; never pass guest details in the parameters
+- the prices at the top of the studio and parking pages are static text
+  (`priceFrom`, `priceDetail`, `longStayPrice`, `priceTotalNote` in
+  `translations.json`, 7 languages). They include the 2.5 % payment fee (SECO
+  price indication rules). `scripts/booking-rules-tests.mjs` recomputes them
+  from `catalog.js`: update the texts whenever a rate, tier or fee changes
 - preserve existing agent-ready surfaces unless you are intentionally changing discovery or WebMCP behavior
 
 ## Booking-specific guidance
@@ -339,8 +348,9 @@ When changing sync behavior, also check:
   migrations D1 ».
 - deux fichiers portent le préfixe `0007` (`0007_add_parking_may_2026_rate.sql`,
   `0007_long_stay_discount_tiers.sql`) ; wrangler suit les migrations par nom
-  de fichier, les deux sont enregistrées — prochaine migration libre : `0020`
-  (`0018` = tarif de base du parking à 22 CHF, `0019` = `sync_logs.reservation_id`).
+  de fichier, les deux sont enregistrées — prochaine migration libre : `0021`
+  (`0018` = tarif de base du parking à 22 CHF, `0019` = `sync_logs.reservation_id`,
+  `0020` = tarif de base du studio à 96.50 CHF).
 
 ## Verification
 

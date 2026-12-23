@@ -16,6 +16,9 @@ ogImage: assets/img/og-studio.jpg
   <div class="section-header">
     <h1 class="hero-title">{{ t.studio.title }}</h1>
     <p class="text-xl text-muted">{{ t.studio.subtitle }}</p>
+    {% set offer = t.studio %}
+    {% set offerBookingHref = "/" + locale + "/eco-studio/booking/" %}
+    {% include "price-highlight.njk" %}
     <p class="text-lg text-light">{{ t.studio.description }}</p>
     <p class="text-base font-semibold text-primary">{{ t.studio.minStay }}</p>
     <div class="service-box policy mt-2 max-w-xl mx-auto">
@@ -404,7 +407,7 @@ ogImage: assets/img/og-studio.jpg
     "longitude": "7.1030"
   },
   "telephone": "+41766738311",
-  "priceRange": "CHF 120-160",
+  "priceRange": "CHF 99-160",
   "priceCurrency": "CHF",
   "mainEntityOfPage": "https://candc.ch/{{ locale }}/eco-studio/",
   "amenityFeature": [

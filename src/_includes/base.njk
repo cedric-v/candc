@@ -157,7 +157,17 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', GA_ID);
+      window.gtag = gtag;
     }
+
+    // Mesure des étapes de réservation : rien n'est envoyé sans consentement en
+    // cours, et ne jamais y passer de donnée personnelle.
+    window.candcTrack = function(eventName, params) {
+      if (typeof window.gtag !== 'function') return false;
+      if (localStorage.getItem('cookie-consent') !== 'accepted') return false;
+      window.gtag('event', eventName, params || {});
+      return true;
+    };
 
     const consent = localStorage.getItem('cookie-consent');
 

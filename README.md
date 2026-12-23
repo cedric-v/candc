@@ -249,7 +249,7 @@ Current payment fee assumption for the parking funnel:
 
 Current studio pricing baseline:
 
-- `99 CHF` base nightly rate
+- `96.50 CHF` base nightly rate, announced as `99 CHF` (2.5 % payment fee included, tourist tax excluded)
 - `7 CHF` per additional adult and night
 - `5 CHF` per child and night
 - infants `0-2` free
