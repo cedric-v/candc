@@ -22,6 +22,38 @@ function safeParseJson(value) {
   }
 }
 
+export const WC_REVOKED_REFUND_REASON = "wc_shower_access_revoked_by_host";
+
+function sumAmounts(payments) {
+  return payments.reduce((sum, payment) => sum + toNumber(payment.amount), 0);
+}
+
+// Ce que le client a réellement payé, moins ce qui lui a déjà été rendu (ou
+// promis : `manual_refund_due`). `total_amount` ne suffit pas : après une
+// modification dont le complément n'a jamais été payé, il est supérieur à
+// l'argent encaissé.
+export function getNetPaidAmount(payments) {
+  const list = payments || [];
+  const charges = list.filter(
+    (payment) => ["initial", "adjustment"].includes(payment.type) && payment.status === "paid",
+  );
+  const refunds = list.filter((payment) => payment.type === "refund");
+  return roundMoney(sumAmounts(charges) - sumAmounts(refunds));
+}
+
+// Montant à rendre quand le total d'un séjour baisse, plafonné à ce que le
+// client a payé au-delà du nouveau total. L'accès WC révoqué puis remboursé
+// reste compté dans les deux totaux : son remboursement n'entre pas en compte.
+export function getRefundForLowerTotal(payments, previousTotal, nextTotal) {
+  const relevant = (payments || []).filter(
+    (payment) => safeParseJson(payment.raw_payload).reason !== WC_REVOKED_REFUND_REASON,
+  );
+  return Math.max(
+    0,
+    roundMoney(Math.min(previousTotal, getNetPaidAmount(relevant)) - nextTotal),
+  );
+}
+
 export function buildAutomaticRefundPlan(payments, requestedAmount) {
   const targetAmount = roundMoney(requestedAmount);
 

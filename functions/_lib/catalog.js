@@ -1,5 +1,3 @@
-export const DEFAULT_UNIT_CODE = "parking-space";
-
 export const DEFAULT_UNITS = [
   {
     code: "parking-space",
@@ -68,7 +66,3 @@ export const DEFAULT_UNITS = [
     },
   },
 ];
-
-export function getDefaultUnitByCode(unitCode = DEFAULT_UNIT_CODE) {
-  return DEFAULT_UNITS.find((unit) => unit.code === unitCode) || DEFAULT_UNITS[0];
-}

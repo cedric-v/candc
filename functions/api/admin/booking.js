@@ -27,7 +27,7 @@ import { getConfig } from "../../_lib/env.js";
 import { getCurrentIsoDateInZone, isIsoDateString, diffNights } from "../../_lib/date.js";
 import { buildReservationTimeline } from "../../_lib/reservation-history.js";
 import { runArrivalEmails, runBookingIcsSync, runSensitiveDataRetention, validateCalendarSources } from "../../_lib/jobs.js";
-import { attemptAutomaticRefund } from "../../_lib/refunds.js";
+import { attemptAutomaticRefund, getRefundForLowerTotal, WC_REVOKED_REFUND_REASON } from "../../_lib/refunds.js";
 import { buildQuote } from "../../_lib/pricing.js";
 import { normalizeBookingInput } from "../../_lib/validation.js";
 import { reconcileSumupPayments } from "../../_lib/payment-reconciliation.js";
@@ -313,7 +313,7 @@ export async function onRequestPost(context) {
             context.env,
             reservation,
             wcAmount,
-            "wc_shower_access_revoked_by_host",
+            WC_REVOKED_REFUND_REASON,
             { reservationId },
           );
 
@@ -557,16 +557,6 @@ export async function onRequestPost(context) {
         return badRequest("Unknown unit");
       }
 
-      let additionalGuests = [];
-      try {
-        const parsedGuests = JSON.parse(reservation.additional_guests_json || "[]");
-        if (Array.isArray(parsedGuests)) {
-          additionalGuests = parsedGuests;
-        }
-      } catch {
-        // additionalGuests reste [] : jamais bloquant pour un départ anticipé.
-      }
-
       // Même payload que le flux client (buildEditablePayload) : on reprécalcule
       // le devis sur le séjour raccourci, en conservant la politique de
       // remboursement ORIGINALE de la réservation (non recalculée sur
@@ -588,7 +578,6 @@ export async function onRequestPost(context) {
         guestLastName: reservation.guest_last_name,
         guestEmail: reservation.guest_email,
         guestPhone: reservation.guest_phone || "",
-        additionalGuests,
         acceptedTerms: true,
       });
 
@@ -613,18 +602,6 @@ export async function onRequestPost(context) {
         vehicleType: reservation.vehicle_type,
         vehicleLengthM: reservation.vehicle_length_m,
         remarks: reservation.remarks,
-        guestFirstName: reservation.guest_first_name,
-        guestLastName: reservation.guest_last_name,
-        guestPhone: reservation.guest_phone,
-        guestMobilePhone: reservation.guest_mobile_phone,
-        guestAddressStreet: reservation.guest_address_street,
-        guestAddressZip: reservation.guest_address_zip,
-        guestAddressCity: reservation.guest_address_city,
-        guestAddressCountry: reservation.guest_address_country,
-        guestDateOfBirth: reservation.guest_date_of_birth,
-        guestNationality: reservation.guest_nationality,
-        guestIdDocumentNumber: reservation.guest_id_document_number,
-        additionalGuests,
         wcShowerRequested: Boolean(reservation.wc_shower_requested),
         refundablePolicyType: reservation.refundable_policy_type,
         arrivalLessThan24h: Boolean(reservation.arrival_less_than_24h),
@@ -633,6 +610,7 @@ export async function onRequestPost(context) {
 
       let reservationStatus = reservation.status;
       let refund = null;
+      let refundOwed = 0;
 
       if (refundUnusedNights) {
         // Mêmes statuts que le flux client : « modified » (delta payé ajusté)
@@ -655,10 +633,12 @@ export async function onRequestPost(context) {
         });
 
         if (deltaAmount < 0) {
+          const payments = await getPaymentsForReservation(context.env, reservationId);
+          refundOwed = getRefundForLowerTotal(payments, previousTotal, nextTotal);
           refund = await attemptAutomaticRefund(
             context.env,
             reservation,
-            Math.abs(deltaAmount),
+            refundOwed,
             "admin_early_departure",
             { previousTotal, nextTotal },
           );
@@ -718,7 +698,7 @@ export async function onRequestPost(context) {
       if (sendEmail) {
         try {
           await sendReservationEmail(context.env, reservationId, "booking_modification", {
-            deltaAmount: refundUnusedNights ? deltaAmount : 0,
+            deltaAmount: 0 - refundOwed,
           });
         } catch (error) {
           console.error("Early departure guest email failed:", error);

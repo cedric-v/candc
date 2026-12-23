@@ -8,6 +8,7 @@ import {
   insertEmailLog,
   insertSyncLog,
   releaseExpiredPendingPayments,
+  restorePreviousStay,
   updateReservationGoogleCalendarEventId,
 } from "./db.js";
 import { getCurrentIsoDateInZone, getCurrentTimePartsInZone } from "./date.js";
@@ -287,13 +288,60 @@ export async function sendPaymentExpiredEmail(env, reservationId) {
   });
 }
 
+// Une modification dont le complément n'est pas payé n'est pas acquise
+// (CGV §5) : rétablit le séjour d'origine, l'inscrit au journal et prévient le
+// client (hôte en copie). E-mail et agenda ne bloquent jamais.
+export async function dropUnpaidChange(env, reservationId, reason) {
+  const restored = await restorePreviousStay(env, reservationId);
+
+  if (!restored) {
+    return false;
+  }
+
+  const { current, previous } = restored;
+  await insertSyncLog(env, {
+    unitId: current.unit_id || null,
+    syncType: "unpaid_change_dropped",
+    status: "warning",
+    message:
+      `Change of ${current.public_reference} dropped (${reason}): ` +
+      `stay ${current.check_in_date} → ${current.check_out_date} back to ` +
+      `${previous.check_in_date} → ${previous.check_out_date}`,
+    payloadSummary: {
+      reservationId,
+      reason,
+      previousCheckInDate: current.check_in_date,
+      previousCheckOutDate: current.check_out_date,
+      newCheckInDate: previous.check_in_date,
+      newCheckOutDate: previous.check_out_date,
+      previousTotal: Number(current.total_amount),
+      nextTotal: Number(previous.total_amount),
+    },
+  });
+
+  try {
+    await sendReservationEmail(env, reservationId, "change_not_applied", {
+      manageTokenFactory: () => createManageToken(env, reservationId),
+    });
+  } catch {
+    // L'échec est déjà inscrit dans email_logs.
+  }
+  try {
+    await syncReservationToGoogleCalendar(env, reservationId);
+  } catch {
+    // Agenda secondaire.
+  }
+
+  return true;
+}
+
 // Maintenance des holds de paiement en attente, exécutée avant chaque
 // synchronisation Booking ICS (le cron toutes les 20 min) :
 //   0. réconcilie les paiements SumUp restés « en attente » en base (webhook
 //      perdu) — un client qui a payé ne doit jamais être expiré ;
 //   1. envoie un rappel aux clients dont le hold expire bientôt ;
 //   2. libère les holds expirés (réservations -> payment_expired, ou
-//      revert des ajustements non payés) ;
+//      retour au séjour d'origine si un complément n'est pas payé) ;
 //   3. notifie les clients dont le hold vient d'expirer.
 // Les échecs d'e-mail ne bloquent jamais la libération ni la synchronisation.
 export async function runPendingPaymentHoldMaintenance(env) {
@@ -380,19 +428,25 @@ export async function runPendingPaymentHoldMaintenance(env) {
     }
   }
 
-  for (const reservationId of releaseResult.revertedAdjustments) {
-    results.reverted.push({ reservationId });
+  for (const reservationId of releaseResult.unpaidAdjustments) {
+    try {
+      if (await dropUnpaidChange(env, reservationId, "supplement not paid in time")) {
+        results.reverted.push({ reservationId });
+      }
+    } catch (error) {
+      results.reverted.push({ reservationId, error: error.message });
+    }
   }
 
   if (
     releaseResult.expiredInitial.length > 0 ||
-    releaseResult.revertedAdjustments.length > 0
+    results.reverted.length > 0
   ) {
     await insertSyncLog(env, {
       unitId: null,
       syncType: "pending_payment_hold_maintenance",
       status: "success",
-      message: `Released ${releaseResult.expiredInitial.length} expired hold(s), reverted ${releaseResult.revertedAdjustments.length} unpaid adjustment(s)`,
+      message: `Released ${releaseResult.expiredInitial.length} expired hold(s), reverted ${results.reverted.length} unpaid adjustment(s)`,
       payloadSummary: results,
     });
   }

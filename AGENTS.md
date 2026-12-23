@@ -63,8 +63,9 @@ Important:
 Pending-payment behavior (important):
 
 - a direct booking holds its dates for `PENDING_PAYMENT_HOLD_MINUTES` (default 30) via a `pending_payment` calendar block; after expiry the reservation becomes `payment_expired` and the dates are released
-- the ICS export feed contains confirmed stays (`confirmed`, `modified`, `refund_due`, `pending_refund`, plus `pending_adjustment_payment` whose new dates are already committed) plus active admin manual blocks — initial `pending_payment` holds never block Booking.com/other OTAs
-- availability is re-checked before confirming any payment (SumUp webhook) and before resuming payment (`resume_payment`); a conflict leads to a refund and `conflict_refund_due` (initial) or a revert to `modified` (unpaid adjustment)
+- the ICS export feed contains confirmed stays (`confirmed`, `modified`, `refund_due`, `pending_refund`, plus `pending_adjustment_payment`, over both the old and new dates) plus active admin manual blocks — initial `pending_payment` holds never block Booking.com/other OTAs
+- a change with a supplement is only final once paid (CGV §5): meanwhile `guest_details_json.previousStay` keeps the original stay and the calendar block covers both periods; `dropUnpaidChange` (`booking-ops.js`) restores it on expiry, conflict or checkout failure, logs `unpaid_change_dropped` and e-mails the guest (`change_not_applied`)
+- availability is re-checked before confirming any payment (SumUp webhook) and before resuming payment (`resume_payment`); a conflict leads to a refund and `conflict_refund_due` (initial) or a return to the original stay (adjustment)
 
 Anti-surbooking (important):
 
@@ -74,7 +75,7 @@ Anti-surbooking (important):
 - ICS import validates the body with `isIcsCalendarDocument` (shared `fetchIcsText` in `ics-import.js`): no full `BEGIN:VCALENDAR`…`END:VCALENDAR` -> the sync fails WITHOUT deleting existing OTA blocks (an HTML/truncated response must never open dates)
 - after each ICS import, `findExternalDirectOverlapsForUnit` (db.js) detects an OTA block overlapping a confirmed direct stay and `runBookingIcsSync` sends a deduped `overbooking_detected:<unit>` admin alert (this "us -> OTA" direction cannot be prevented by iCal alone, only surfaced)
 - the SumUp webhook conflict path is idempotent (`refundAlreadyRecorded`): a redelivered webhook never refunds twice nor re-sends cancellation emails
-- the outbound ICS feed now includes `pending_adjustment_payment` stays (new dates already committed) so an unpaid date-change surcharge never reopens the dates on the OTAs; initial `pending_payment` holds stay excluded on purpose
+- the outbound ICS feed now includes `pending_adjustment_payment` stays (old and new dates both held) so an unpaid date-change surcharge never reopens the dates on the OTAs; initial `pending_payment` holds stay excluded on purpose
 - known residual case (inherent to iCal): cancel-then-rebook — the OTA may still mirror a released block until its next pull → temporary false unavailability (lost revenue, never overbooking)
 - `parseIcsDate` resolves `DATE-TIME` values to the **property-local** date (`localIsoDateFromInstant`, `TIMEZONE`), so a closure at 22:30Z cannot shift a whole block one night; `VALUE=DATE` is untouched
 - if an OTA feed returns 0 events while future blocks were stored, the dates are reopened **and** a `ota_feed_emptied` warning + admin alert is emitted (a truncated feed must not reopen the calendar silently)
@@ -120,7 +121,7 @@ SumUp payments — `return_url` is the WEBHOOK, never the browser return:
   `pending_payment`, which the hold maintenance then expired); a `paid` row is
   never downgraded; `PAID` is applied only while the reservation awaits it
   (initial: `pending_payment` / `payment_expired` / `payment_setup_failed`;
-  adjustment: `pending_adjustment_payment` / `modified`). A redelivery of an
+  adjustment: `pending_adjustment_payment`, latest supplement only). A redelivery of an
   already-paid checkout is a no-op; any other `PAID` (double payment, payment
   after cancellation) is recorded as paid, logged `payment_unexpected` and
   raises the `sumup_unexpected_payment:<checkout>` admin alert — the
@@ -356,6 +357,10 @@ Run after meaningful changes:
 npm run build
 npm test
 ```
+
+Any change to a booking handler (`functions/api/booking/`, `functions/api/admin/`)
+needs a case in `scripts/booking-handler-tests.mjs`: it runs the real handlers on
+a SQLite database built from `migrations/` (`scripts/test-support/booking-env.mjs`).
 
 If editing functions-only logic, import checks via Node ESM are also useful.
 

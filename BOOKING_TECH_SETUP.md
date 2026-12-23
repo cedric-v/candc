@@ -315,7 +315,7 @@ Le scaffold couvre :
 - validation du corps ICS (`isIcsCalendarDocument`, fetch partage `fetchIcsText`) : une reponse non-calendaire (page d'erreur HTML, flux tronque) ne supprime plus les blocages OTA existants
 - rapprochement apres import : alerte admin (e-mail + ntfy) si un bloc OTA chevauche une reservation directe confirmee ("us -> OTA" non preventable par iCal seul, seulement signale)
 - webhook SumUp idempotent sur les conflits (`refundAlreadyRecorded`) : une redelivrance ne rembourse pas deux fois
-- flux ICS sortant : les sejours en attente de paiement d'un AJUSTEMENT de dates (`pending_adjustment_payment`) sont inclus (nuits deja acquises) ; les holds de paiement initial restent exclus
+- flux ICS sortant : les sejours en attente de paiement d'un AJUSTEMENT de dates (`pending_adjustment_payment`) sont inclus, sur la periode couvrant l'ancien et le nouveau sejour ; les holds de paiement initial restent exclus
 - alarme `ota_feed_emptied` (log warning + e-mail/ntfy) quand un flux OTA revient a 0 evenement alors que des blocages a venir etaient stockes : les dates restent republiees, mais plus jamais en silence
 - observabilite du controle live (`reportLiveOtaCheck`) : `ota_live_conflict` quand la relecture live bloque ce que la DB laissait passer (la classe exacte de l incident), `ota_live_check_degraded` quand aucune source n a pu etre verifiee (vente faite sur donnees DB seules)
 - controle post-insertion dans `reservations.js` : la disponibilite est revue APRES la creation du hold (en excluant son propre bloc) et la perdante est annulee — ferme la course entre deux reservations directes simultanees (aucune contrainte DB ne la couvre)
@@ -344,6 +344,11 @@ Le scaffold couvre :
 - fallback d'e-mail d'arrivee immediat pour les reservations confirmees le jour meme apres 08:00 locale
 - remboursements automatiques SumUp pour les cas eligibles, avec fallback `manual_refund_due` si la transaction n'est pas remboursable automatiquement
 - tests metier dedies dans `scripts/booking-logic-tests.mjs`
+- regles de prix et de validation : `scripts/booking-rules-tests.mjs`
+- API de reservation de bout en bout (devis, reservation, webhook, page de
+  gestion, admin) sur une vraie base SQLite construite depuis `migrations/`,
+  avec SumUp, Resend et les calendriers OTA simules :
+  `scripts/booking-handler-tests.mjs`
 
 ## Controle de securite recommande
 
@@ -783,7 +788,7 @@ Garde-fous en place :
   `pending_payment`, puis la maintenance l'expirait) ; une ligne `paid` n'est
   jamais retrogradee ; `PAID` n'est applique que si la reservation l'attend
   (initial : `pending_payment` / `payment_expired` / `payment_setup_failed` ;
-  ajustement : `pending_adjustment_payment` / `modified`). Une redelivrance d'un
+  ajustement : `pending_adjustment_payment`, dernier complement demande). Une redelivrance d'un
   checkout deja paye ne fait rien ; tout autre `PAID` (double paiement,
   paiement apres annulation) est enregistre, journalise `payment_unexpected`
   et declenche l'alerte `sumup_unexpected_payment:<checkout>` — la reservation
